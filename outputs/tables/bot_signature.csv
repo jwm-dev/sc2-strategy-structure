@@ -1,0 +1,17 @@
+time_s,features,auc,n
+180,context,0.538250,688
+180,strategic,0.761273,688
+180,mechanical,1.000000,688
+180,combined,1.000000,688
+240,context,0.531057,674
+240,strategic,0.792949,674
+240,mechanical,1.000000,674
+240,combined,1.000000,674
+360,context,0.513462,568
+360,strategic,0.818787,568
+360,mechanical,1.000000,568
+360,combined,1.000000,568
+480,context,0.551833,446
+480,strategic,0.875084,446
+480,mechanical,1.000000,446
+480,combined,1.000000,446

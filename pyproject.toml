@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sc2-strategy-structure"
+version = "0.1.0"
+description = "Empirical study of strategic and policy structure in StarCraft II trajectories"
+requires-python = ">=3.13"
+dependencies = [
+  "joblib>=1.4",
+  "matplotlib>=3.10",
+  "numpy>=2.1",
+  "orjson>=3.10",
+  "pandas>=2.2",
+  "pyarrow>=18",
+  "ruptures>=1.1.9",
+  "scikit-learn>=1.6",
+  "scipy>=1.14",
+  "seaborn>=0.13",
+  "s2protocol>=5.0.15.95299.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"

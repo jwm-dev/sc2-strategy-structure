@@ -1,0 +1,5 @@
+corpus,year,valid_1v1_games,analytic_games,players,median_duration_s
+alphastar_bnet,2019,360,350,8,547.254464
+human_pro,2019,1581,1579,167,615.267857
+human_pro,2023,1228,1228,106,674.620536
+human_pro,2024,837,835,94,712.187500

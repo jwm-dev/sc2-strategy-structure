@@ -1,0 +1,7 @@
+period,race,representation,n,dimensions,best_k,silhouette,null_silhouette_mean,null_silhouette_p95,silhouette_excess,bootstrap_ari
+2019,Terran,allocation_share,9278,3,3,0.377803,0.337550,0.343306,0.040253,0.955401
+2019,Protoss,allocation_share,10721,3,3,0.376749,0.339083,0.343383,0.037666,0.932617
+2019,Zerg,allocation_share,11433,3,3,0.467244,0.343361,0.346539,0.123883,0.981398
+recent,Terran,allocation_share,16648,3,3,0.377990,0.340247,0.344634,0.037743,0.962169
+recent,Protoss,allocation_share,16193,3,3,0.381724,0.336011,0.339783,0.045712,0.940931
+recent,Zerg,allocation_share,13070,3,3,0.479723,0.343384,0.347877,0.136339,0.981322

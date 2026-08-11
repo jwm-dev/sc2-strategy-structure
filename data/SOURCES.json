@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "sc2egset": {
+      "description": "Cleaned professional esports replay trajectories (CC BY 4.0)",
+      "landing_page": "https://huggingface.co/datasets/Kaszanas/SC2EGSet",
+      "article": "https://doi.org/10.1038/s41597-023-02510-7",
+      "url_template": "https://huggingface.co/datasets/Kaszanas/SC2EGSet/resolve/main/{filename}",
+      "files": {
+        "2019_IEM_Katowice.zip": "6d7dd8e314fda57107e731b7b5dcefa959eeaad411a82cae33cde9082c13c33d",
+        "2019_WCS_Spring.zip": "9a7b2e1729be0622542761b1d538288bda3ad5e79234c911a87f42566984b8b2",
+        "2019_WCS_Fall.zip": "2a66c0173bc6d164d47864dcc5a9d8e28b8bce6b405ea51489d9820d24e4e34b",
+        "2023_01_IEM_Katowice.zip": "6602af46f51e79a480d7d63c600541c026e561f79c10a0c4f9f5e09a2ff48b42",
+        "2023_04_ESL_SC2_Masters_Summer_Finals.zip": "3ae13777df7bbe2b05830b88ea0b3fbbd45de13a913d36790237d3b6ddc5b6e4",
+        "2023_07_ESL_SC2_Masters_Winter_Finals.zip": "f138c06435c1541310dde31dea3664e70b656b78dd6fc1055cf31a00ef79db31",
+        "2024_01_IEM_Katowice.zip": "bc94139cd9d4c02087ff3a333b72ac7b6d4f2537e77bd387cdc4871fa4fb0128",
+        "2024_03_ESL_SC2_Masters_Spring_Finals.zip": "ae7fa6e6c6879fe79d29959abc09d25c38be5a0ac5893951614f5055b1712f4e",
+        "2024_05_EWC.zip": "71013f9573019f1806a542e6ba8aaa46604bfad17cba68843d613ac4a8aa11c4"
+      }
+    },
+    "alphastar": {
+      "description": "Raw online AlphaStar Battle.net games from the Nature paper supplement",
+      "article": "https://doi.org/10.1038/s41586-019-1724-z",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-019-1724-z/MediaObjects/41586_2019_1724_MOESM2_ESM.zip",
+      "filename": "alphastar_supplementary.zip",
+      "sha256": "8ff738ce3c9db3c76c8c270167559998245f1709f1e1e2764f41ef939aa4de18"
+    }
+  }
+}

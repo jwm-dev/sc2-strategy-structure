@@ -1,0 +1,24 @@
+{
+  "tables": [
+    "allocation_motif_centers.csv",
+    "allocation_motifs.csv",
+    "bot_signature.csv",
+    "cluster_profiles_matchup.csv",
+    "clusterability.csv",
+    "clusterability_matchup.csv",
+    "corpus_summary.csv",
+    "cross_period_prediction.csv",
+    "dimensionality.csv",
+    "early_predictability.csv",
+    "future_prediction.csv",
+    "milestone_cue_predictability.csv",
+    "pca_loadings.csv",
+    "player_signatures.csv",
+    "win_predictability.csv"
+  ],
+  "figures": [
+    "early_cues_and_signatures.png",
+    "predictive_state.png",
+    "structure_diagnostics.png"
+  ]
+}

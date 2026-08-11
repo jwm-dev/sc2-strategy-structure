@@ -1,0 +1,13 @@
+time_s,features,auc,n_games
+180,context,0.526128,2056
+180,full_information,0.569985,2056
+240,context,0.526509,2036
+240,full_information,0.615557,2036
+300,context,0.526026,1995
+300,full_information,0.663649,1995
+360,context,0.519615,1927
+360,full_information,0.715986,1927
+480,context,0.507146,1692
+480,full_information,0.789236,1692
+600,context,0.489254,1317
+600,full_information,0.817346,1317
