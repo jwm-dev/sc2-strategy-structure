@@ -7,6 +7,12 @@ StarCraft II play. It uses 3,649 professional human trajectories from SC2EGSet a
 AlphaStar Battle.net replays. The conclusions and concrete thesis/bot recommendation are in
 [REPORT.md](REPORT.md).
 
+The current result is deliberately negative: the earlier 8D commitment forecast embedding is not a
+decision state. A 64D continuous decision signature nearly preserves the regularized full-history
+observational reference, but is not recursively closed; small discrete and hybrid codes have much
+higher decision distortion. The next decisive experiment is randomized macro control followed by a
+paired bot-strength A/B test.
+
 ## Reproduce
 
 PowerShell, from the repository root:
@@ -19,6 +25,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python scripts\build_dataset.py --workers 8
 .venv\Scripts\python scripts\run_analysis.py
 .venv\Scripts\python scripts\run_temporal_analysis.py
+.venv\Scripts\python scripts\run_decision_state_analysis.py
 .venv\Scripts\python -m pytest
 .venv\Scripts\ruff check .
 ```
@@ -27,7 +34,9 @@ The extraction expands to roughly 34 GiB. Downloads, extraction, and shard const
 idempotent. The original static analysis takes about four minutes after the compact Parquet shards
 exist. The temporal representation sweep is longer and writes restart-safe checkpoints after every
 race/fold. It uses eight numerical threads by default; set `SC2_ANALYSIS_THREADS` to override that
-limit. StarCraft II itself is not required: SC2EGSet supplies normalized tracker events and the raw
+limit. The decision-state extension likewise checkpoints each race/fold and tests action-conditioned
+joint transitions, observational action-value fidelity, recursive updates, and finite-rate codes.
+StarCraft II itself is not required: SC2EGSet supplies normalized tracker events and the raw
 AlphaStar files are decoded with Blizzard's `s2protocol` package.
 
 Exact source URLs and SHA-256 digests are in [data/SOURCES.json](data/SOURCES.json). Large raw,
@@ -40,10 +49,15 @@ as CSV in `outputs/tables/` and as report figures in `outputs/figures/`.
 - `src/sc2_strategy/features.py`: replay events to 30-second player snapshots and milestones.
 - `src/sc2_strategy/analysis.py`: shared representations, PCA, cluster/null diagnostics.
 - `src/sc2_strategy/temporal.py`: direct commitment targets, causal histories and HMM filtering.
+- `src/sc2_strategy/decision.py`: joint-player histories, macro actions, consequences, and
+  information-rate utilities.
 - `scripts/run_analysis.py`: grouped validation, cross-era tests, signatures, and figures.
 - `scripts/run_temporal_analysis.py`: matched-complexity temporal/switching sweeps, predictive
   bottlenecks, change points, artifact controls, transfer tests, and temporal figures.
+- `scripts/run_decision_state_analysis.py`: Markov and observational decision-sufficiency tests,
+  overlap diagnostics, recursive state updates, and rate-distortion frontiers.
 - `tests/`: canonicalization and trajectory-state regression tests.
 
-All within-era strategic forecasts use game-grouped folds. This repository currently establishes
-the full-replay structural result; it does not yet claim a fog-of-war representation.
+All within-era strategic forecasts use game-grouped folds. Replay action comparisons are explicitly
+observational and restricted to propensity-overlap regions; they are not causal counterfactual
+claims. This repository establishes a full-replay structural result, not a fog-of-war state.
