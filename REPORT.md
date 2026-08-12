@@ -1,318 +1,374 @@
-# Strategic behavior in real StarCraft II
+# The smallest predictive strategic state in StarCraft II
 
-**Empirical investigation and research recommendation — 11 August 2026**
+**A trajectory study of professional play — 11 August 2026**
 
-## Executive answer
+## Executive verdict
 
-The data do not support treating an SC2 game as one member of a small, stable catalogue of
-strategies. At a fixed time, professional play mostly occupies a moderately high-dimensional
-continuum of economy scale, production capacity, technology, and army composition. Hard clusters
-are weak at race level and often reduce to an unbalanced “early pressure versus developed macro”
-split within a matchup.
+For the deliberately bounded question studied here—predicting the next 120 seconds of production,
+expansion, technology, upgrade, and army commitments from omniscient macro history—the smallest
+well-supported representation is **continuous and target-relative**.
 
-There is nevertheless exploitable structure. A player's current continuous macro state predicts
-how their army/economy/technology allocation will change over the next 120 seconds, generalizes
-across the 2019 and 2023–24 eras, and strongly outperforms a hard-regime representation. Future
-resource allocation also has three reusable *local motifs*—army-heavy, economy-heavy, and a rare
-technology pulse—but these are better viewed as soft short-horizon modes than as identities for a
-whole game. Sparse opening milestones nearly saturate an omniscient state forecast at 3–4 minutes;
-by 6 minutes, a longer-lived belief about the current state is needed.
+An eight-coordinate supervised predictive state retains at least 95% of the held-out predictive
+improvement of the entire 220–230-variable causal history in all three races. Four coordinates
+retain 72%–82%. By contrast, hard states, soft mixtures, and causal Gaussian HMMs lose substantially
+more information at equal or greater output dimension. Their performance keeps improving through
+24 states rather than revealing a natural small vocabulary. HMM states are persistent, but that
+persistence is not evidence that they are sufficient strategic states: static mixtures usually
+predict better, geometric change points do not reliably align with direct commitments, and hybrid
+models approach the continuous frontier mainly as their continuous residual grows.
 
-**Recommendation:** pursue an **opponent-conditioned predictive strategic belief under fog of
-war**. The bot should maintain a calibrated distribution over the opponent's hidden continuous
-macro state and next-120-second allocation, optionally using the three allocation motifs as soft
-mixture components. It should optimize the value of counter-actions under that uncertainty. Do
-not make build-order classification, player identification, or end-to-end imitation the thesis.
+There is one qualified exception. For Zerg, a 15-channel switching-plus-continuous code improves
+mean held-out R² from .342 to .349 and repeats the small gain in both cross-era directions. This is
+evidence worth testing, but it does not yet establish a hybrid strategic ontology: the hybrid has
+nearly twice the code size of the eight-dimensional continuous model and has not beaten a matched
+nonlinear continuous baseline.
 
-This is a defensible applied AI master's thesis and a plausible competitive-bot contribution:
-the scientific object is representation and prediction under endogenous partial observation;
-the practical output is an online signal for scouting, defensive commitment, greed, and technology
-counters.
+The evidence therefore supports **a low-dimensional continuous predictive state for a specified
+commitment horizon, embedded in a much higher-dimensional general game state**, with possible
+race-specific nonlinear or switching corrections. It does not support a finite global catalogue
+of strategies, a one-time build-order label, change points as commitment boundaries, or a claim
+that all strategic information lives on a tiny unsupervised manifold.
 
-## What was measured
+**Recommendation:** make the thesis about learning and validating a *minimal predictive state* for
+strategic commitments, including whether Zerg's residual switching signal survives stronger
+continuous baselines and new targets. For the bot, implement the eight-dimensional predictive state
+as an online strategic interface and use it to forecast concrete commitments before choosing
+responses. Do not yet commit the project to fog-of-war inference or a particular neural
+architecture.
+
+## The structural question
+
+The test is not “can we cluster games?” It is:
+
+> What is the smallest causal representation of history that preserves the information needed to
+> predict strategically meaningful future commitments in held-out games?
+
+That wording makes three distinctions essential.
+
+First, a useful state is defined by future predictive equivalence, not by visual separation or
+reconstruction variance. Second, persistence alone is insufficient: a clock or slowly changing
+economy can make a latent label stable without making it strategically sufficient. Third,
+“smallest” requires an information–complexity frontier. A model with 24 mixture probabilities
+should not be credited for approaching an eight-coordinate continuous code.
+
+The study therefore compares four structural hypotheses rather than selecting one in advance:
+
+| Hypothesis | Operational test | Result |
+|---|---|---|
+| Finite/compositional vocabulary | Hard and soft GMM/HMM states, K=2,4,8,16,24 | Not supported as a sufficient small state |
+| Mostly continuous state | PCA and supervised predictive coordinates over dimension | Strongly supported for these targets |
+| Hybrid switching + continuous | Causal HMM posterior plus within-mode residual coordinates | Weak Zerg-specific signal; otherwise not justified |
+| None cleanly | Failure of every compact representation | Rejected for the defined 120-second targets; eight coordinates are near-sufficient |
+
+## Data and causal prediction task
 
 ### Corpus
 
-The analysis acquired nine complete tournament packs for the selected eras rather than selecting
-visually interesting games. The exact URLs and SHA-256 hashes are in
+The compact corpus contains 4,006 valid game rows, 8,012 player rows, 179,908 30-second snapshots,
+and 2,680,374 milestone events. It combines nine tournament packs from 2019 and 2023–24 in
+[SC2EGSet](https://doi.org/10.1038/s41597-023-02510-7) with the 360-replay supplement to the
+[AlphaStar Nature paper](https://www.nature.com/articles/s41586-019-1724-z). The structural tests in
+this extension use the professional human games; the AlphaStar games remain a supplementary bot
+signature analysis from the initial study. Exact source URLs and SHA-256 hashes are recorded in
 [`data/SOURCES.json`](data/SOURCES.json).
 
-| Corpus | Valid 1v1 games | Analytic games | Role in the study |
-|---|---:|---:|---|
-| 2019 professional tournaments | 1,581 | 1,579 | older-era replication and transfer |
-| 2023 professional tournaments | 1,228 | 1,228 | primary recent-human sample |
-| 2024 professional tournaments | 837 | 835 | primary recent-human sample |
-| AlphaStar Battle.net supplement | 360 | 350 | paired learned-bot/human signatures |
+The primary evaluation window is 180–600 game seconds. A sample is retained only if its entire
+future target window is inside the game. All within-era splits are grouped by game. Models are fit
+separately by player race, while opponent race and exact game time form a strong nonstrategic
+context baseline.
 
-The archives contain 3,649 professional trajectory files; three non-1v1/invalid records are excluded
-before the game table. The human data come from
-[SC2EGSet](https://doi.org/10.1038/s41597-023-02510-7) and its
-[public dataset repository](https://huggingface.co/datasets/Kaszanas/SC2EGSet). The learned-agent
-games are the raw replay supplement to the
-[AlphaStar Nature paper](https://www.nature.com/articles/s41586-019-1724-z). Raw replays were
-decoded with Blizzard's [s2protocol](https://github.com/Blizzard/s2protocol). There are 4,006
-game rows in the compact corpus, 8,012 player rows, 179,908 fixed-interval snapshots, and
-2,680,374 milestone events. Short or malformed games remain auditable in the game table but are
-excluded from trajectory analyses. See the generated
-[`corpus_summary.csv`](outputs/tables/corpus_summary.csv).
+### Direct future commitments
 
-### Representation and tests
+The target is the log count over the next 120 seconds in ten channels:
 
-Snapshots were reconstructed every 30 seconds through 20 minutes from tracker and score events.
-The strategic state includes 26 macro variables—workers, collection, current resources, supply,
-army/economy/technology investment and investment in progress, bases, gas, production, technology,
-defense, upgrades, and army-type entropy—plus race-specific completed combat-unit counts. Camera,
-command, selection, control-group, and camera-distance features were kept separate as mechanics.
-Temporary effects, dummy units, and mode duplicates were canonicalized or removed.
+- expansions and gas structures;
+- ground and air production structures;
+- technology and defensive structures;
+- upgrades;
+- core, advanced, and air army production.
 
-No single structural assumption was used as the test. The analysis compared:
+This replaces the earlier proxy based on changes in current resource-value stocks. Building targets
+use construction starts. Upgrade starts are not exposed consistently by the tracker protocol, so
+upgrades use completion events. Protoss army production uses unit starts; Terran and Zerg use unit
+births, and races are never pooled in one model. This timing asymmetry is a limitation, but the
+targets are direct actions rather than changes in inventory. Event counts, prevalences, and exact
+definitions are in
+[`commitment_target_summary.csv`](outputs/tables/commitment_target_summary.csv) and
+[`temporal.py`](src/sc2_strategy/temporal.py).
 
-- PCA dimension and covariance-matched unimodal Gaussian nulls;
-- K-means over 2–8 clusters, plus bootstrap adjusted Rand stability;
-- fixed six-regime, 90%-variance PCA, full continuous, 60-second history, and player-identity
-  representations on the same forecast task;
-- within-era game-grouped five-fold validation and direct 2019 ↔ 2023–24 transfer;
-- whole state versus budgets of 5, 10, 20, or 50 milestone cues;
-- strategy, opening, and mechanics signatures under random and held-out-tournament validation.
+### Candidate history and fair decoder
 
-The prediction target is the signed-log change, 120 seconds later, in army, economy, and technology
-investment, worker count, and base count. Reported multivariate R² is variance weighted. Every
-within-era forecast baseline includes race/match context, tournament, and normalized game time;
-all folds keep a game wholly in train or test. The full implementation is in
-[`scripts/run_analysis.py`](scripts/run_analysis.py).
+At each cutoff, the candidate history contains the current strategic snapshot plus snapshots at
+30, 60, 90, and 120 seconds in the past and counts of the same commitment events in the previous
+120 seconds. Depending on race this is 220–230 input variables. Only past and current values are
+used.
+
+Every representation feeds the same decoder: opponent race and time context plus the code, then a
+standardized ridge regression. The main score is equal-target multivariate R² on log-count targets;
+macro average precision is also retained in the tables. The unsupervised comparisons use
+training-fold-only, per-time standardization to prevent simple game progression from defining the
+geometry. Global standardization and robust per-time scaling are sensitivity checks.
+
+Model output complexity is counted as scalar code channels: *d* for a continuous code, K−1 for a
+hard or posterior mixture code, and K−1+d for a hybrid. Parameter counts are not identical—these
+are representation-complexity rather than compute-complexity comparisons—but all codes get the
+same downstream predictor and data split.
+
+The discrete models are diagonal Gaussian mixtures and diagonal Gaussian HMMs. HMM codes use the
+causal filtering distribution p(sₜ | x₁:ₜ), never a forward–backward posterior that can see the
+future. Hybrids concatenate that filtered posterior with PCA coordinates of the observation's
+within-mode residual.
+
+The target-aware continuous state is a supervised reduced-rank bottleneck. A ridge predictor is fit
+on the training history, its history-only predicted target vector is factored, and the first *d*
+factors become the code. The complete construction is learned inside each training fold. Its rank
+is necessarily bounded by the number of nonconstant targets, so it estimates the dimension needed
+for *this target family and horizon*, not the intrinsic dimension of all SC2 strategy.
 
 ## Results
 
-![Strategic state dimension and cluster diagnostics](outputs/figures/structure_diagnostics.png)
+### 1. General history is not tiny
 
-### 1. Strategic state is continuous and only moderately compressible
+![Unsupervised representation frontier](outputs/figures/temporal_representation_frontier.png)
 
-At 360 seconds in 2023–24, 80% of standardized variance required 18 Terran, 19 Protoss, and 16
-Zerg components out of 40, 41, and 37 nonconstant features. Ninety percent required 24, 24, and
-21. The first component explained only 17.6%, 19.0%, and 17.6%; its largest loadings mostly express
-overall economic scale. Later components separate army, technology, and composition. Results at
-240 and 480 seconds are similar, and 2019 is not qualitatively different
-([dimension table](outputs/tables/dimensionality.csv),
-[loadings](outputs/tables/pca_loadings.csv)).
+Unsupervised PCA needs many coordinates to preserve the future information in the full history.
+The number of coordinates needed to retain 90% of the full-history improvement over context is 96
+for Terran, 96 for Protoss, and 64 for Zerg; 95% requires 128, 128, and 96. Full-history R² is
+.383 Terran, .325 Protoss, and .342 Zerg.
 
-Race-level clustering is correspondingly weak. At six minutes, the best observed silhouettes were
-0.120 Terran, 0.120 Protoss, and 0.182 Zerg. Covariance-matched single-Gaussian nulls achieved
-0.099, 0.106, and 0.102, leaving excess separation of only 0.020, 0.014, and 0.081. Stability alone
-does not rescue this: a stable K-means cut can partition one elongated cloud. The 2019 conclusions
-replicate, with Zerg again showing the most non-Gaussian structure
-([cluster diagnostics](outputs/tables/clusterability.csv)).
+At comparable compact sizes, continuous representations dominate the alternatives. With roughly
+seven or eight channels, continuous PCA reaches .239/.208/.260 for Terran/Protoss/Zerg, whereas an
+eight-state soft HMM reaches .194/.161/.227 and a four-state plus four-residual hybrid reaches
+.210/.173/.235. At 23–24 channels, continuous PCA reaches .288/.248/.300; a 24-state soft HMM reaches
+.222/.182/.250; and an eight-state plus 16-residual hybrid reaches .280/.237/.294. The hybrid closes
+the gap as continuous residual capacity is added, not because a small discrete code solves the task.
 
-Conditioning on matchup exposes stronger *local* branching, not universal strategies. Recent
-Zerg-versus-Terran has silhouette 0.355 versus a null mean of 0.117; Zerg-versus-Protoss is 0.308
-versus 0.114. In ZvT, however, the split is 11.3% versus 88.7%. The minority has 36.9 workers and
-2.47 bases at six minutes, versus 59.9 workers and 3.04 bases in the majority, invests more in
-gas-heavy army, and occurs in much shorter games. This is consistent with early roach/ravager-style
-pressure versus developed macro, not two persistent strategy identities. Cluster win rates are
-almost identical, further arguing against reading the labels as intrinsic quality
-([matchup diagnostics](outputs/tables/clusterability_matchup.csv),
-[profiles](outputs/tables/cluster_profiles_matchup.csv)).
+This is an important negative and positive result. The raw history contains moderately
+high-dimensional information, so a tiny *generic* strategic manifold is not supported. But a
+representation optimized for a specified future may still be much smaller.
 
-### 2. Short-horizon allocation has reusable motifs
+### 2. The commitment-relative predictive state is about eight-dimensional
 
-The positive investment added over the next two minutes was normalized to army/economy/technology
-shares. Three coarse motifs recur in both eras with high bootstrap stability (adjusted Rand
-0.93–0.98): army-heavy, economy-heavy, and technology-heavy. In 2023–24, army and economy modes
-each cover roughly 43–53% of windows; technology pulses cover only 4–6%. Zerg shows the clearest
-departure from a matched Gaussian null (silhouette excess 0.136); Terran and Protoss are modest
-(0.038 and 0.046). The simplex geometry and quantized score statistics also help create corners.
+![Predictive bottleneck frontier](outputs/figures/predictive_bottleneck_frontier.png)
 
-The justified claim is therefore not “SC2 has three strategies.” It is that macro policy repeatedly
-moves through a few recognizable allocation directions embedded in a continuous state. These are
-useful prediction heads or mixture components, not hard game labels
-([motif tests](outputs/tables/allocation_motifs.csv),
-[centers and frequencies](outputs/tables/allocation_motif_centers.csv)).
+The supervised frontier changes the answer sharply:
 
-### 3. Continuous state predicts policy better than discrete regimes
+| Representation | Channels | Terran R² | Protoss R² | Zerg R² |
+|---|---:|---:|---:|---:|
+| Time + matchup context | 0 | .171 | .132 | .197 |
+| Predictive continuous | 1 | .226 | .197 | .239 |
+| Predictive continuous | 2 | .270 | .246 | .279 |
+| Predictive continuous | 4 | .324 | .291 | .316 |
+| Predictive continuous | 8 | .377 | .325 | .342 |
+| Full causal history | 220–230 | .383 | .325 | .342 |
 
-![Policy prediction and its change through game time](outputs/figures/predictive_state.png)
+The eight-coordinate state retains 97.3% of the full-history predictive improvement for Terran,
+99.8% for Protoss, and 95.3% for Zerg. Four coordinates retain 72.3%, 82.3%, and 78.7%. Terran's
+tenth coordinate raises retention to essentially 100%; Protoss and Zerg have no material gap left
+at eight.
 
-Mean grouped-CV R² for the next-120-second allocation target is:
+The result is not driven by one aggregate target. Averaged across races, the eight-dimensional
+state nearly matches the full history for expansion (.219 versus .220 R²), gas (.293 versus .296),
+ground production (.339 versus .340), technology (.260 versus .262), upgrades (.607 versus .609),
+and each army channel. The detailed held-out rows are in
+[`temporal_target_performance.csv`](outputs/tables/temporal_target_performance.csv).
 
-| Representation | Terran | Protoss | Zerg |
-|---|---:|---:|---:|
-| Time/match/tournament context | .067 | .068 | .136 |
-| Context + six hard regimes | .091 | .088 | .161 |
-| Context + PCA retaining 90% variance | .186 | .191 | .272 |
-| Context + full continuous state | **.248** | **.238** | **.315** |
-| Full state + 60-second change | .250 | .242 | .324 |
-| History + player identity | .248 | .238 | .321 |
+This is the clearest answer the current data permit: the minimal state is not eight human-named
+strategies. It is approximately eight continuous predictive coordinates whose combinations encode
+the future consequences of a much larger history.
 
-The full state beats six labels by .150–.157 R² and the 90%-variance bottleneck by .043–.062.
-A simple ridge model already extracts this signal. One additional state difference gives at most
-.009, and identity gives no conditional gain. This does not imply that memory is useless under fog
-of war—there it is required to reconstruct hidden state—but it does reject architecture-first claims
-that long action history or a player embedding is the key when current state is available. Fold-level
-values are in [`future_prediction.csv`](outputs/tables/future_prediction.csv).
+### 3. Discretization discards information even when it is soft and temporal
 
-The representation is not merely memorizing one patch era. Training on 2019 and testing directly on
-2023–24 gives full-state R² .231 Terran, .183 Protoss, and .281 Zerg; reversing eras gives .240,
-.221, and .263. Full continuous state wins every race/direction over hard regimes and PCA
-([cross-era table](outputs/tables/cross_period_prediction.csv)). Predictability is strongest around
-the opening: at 180 seconds full-state R² is .313/.281/.235 for T/P/Z. It falls to
-.127/.094/.132 at 480 seconds as interaction, losses, positioning, and tactics—omitted here—matter
-more ([time table](outputs/tables/early_predictability.csv)).
+An eight-state HMM has seven code channels. In the target-aware predictive space, its hard code
+scores .255/.214/.255 and its soft filtering posterior .268/.229/.266 for Terran/Protoss/Zerg. A
+static eight-component soft mixture does slightly better at .280/.239/.272. A four-state hybrid
+with four continuous residuals uses seven channels and reaches .303/.256/.292. All trail the
+four-channel continuous code at .324/.291/.316.
 
-### 4. Early observations are useful, but a static opening label expires
+Increasing K does not reveal a stable small vocabulary. Soft predictive HMM scores rise throughout
+K=2,4,8,16,24. Even at K=24 (23 channels), they reach only .325/.260/.313, below the eight-coordinate
+continuous code. Static 24-component mixtures are also below it at .342/.279/.324. The absence of a
+small-K plateau, use of roughly 19–21 effective states at K=24, and shrinking dwell time as K grows
+look like progressively finer quantization of a continuum rather than discovery of a finite lexicon.
 
-![Opening cues, human signatures, and AlphaStar signatures](outputs/figures/early_cues_and_signatures.png)
+HMM states nevertheless have real temporal persistence. At K=8, the probability of remaining in
+the same state over the next 30 seconds exceeds the time-conditioned marginal expectation by .628
+Terran, .643 Protoss, and .527 Zerg; median dwell is 90–100 seconds. Persistence is therefore a
+regularity in play, but it is not sufficient for the stronger claim that those modes are a compact
+predictive state.
 
-At three minutes, the 20 most variable milestone counts obtain R² .301 Terran, .312 Protoss, and
-.254 Zerg, essentially matching or slightly exceeding the contemporaneous full-state values
-.313/.281/.235. At four minutes they retain .141/.270/.234 versus .168/.288/.267. At six minutes,
-even 50 cues fall to .150/.129/.107 versus .180/.158/.194 for current state. Openings are therefore
-highly informative early; continuing inference must track what happened afterward
-([cue-budget table](outputs/tables/milestone_cue_predictability.csv)).
+### 4. Change points are not reliable commitment boundaries
 
-This is an **omniscient upper bound**, not a deployable scouting result: replay milestones include
-events whether or not the opponent saw them. It motivates the next experiment, but does not show
-that 20 actual sightings are sufficient.
+![Persistence and change-point diagnostics](outputs/figures/temporal_persistence_change_points.png)
 
-### 5. Policy signatures exist, but mechanics dominate identity
+PELT change points were fit to eight-dimensional unsupervised trajectories under penalties 2, 4,
+8, and 16. Their alignment with nearby directional commitments—expansion, air production, or
+technology—was compared with time-matched non-change points. With per-time standard scaling,
+Terran shows only a .003–.024 alignment lift; Protoss is near zero or negative and Zerg negative.
+Under robust per-time scaling, all three races are negative or effectively zero.
 
-For the 12 most-sampled players of each race (chance .083), held-out-tournament identity accuracy
-from six-minute strategic state is .172 Terran, .131 Protoss, and .181 Zerg; opening milestones give
-.219/.140/.192. Mechanics give .734/.614/.567. Adding strategic state to mechanics does not help.
-Players have reusable strategic preferences, but identity is chiefly a mechanical fingerprint and
-does not improve next-policy forecasts once state is known
-([player table](outputs/tables/player_signatures.csv)).
+The result is sensitive to scaling and fails the cross-race criterion. There are persistent
+trajectory segments, but generic geometric boundaries should not be interpreted as strategic
+decisions without a target-aware definition.
 
-In paired AlphaStar Battle.net games, strategic state distinguishes bot from its human opponent at
-AUC .761 by three minutes and .875 by eight minutes. Mechanics separate them perfectly at every
-cutoff. This establishes that a learned agent can have an exploitable policy signature, but the
-mechanical result is a confound rather than a strategic discovery, and 2019 AlphaStar is not a proxy
-for today's competition bots ([bot table](outputs/tables/bot_signature.csv)).
+### 5. The conclusion survives the main artifact checks
 
-Finally, omniscient state predicts eventual winner only weakly at three minutes (AUC .570), reaching
-.716 at six and .789 at eight. Early “who wins?” is thus a poorer learning target than “what will the
-opponent invest in next?” ([win table](outputs/tables/win_predictability.csv)).
+![Robustness across scaling, history span, matchups, and eras](outputs/figures/temporal_robustness.png)
 
-## Tempting formulations not supported
+**Time progression and scaling.** Per-time standardization is the primary analysis. Global,
+per-time standard, and per-time robust transformations change absolute scores, but none makes the
+discrete models beat the continuous frontier. The targets are direct event counts and are never
+simplex-normalized, avoiding the corner geometry that affected the earlier allocation-motif
+analysis.
 
-1. **A finite global strategy taxonomy.** Weak race-level separation, stronger but unbalanced
-   matchup-specific branches, and much better continuous forecasts contradict it.
-2. **An extremely low-dimensional strategic manifold.** Sixteen to nineteen components are needed
-   for 80% variance at six minutes; aggressive PCA also loses forecast signal.
-3. **Build order as a game-long state.** Milestones are excellent opening cues but decay markedly by
-   six minutes. A bot needs a state estimate that updates after the opening.
-4. **Player identity as the main conditioning variable.** Strategic identity is modest and adds no
-   forecast value after current state; mechanical identity is strong but not the target.
-5. **A single hard policy mode.** Army/economy/technology motifs are real output directions, yet two
-   common modes overlap and rare technology pulses occupy only a few percent of windows. Use soft
-   probabilities and continuous magnitudes.
-6. **Early win prediction as the research objective.** It is weak even with forbidden omniscient
-   information and gives a bot less actionable detail than allocation and hidden-tech forecasts.
-7. **A large sequence architecture as the contribution.** With full state, a linear model captures
-   substantial transferable signal and recent history adds little. Model complexity should be
-   earned by the partial-observation benchmark.
+**History length.** On a fixed holdout, current state alone reaches .315/.266/.331 for
+Terran/Protoss/Zerg. Adding 60 seconds of history reaches .372/.311/.353; extending to 120 seconds
+reaches .379/.308/.352. Thus explicit memory helps, but most of its benefit is inside 60 seconds.
+This does not mean earlier history can never matter; it says the current target and state summary
+show little incremental linear value beyond that horizon.
 
-These are negative results about the measured macro-strategic state, not proofs about every meaning
-of “strategy.” Spatial tactics, army positioning, multi-pronged intent, and control are intentionally
-outside this representation.
+**Matchups.** Across all nine player-race/opponent-race combinations, the general ordering remains
+full history above compact continuous above hard/soft HMM codes. Low-sample or difficult same-race
+matchups have lower scores, but they do not reverse the structural conclusion.
+
+**Eras.** Training on 2019 and testing on 2023–24, and reversing the direction, preserves the
+compact continuous result. The eight-coordinate predictive code nearly matches the full history in
+every race and direction. For example, 2019→recent R² is .283 versus .284 for Terran, .228 versus
+.227 for Protoss, and .297 versus .297 for Zerg. The exact transfer table is
+[`temporal_predictive_cross_era.csv`](outputs/tables/temporal_predictive_cross_era.csv).
+
+**Held-out games.** All main frontier values are means of three game-grouped folds; no player's
+future window appears in the training fold used to construct its representation.
+
+### 6. The hybrid result is a lead, not yet the conclusion
+
+The largest tested target-aware hybrid uses an eight-state posterior plus eight continuous
+residuals, or 15 output channels. It scores .370 Terran and .314 Protoss, below the
+eight-coordinate continuous state. For Zerg it reaches .349, about .007 above both the continuous
+state and full-history ridge. The gain is positive in all three folds and also appears in both
+cross-era directions (.301 versus .297 for 2019→recent and .282 versus .276 for recent→2019).
+
+Three interpretations remain viable: Zerg contains genuine persistent branching conditional on a
+continuous state; the HMM supplies a useful nonlinear basis expansion; or the gain comes from the
+larger code and model class. A matched nonlinear continuous model, repeated random starts, and
+additional strategic targets are needed to discriminate them. It would be premature to call the
+whole game hybrid on this evidence.
+
+## What the evidence rules out
+
+1. **A small finite global strategy vocabulary.** Hard states are lossy, soft states remain lossy,
+   and no small-K saturation appears.
+2. **Clustering as a substitute for predictive sufficiency.** Persistent or visually separated
+   regions do not preserve the same future information as continuous coordinates.
+3. **A tiny universal continuous manifold.** Unsupervised history needs 64–128 dimensions to retain
+   90%–95% of predictive lift. Eight dimensions are sufficient only relative to the chosen target
+   vector and horizon.
+4. **Build order as a game-long state.** The initial analysis found opening milestones useful early
+   but much weaker by six minutes; the new lag-history result likewise favors an updating state.
+5. **Generic geometric change points as decision labels.** Alignment with direct commitments is
+   small, race-inconsistent, and scaling-sensitive.
+6. **A proven universal hybrid ontology.** The Zerg result is too small and unmatched in model
+   capacity to support that claim.
+7. **Architecture-first framing.** A linear target-aware bottleneck already compresses nearly all
+   measured predictive information. Added machinery must beat this frontier, not merely fit replay
+   trajectories.
+
+These are claims about macro-strategic commitments represented in tracker data. They do not cover
+positioning, attacks, retreats, scouting intent, spell use, or micro. Failure to predict those from
+the eight-coordinate code would not contradict this result; it would expand the target definition
+and may expand the minimal state.
 
 ## Recommended research problem
 
-### Thesis question
+### Thesis
 
-> Can a calibrated belief over an opponent's hidden continuous macro state and short-horizon
-> allocation predict policy under real fog of war across unseen opponents and patches, and does
-> acting on that belief improve competitive win rate over build-order and last-seen-state baselines?
+> Learn the smallest causal predictive state that is jointly sufficient for strategically
+> meaningful SC2 commitments, determine when continuous state is insufficient, and test whether
+> acting through that state improves decisions in a competitive bot.
 
-The estimator receives only legal bot observations: timestamped sightings, observed upgrades and
-structures, deaths, map/scout coverage, negative evidence (“this location was seen and empty”), and
-the bot's own actions. It outputs:
+The thesis contribution should be empirical and structural rather than an architecture claim:
 
-- a distribution over hidden workers, bases, production, technology, and coarse army composition;
-- calibrated hazards for important unseen milestones;
-- a distribution over next-120-second army/economy/technology allocation;
-- uncertainty and, optionally, soft probabilities of the three allocation motifs.
+- formalize predictive sufficiency as retained held-out improvement versus code complexity;
+- expand the target family to commitment timing/hazards, cancellations, production allocation,
+  tactical transitions, and spatially meaningful actions;
+- compare linear reduced-rank state against matched nonlinear continuous bottlenecks, vector
+  quantization, state-space mixtures, and switching-continuous models;
+- use nested game-grouped validation, opponent/tournament holdouts, later-patch transfer, multiple
+  seeds, and uncertainty intervals;
+- test whether one shared state with race-conditioned readouts or three race-specific states gives
+  the better accuracy–complexity tradeoff;
+- investigate the Zerg hybrid residual as a preregistered secondary hypothesis rather than assuming
+  it generalizes.
 
-The architecture is deliberately not fixed. Start with last-seen plus tech-tree constraints, linear
-state-space, gradient-boosted, and small recurrent/attention baselines. A neural filter, transformer,
-or world model is justified only if it improves held-out calibration and decision value. This
-positions the work against classic SC2
-[Bayesian build-order recognition](https://arxiv.org/abs/1111.3735), hidden-state work such as
-[StarCraft Defogger](https://arxiv.org/abs/1812.00054), replay macro prediction
-[models](https://arxiv.org/abs/2110.05343), offline-agent resources such as
-[AlphaStar Unplugged](https://arxiv.org/abs/2308.03526), and the 2026
-[StarWM world model](https://arxiv.org/abs/2602.14857). The contribution is not “the first SC2 world
-model”; it is a calibrated, opponent-conditioned strategic belief tied to competitive decisions.
+Scientifically, this asks whether strategic state is best defined by predictive equivalence in an
+adaptive multi-agent process. It separates three notions often conflated in game AI: compression of
+observations, human-interpretable modes, and sufficiency for future policy. SC2 is valuable because
+the relevant state must summarize delayed, concurrent, and partly irreversible commitments, while
+opponents and balance eras shift the data distribution.
 
-### Why this is scientifically interesting
+### Competitive bot
 
-SC2 makes observation endogenous: the agent chooses what to scout, and missing information may mean
-either “not present” or “not observed.” The opponent is adaptive, the dynamics change with patches,
-and strategically equivalent states can have different unit-level histories. This creates a compact
-test bed for three general questions:
+The first bot component should expose the predictive state and direct commitment forecasts through
+a stable online API. At each decision tick it should update the code from the bot's available game
+history and output calibrated hazards or expected counts for expansion, production, tech, upgrades,
+and army categories. A response layer can then compare a small set of reversible macro choices—add
+workers, production, detection, defense, or counter-tech—against those forecasts.
 
-- whether predictive equivalence, rather than human labels, yields a useful policy representation;
-- how discrete motifs and continuous state should coexist in a partially observed multi-agent model;
-- whether better calibrated prediction causes better decisions, rather than only better replay fit.
+The offline experiment should precede any strong fog-of-war claim. The present inputs are
+omniscient, so the next implementation milestone is not automatically “build a defogger.” First
+establish that the expanded full-information target set still has a compact state and that the
+state adds decision value in replay counterfactuals or a controlled bot response task. Only then
+measure how well legal observations can estimate it and whether active scouting is necessary.
 
-The empirical results supply nontrivial hypotheses: a continuous belief should beat hard classes;
-opening event compression should work early but not late; opponent identity should help mainly when
-the observed state is uncertain; and the largest initial opportunity is matchup-specific pressure
-detection, especially ZvT/ZvP.
+## Implementation order and decision gates
 
-### How it can improve a competitive bot
+1. **Package the predictive-state transformer.** Export fold-safe training and online transform
+   code, target definitions, model cards, and per-race eight-dimensional baselines.
+2. **Add targets that can falsify the eight-dimensional answer.** Include event hazards at multiple
+   horizons (30/60/120/240 seconds), cancellations, spending shares without simplex-only scoring,
+   attack/retreat commitments, and coarse spatial pressure.
+3. **Run matched nonlinear controls.** Compare the current bottleneck to kernel or small-MLP
+   reduced-rank encoders at 2/4/8/16 channels. Give hybrid models the same channel count and tune all
+   families under nested validation.
+4. **Resolve the Zerg signal.** Require repeated-seed and held-out-era improvement over the best
+   equally sized continuous nonlinear code before accepting switching structure.
+5. **Connect predictions to decisions.** In one matchup, freeze micro and compare a baseline macro
+   controller with a controller given the predictive state. Measure commitment mistakes, resource
+   loss, and paired-game win rate—not replay R² alone.
+6. **Only after those gates, study partial observation.** Replace omniscient inputs with legal
+   observations and evaluate state-estimation calibration. This is a possible second stage, not the
+   current structural conclusion.
 
-The prediction is actionable at the time scale where macro choices are still reversible. A bot can:
+The go/no-go rule is concrete. Continue treating the state as continuous unless a discrete or
+hybrid model beats an equally sized nonlinear continuous code across seeds, held-out games, and at
+least one era transfer, while improving a downstream bot decision. Increase state dimension or
+abandon a clean compact-state claim if new target families do not retain at least 90% of full-history
+predictive improvement at a practical code size.
 
-- distinguish pressure from macro and choose workers, defenses, production, or greed accordingly;
-- schedule a scout when the expected value of resolving army-versus-tech uncertainty exceeds its
-  cost;
-- pre-position or select composition against predicted investment rather than a brittle build label;
-- retain a safe response when uncertainty is high, with hysteresis to prevent policy thrashing;
-- adapt faster to a recurring bot signature while retaining a population prior for unseen opponents.
+## Reproducibility and limitations
 
-The offline ceiling is meaningful but not a promised win-rate gain. That claim must come from paired
-games. Current public SC2 research interfaces establish the observation/action setting
-([SC2LE](https://arxiv.org/abs/1708.04782)); current community-bot replays should be acquired through
-the authenticated [AI Arena data API](https://aiarena.net/wiki/data-api/) or generated locally.
+The complete extension is implemented in
+[`scripts/run_temporal_analysis.py`](scripts/run_temporal_analysis.py), with causal utilities in
+[`src/sc2_strategy/temporal.py`](src/sc2_strategy/temporal.py) and regression tests in
+[`tests/test_temporal.py`](tests/test_temporal.py). Long stages write atomic race/fold checkpoints
+and numerical libraries are capped at eight threads by default. Final CSVs and figures are listed in
+[`outputs/analysis_manifest.json`](outputs/analysis_manifest.json). The README contains the clean
+reproduction sequence and stage controls.
 
-## What to implement next
+The principal limitations are: omniscient tracker input; protocol-dependent army and upgrade event
+timing; a linear common decoder; representation complexity measured by output channels rather than
+description length or training compute; professional-human selection bias; only two broad patch
+eras; no uncertainty intervals over all hyperparameter searches; and omission of spatial tactics.
+The predictive bottleneck is supervised by ten correlated targets, so its dimension can decrease or
+increase when the target family, horizon, or loss changes.
 
-1. **Choose one competitive matchup, preferably Terran bot versus Zerg.** The observed ZvT branch is
-   the clearest pressure/macro case and keeps a master's scope credible.
-2. **Create the legal-observation benchmark.** Install the official SC2 client/replay dependencies,
-   replay recent professional and AI Arena games through the API, and record only each player's
-   visible observations plus scout-coverage masks. Do not train from tracker omniscience at input.
-3. **Define leakage-safe targets and splits.** Retain the 120-second allocation target; add hidden
-   tech/production milestone hazards. Hold out opponents/bots, tournaments, maps, and patch periods.
-4. **Benchmark representations before architectures.** Compare build-order labels, K-means/HMM
-   regimes, last-seen tech-tree constraints, continuous filters, and soft motif mixtures. Report
-   R²/MAE plus NLL or CRPS, Brier score, calibration error, and prediction by game minute.
-5. **Build a small response portfolio.** Implement macro, anti-pressure, anti-tech, and emergency
-   defense policies behind a risk-aware selector. Freeze micro so the strategic ablation is clean.
-6. **Run causal online evaluation.** Use paired seeds/maps/opponents and bootstrap confidence
-   intervals. Compare no belief, hard build label, continuous belief, motif head, identity prior, and
-   uncertainty-aware scouting. Primary outcomes are win rate/Elo and resource loss from wrong
-   commitments; offline accuracy is secondary.
+## Concise answer: what should the thesis and bot model next, and why?
 
-The go/no-go criterion should be set before model expansion: on held-out opponents and a later patch,
-the belief must beat the best hard-label baseline in calibration and next-policy prediction, then
-produce a statistically credible paired-game improvement. If it predicts well but does not improve
-decisions, the thesis result is still scientifically useful—but the competitive bot should not carry
-the added complexity.
-
-## Limitations and claim boundary
-
-- SC2EGSet tracker data and this AlphaStar parsing are omniscient. The study establishes a target and
-  information ceiling, not real fog-of-war performance.
-- The human corpus is professional tournament play, not the ladder population; 2023–24 is “recent”
-  relative to this dataset, not necessarily the current 2026 balance patch.
-- AlphaStar supplies only one 2019 learned-agent family. No conclusion about current AI Arena bot
-  diversity follows from it.
-- Macro state omits positions, tactical engagements, active scouting coverage, cooldowns, and many
-  action-intent details. Forecast decay later in the game likely reflects these omissions.
-- K-means and a covariance-matched Gaussian null diagnose obvious compact clusters; they cannot prove
-  unimodality or exclude nonlinear local geometry.
-- The results are observational. Cross-era transfer reduces, but does not eliminate, patch, map,
-  selection, and opponent confounding.
-
-Within those boundaries, the conclusion is strong enough to act on: **model strategy as a
-continually updated predictive belief with soft local motifs, not as a one-time discrete label.**
+The thesis should model **a minimal continuous predictive state for a richer, multi-horizon set of
+strategic commitments**, with an equally sized nonlinear continuous control used to test the small
+Zerg switching signal. The bot should first consume that state as an online interface for predicting
+production, expansion, technology, upgrades, and army commitments, then test whether those forecasts
+improve macro responses. Eight target-aware coordinates currently preserve at least 95% of the
+available held-out signal in every race, while discrete states lose information and hybrids have not
+earned their extra complexity. Fog-of-war estimation and architecture choice should wait until this
+expanded full-information state and its decision value are validated.

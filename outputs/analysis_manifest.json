@@ -6,6 +6,7 @@
     "cluster_profiles_matchup.csv",
     "clusterability.csv",
     "clusterability_matchup.csv",
+    "commitment_target_summary.csv",
     "corpus_summary.csv",
     "cross_period_prediction.csv",
     "dimensionality.csv",
@@ -14,11 +15,28 @@
     "milestone_cue_predictability.csv",
     "pca_loadings.csv",
     "player_signatures.csv",
+    "temporal_artifact_sensitivity.csv",
+    "temporal_change_points.csv",
+    "temporal_cross_era.csv",
+    "temporal_history_span.csv",
+    "temporal_hmm_persistence.csv",
+    "temporal_matchup_robustness.csv",
+    "temporal_predictive_cross_era.csv",
+    "temporal_predictive_hmm_persistence.csv",
+    "temporal_predictive_sweep.csv",
+    "temporal_representation_frontier.csv",
+    "temporal_representation_sweep.csv",
+    "temporal_target_performance.csv",
     "win_predictability.csv"
   ],
   "figures": [
+    "commitment_target_prediction.png",
     "early_cues_and_signatures.png",
+    "predictive_bottleneck_frontier.png",
     "predictive_state.png",
-    "structure_diagnostics.png"
+    "structure_diagnostics.png",
+    "temporal_persistence_change_points.png",
+    "temporal_representation_frontier.png",
+    "temporal_robustness.png"
   ]
 }

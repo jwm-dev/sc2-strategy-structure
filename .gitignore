@@ -16,6 +16,7 @@ data/processed/*
 # Generated analysis products (selected final figures/tables are force-added).
 outputs/logs/
 outputs/models/
+outputs/checkpoints/
 
 # An unused third-party parser smoke test; the supported pipeline uses s2protocol.
 tools/
