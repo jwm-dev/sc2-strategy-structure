@@ -1,0 +1,1969 @@
+{
+  "held_out_data": {
+    "games": 10,
+    "transitions": 194,
+    "results": {
+      "Result.Victory": 4,
+      "Result.Tie": 6
+    },
+    "opponents": {
+      "macro_roach": 4,
+      "mutalisk": 2,
+      "roach_hydra": 4
+    },
+    "maps": {
+      "KairosJunctionLE": 7,
+      "PortAleksanderLE": 3
+    }
+  },
+  "models": {
+    "observation": {
+      "label": "observation",
+      "artifact": "outputs/models/live/observation-z128.pt",
+      "kind": "observation",
+      "latent_dim": 128,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.5358689427375793,
+      "future_privileged_normalized_mae": 0.3840785026550293,
+      "hidden_current_normalized_mae": 0.41618528962135315,
+      "greedy_behavior_agreement": 0.15463917525773196,
+      "greedy_action_counts": [
+        83,
+        1,
+        47,
+        7,
+        18,
+        38
+      ],
+      "mean_q_margin": 0.08982644975185394,
+      "mean_commitment_entropy_bits": 0.9108914136886597,
+      "mean_entropy_when_scout_selected": 0.9248780608177185,
+      "mean_entropy_when_other_selected": 0.9074842929840088,
+      "scout_selection_count": 38,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.5173992673992673,
+          "average_precision": 0.20408075459214975,
+          "brier": 0.1411689817905426
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.727027027027027,
+          "average_precision": 0.6440824645616858,
+          "brier": 0.21312013268470764
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.49722222222222223,
+          "average_precision": 0.07444557970489162,
+          "brier": 0.14937078952789307
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.692063492063492,
+          "average_precision": 0.048637671986376724,
+          "brier": 0.11031311750411987
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.6510985561833019,
+          "average_precision": 0.48832239752237727,
+          "brier": 0.2063150703907013
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.16666666666666663,
+          "average_precision": 0.009178187403993855,
+          "brier": 0.12081000953912735
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.35743075609207153,
+          "standard_error": 0.026101427500017055
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.3799177763553766,
+          "standard_error": 0.048092466121622365
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.36423641585168387,
+          "standard_error": 0.029875521028254172
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.3999218815757382,
+          "standard_error": 0.03837315106136332
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.4210117951863342,
+          "standard_error": 0.03328772640540593
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.3817875555583409,
+          "standard_error": 0.03504425657397583
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.3625895380973816,
+          "current_normalized_mae": 0.7872984409332275,
+          "future_raw_mae": 0.3297051191329956,
+          "future_normalized_mae": 0.7158958315849304
+        },
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 32.576290130615234,
+          "current_normalized_mae": 0.7867192029953003,
+          "future_raw_mae": 27.92378807067871,
+          "future_normalized_mae": 0.6743610501289368
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.28310683369636536,
+          "current_normalized_mae": 0.7306278347969055,
+          "future_raw_mae": 0.2789185047149658,
+          "future_normalized_mae": 0.7198188304901123
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 36.598663330078125,
+          "current_normalized_mae": 0.7119823098182678,
+          "future_raw_mae": 35.0897102355957,
+          "future_normalized_mae": 0.6826274991035461
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 4.569971561431885,
+          "current_normalized_mae": 0.6790691018104553,
+          "future_raw_mae": 4.465153217315674,
+          "future_normalized_mae": 0.6634937524795532
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 470.27423095703125,
+          "current_normalized_mae": 0.6526888012886047,
+          "future_raw_mae": 435.11883544921875,
+          "future_normalized_mae": 0.603896975517273
+        },
+        {
+          "feature": "opponent_unit_health",
+          "current_raw_mae": 5441.2958984375,
+          "current_normalized_mae": 0.6372223496437073,
+          "future_raw_mae": 4782.3037109375,
+          "future_normalized_mae": 0.5600487589836121
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 1.4047763347625732,
+          "current_normalized_mae": 0.6203375458717346,
+          "future_raw_mae": 1.3323516845703125,
+          "future_normalized_mae": 0.5883554220199585
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 59.20236587524414,
+          "current_normalized_mae": 0.5916130542755127,
+          "future_raw_mae": 58.584903717041016,
+          "future_normalized_mae": 0.5854427218437195
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.7862539887428284,
+          "current_normalized_mae": 0.5901741981506348,
+          "future_raw_mae": 0.9024655222892761,
+          "future_normalized_mae": 0.6774043440818787
+        },
+        {
+          "feature": "opponent_supply_army",
+          "current_raw_mae": 23.043155670166016,
+          "current_normalized_mae": 0.5841580033302307,
+          "future_raw_mae": 20.224958419799805,
+          "future_normalized_mae": 0.5127149820327759
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.6470773220062256,
+          "current_normalized_mae": 0.5791341662406921,
+          "future_raw_mae": 0.7999935150146484,
+          "future_normalized_mae": 0.715994119644165
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 354.81365966796875,
+          "current_normalized_mae": 0.5770695805549622,
+          "future_raw_mae": 444.5004577636719,
+          "future_normalized_mae": 0.7229363918304443
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.2591160535812378,
+          "current_normalized_mae": 0.5721209049224854,
+          "future_raw_mae": 1.2337379455566406,
+          "future_normalized_mae": 0.5605895519256592
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 11.84685230255127,
+          "current_normalized_mae": 0.5673629641532898,
+          "future_raw_mae": 14.229043006896973,
+          "future_normalized_mae": 0.6814495325088501
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 10.814665794372559,
+          "current_normalized_mae": 0.5634899139404297,
+          "future_raw_mae": 12.805893898010254,
+          "future_normalized_mae": 0.6672413349151611
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 870.3487548828125,
+          "current_normalized_mae": 0.5506805181503296,
+          "future_raw_mae": 629.1075439453125,
+          "future_normalized_mae": 0.3980441987514496
+        },
+        {
+          "feature": "worker_advantage",
+          "current_raw_mae": 10.643821716308594,
+          "current_normalized_mae": 0.5432124733924866,
+          "future_raw_mae": 11.99596881866455,
+          "future_normalized_mae": 0.6122199892997742
+        },
+        {
+          "feature": "army_value_advantage",
+          "current_raw_mae": 1801.9761962890625,
+          "current_normalized_mae": 0.5017785429954529,
+          "future_raw_mae": 2099.82421875,
+          "future_normalized_mae": 0.584717333316803
+        },
+        {
+          "feature": "opponent_supply_used",
+          "current_raw_mae": 27.093984603881836,
+          "current_normalized_mae": 0.4775960445404053,
+          "future_raw_mae": 29.823240280151367,
+          "future_normalized_mae": 0.5257056951522827
+        }
+      ],
+      "greedy_oracle_agreement": 0.36597938144329895
+    },
+    "belief": {
+      "label": "belief",
+      "artifact": "outputs/models/live/belief-z128.pt",
+      "kind": "belief",
+      "latent_dim": 128,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.49507904052734375,
+      "future_privileged_normalized_mae": 0.2866898477077484,
+      "hidden_current_normalized_mae": 0.33821579813957214,
+      "greedy_behavior_agreement": 0.19072164948453607,
+      "greedy_action_counts": [
+        69,
+        7,
+        17,
+        32,
+        30,
+        39
+      ],
+      "mean_q_margin": 0.1630338877439499,
+      "mean_commitment_entropy_bits": 0.7449338436126709,
+      "mean_entropy_when_scout_selected": 0.7665286660194397,
+      "mean_entropy_when_other_selected": 0.7395002841949463,
+      "scout_selection_count": 39,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.4528388278388279,
+          "average_precision": 0.1274958739849396,
+          "brier": 0.1305433213710785
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.7800675675675676,
+          "average_precision": 0.6720359004720546,
+          "brier": 0.1925870031118393
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.4916666666666667,
+          "average_precision": 0.07381703881348778,
+          "brier": 0.09297779947519302
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.5841269841269842,
+          "average_precision": 0.03495553056492341,
+          "brier": 0.0706741213798523
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.7369742623979912,
+          "average_precision": 0.6407921143895947,
+          "brier": 0.18471069633960724
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.5520833333333334,
+          "average_precision": 0.017049908544551868,
+          "brier": 0.04650307074189186
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.2723365983655376,
+          "standard_error": 0.02063216516576309
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.2628357129601332,
+          "standard_error": 0.030381452174539605
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.27202494265068144,
+          "standard_error": 0.02367586396336932
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.29305441533365556,
+          "standard_error": 0.02869777515360337
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.3238933100882504,
+          "standard_error": 0.025583733012399065
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.2914550783378737,
+          "standard_error": 0.030888420968192644
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.2891576886177063,
+          "current_normalized_mae": 0.7462435960769653,
+          "future_raw_mae": 0.30330973863601685,
+          "future_normalized_mae": 0.7827665209770203
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.2556380033493042,
+          "current_normalized_mae": 0.6093232035636902,
+          "future_raw_mae": 0.2558538317680359,
+          "future_normalized_mae": 0.6098376512527466
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 371.52264404296875,
+          "current_normalized_mae": 0.604245126247406,
+          "future_raw_mae": 417.2659606933594,
+          "future_normalized_mae": 0.6786421537399292
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 4.054993152618408,
+          "current_normalized_mae": 0.6025465726852417,
+          "future_raw_mae": 3.612419843673706,
+          "future_normalized_mae": 0.5367829203605652
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.6205939650535583,
+          "current_normalized_mae": 0.5554315447807312,
+          "future_raw_mae": 0.6243268251419067,
+          "future_normalized_mae": 0.5587724447250366
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 28.185455322265625,
+          "current_normalized_mae": 0.5483136177062988,
+          "future_raw_mae": 29.58445930480957,
+          "future_normalized_mae": 0.5755295753479004
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 54.5096435546875,
+          "current_normalized_mae": 0.5447183847427368,
+          "future_raw_mae": 53.11855697631836,
+          "future_normalized_mae": 0.5308171510696411
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.7064588069915771,
+          "current_normalized_mae": 0.5302786827087402,
+          "future_raw_mae": 0.6910127997398376,
+          "future_normalized_mae": 0.5186846852302551
+        },
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 21.90264892578125,
+          "current_normalized_mae": 0.5289502143859863,
+          "future_raw_mae": 21.330324172973633,
+          "future_normalized_mae": 0.515128493309021
+        },
+        {
+          "feature": "opponent_count_air_tech",
+          "current_raw_mae": 0.18807527422904968,
+          "current_normalized_mae": 0.509606122970581,
+          "future_raw_mae": 0.19172802567481995,
+          "future_normalized_mae": 0.5195035934448242
+        },
+        {
+          "feature": "opponent_supply_army",
+          "current_raw_mae": 19.780235290527344,
+          "current_normalized_mae": 0.5014410018920898,
+          "future_raw_mae": 13.628055572509766,
+          "future_normalized_mae": 0.34547948837280273
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.2231784462928772,
+          "current_normalized_mae": 0.48459216952323914,
+          "future_raw_mae": 0.20651865005493164,
+          "future_normalized_mae": 0.44841837882995605
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.0657047033309937,
+          "current_normalized_mae": 0.4842380881309509,
+          "future_raw_mae": 1.0083179473876953,
+          "future_normalized_mae": 0.4581625163555145
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 1.0741504430770874,
+          "current_normalized_mae": 0.4743359088897705,
+          "future_raw_mae": 0.9822492599487305,
+          "future_normalized_mae": 0.433753103017807
+        },
+        {
+          "feature": "opponent_count_other_tech",
+          "current_raw_mae": 0.3333960771560669,
+          "current_normalized_mae": 0.46747663617134094,
+          "future_raw_mae": 0.28362753987312317,
+          "future_normalized_mae": 0.39769288897514343
+        },
+        {
+          "feature": "opponent_unit_energy",
+          "current_raw_mae": 52.10837936401367,
+          "current_normalized_mae": 0.46199584007263184,
+          "future_raw_mae": 52.60084915161133,
+          "future_normalized_mae": 0.4663620889186859
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 330.8796691894531,
+          "current_normalized_mae": 0.45922452211380005,
+          "future_raw_mae": 274.77423095703125,
+          "future_normalized_mae": 0.3813563585281372
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 8.755589485168457,
+          "current_normalized_mae": 0.45620331168174744,
+          "future_raw_mae": 7.854799270629883,
+          "future_normalized_mae": 0.409268319606781
+        },
+        {
+          "feature": "opponent_count_supply",
+          "current_raw_mae": 2.778635025024414,
+          "current_normalized_mae": 0.43939244747161865,
+          "future_raw_mae": 2.033043384552002,
+          "future_normalized_mae": 0.32149019837379456
+        },
+        {
+          "feature": "opponent_count_roach",
+          "current_raw_mae": 5.106380939483643,
+          "current_normalized_mae": 0.43933385610580444,
+          "future_raw_mae": 3.7410552501678467,
+          "future_normalized_mae": 0.32186636328697205
+        }
+      ],
+      "greedy_oracle_agreement": 0.29381443298969073
+    },
+    "oracle": {
+      "label": "oracle",
+      "artifact": "outputs/models/live/oracle-z128.pt",
+      "kind": "oracle",
+      "latent_dim": 128,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.5369359254837036,
+      "future_privileged_normalized_mae": 0.36099013686180115,
+      "hidden_current_normalized_mae": 0.39506274461746216,
+      "greedy_behavior_agreement": 0.14432989690721648,
+      "greedy_action_counts": [
+        51,
+        31,
+        15,
+        26,
+        29,
+        42
+      ],
+      "mean_q_margin": 0.14136449992656708,
+      "mean_commitment_entropy_bits": 0.8704692125320435,
+      "mean_entropy_when_scout_selected": 0.8562755584716797,
+      "mean_entropy_when_other_selected": 0.8743911385536194,
+      "scout_selection_count": 42,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.5345695970695972,
+          "average_precision": 0.16179978580090407,
+          "brier": 0.16366688907146454
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.731981981981982,
+          "average_precision": 0.67848630042846,
+          "brier": 0.20403093099594116
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.7011904761904761,
+          "average_precision": 0.1134827196668458,
+          "brier": 0.10470260679721832
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.8740740740740741,
+          "average_precision": 0.11365079365079366,
+          "brier": 0.08231944590806961
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.7417451349654739,
+          "average_precision": 0.6320101256826662,
+          "brier": 0.19159580767154694
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.17447916666666669,
+          "average_precision": 0.009106992079128302,
+          "brier": 0.0848875343799591
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.34602239199223056,
+          "standard_error": 0.02651136663731978
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.3686744742668592,
+          "standard_error": 0.0428929929902827
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.3396324710476966,
+          "standard_error": 0.026543047775002278
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.36339795445242234,
+          "standard_error": 0.038447067663757245
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.3895584022005399,
+          "standard_error": 0.028037572080431967
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.362672070307391,
+          "standard_error": 0.03119401280051556
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 29.779550552368164,
+          "current_normalized_mae": 0.719177782535553,
+          "future_raw_mae": 28.747997283935547,
+          "future_normalized_mae": 0.6942657232284546
+        },
+        {
+          "feature": "opponent_supply_used",
+          "current_raw_mae": 39.73152160644531,
+          "current_normalized_mae": 0.7003627419471741,
+          "future_raw_mae": 20.911026000976562,
+          "future_normalized_mae": 0.36860665678977966
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 35.9626579284668,
+          "current_normalized_mae": 0.699609637260437,
+          "future_raw_mae": 35.85086441040039,
+          "future_normalized_mae": 0.6974348425865173
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.26604631543159485,
+          "current_normalized_mae": 0.6865989565849304,
+          "future_raw_mae": 0.27263110876083374,
+          "future_normalized_mae": 0.7035926580429077
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.30801618099212646,
+          "current_normalized_mae": 0.6688021421432495,
+          "future_raw_mae": 0.26311194896698,
+          "future_normalized_mae": 0.5713006258010864
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.3270018100738525,
+          "current_normalized_mae": 0.6029670834541321,
+          "future_raw_mae": 1.1128194332122803,
+          "future_normalized_mae": 0.5056462287902832
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.24749892950057983,
+          "current_normalized_mae": 0.5899234414100647,
+          "future_raw_mae": 0.23927326500415802,
+          "future_normalized_mae": 0.5703172087669373
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 359.5686950683594,
+          "current_normalized_mae": 0.5848032236099243,
+          "future_raw_mae": 384.6222229003906,
+          "future_normalized_mae": 0.6255503296852112
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 3.8062498569488525,
+          "current_normalized_mae": 0.5655848383903503,
+          "future_raw_mae": 4.075544357299805,
+          "future_normalized_mae": 0.6056002974510193
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.6308505535125732,
+          "current_normalized_mae": 0.5646111965179443,
+          "future_raw_mae": 0.6122742295265198,
+          "future_normalized_mae": 0.5479853749275208
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 11.68582534790039,
+          "current_normalized_mae": 0.5596511363983154,
+          "future_raw_mae": 9.390035629272461,
+          "future_normalized_mae": 0.4497024416923523
+        },
+        {
+          "feature": "opponent_supply_cap",
+          "current_raw_mae": 30.165929794311523,
+          "current_normalized_mae": 0.5575376749038696,
+          "future_raw_mae": 19.92462921142578,
+          "future_normalized_mae": 0.36825424432754517
+        },
+        {
+          "feature": "opponent_supply_army",
+          "current_raw_mae": 21.066255569458008,
+          "current_normalized_mae": 0.5340424180030823,
+          "future_raw_mae": 16.1121883392334,
+          "future_normalized_mae": 0.4084537923336029
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 51.341251373291016,
+          "current_normalized_mae": 0.5130564570426941,
+          "future_raw_mae": 51.40226364135742,
+          "future_normalized_mae": 0.5136661529541016
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.677342414855957,
+          "current_normalized_mae": 0.5084235072135925,
+          "future_raw_mae": 0.7419331073760986,
+          "future_normalized_mae": 0.5569062232971191
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 792.0895385742188,
+          "current_normalized_mae": 0.5011649131774902,
+          "future_raw_mae": 594.435302734375,
+          "future_normalized_mae": 0.3761066496372223
+        },
+        {
+          "feature": "opponent_count_other_tech",
+          "current_raw_mae": 0.35179027915000916,
+          "current_normalized_mae": 0.49326837062835693,
+          "future_raw_mae": 0.29407718777656555,
+          "future_normalized_mae": 0.4123450219631195
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 345.8620300292969,
+          "current_normalized_mae": 0.48001837730407715,
+          "future_raw_mae": 391.2760925292969,
+          "future_normalized_mae": 0.543048083782196
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 9.111969947814941,
+          "current_normalized_mae": 0.47477224469184875,
+          "future_raw_mae": 8.508502960205078,
+          "future_normalized_mae": 0.4433290660381317
+        },
+        {
+          "feature": "opponent_upgrade_count",
+          "current_raw_mae": 0.4598289132118225,
+          "current_normalized_mae": 0.4649809002876282,
+          "future_raw_mae": 0.4375637173652649,
+          "future_normalized_mae": 0.44246625900268555
+        }
+      ],
+      "greedy_oracle_agreement": 1.0
+    },
+    "belief_z16": {
+      "label": "belief_z16",
+      "artifact": "outputs/models/live/belief-z16.pt",
+      "kind": "belief",
+      "latent_dim": 16,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.5824779868125916,
+      "future_privileged_normalized_mae": 0.518312394618988,
+      "hidden_current_normalized_mae": 0.4673825204372406,
+      "greedy_behavior_agreement": 0.16494845360824742,
+      "greedy_action_counts": [
+        31,
+        0,
+        88,
+        15,
+        55,
+        5
+      ],
+      "mean_q_margin": 0.08269211649894714,
+      "mean_commitment_entropy_bits": 0.9489552974700928,
+      "mean_entropy_when_scout_selected": 0.9723536372184753,
+      "mean_entropy_when_other_selected": 0.9483362436294556,
+      "scout_selection_count": 5,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.49290293040293043,
+          "average_precision": 0.1364737148898077,
+          "brier": 0.15806910395622253
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.6408783783783785,
+          "average_precision": 0.5918184173971119,
+          "brier": 0.2209492325782776
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.532936507936508,
+          "average_precision": 0.09709443314806109,
+          "brier": 0.15789839625358582
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.6486772486772487,
+          "average_precision": 0.04365510697032436,
+          "brier": 0.18611638247966766
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.5486503452605148,
+          "average_precision": 0.36471349300224815,
+          "brier": 0.23620936274528503
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.7005208333333333,
+          "average_precision": 0.02488425925925926,
+          "brier": 0.2020081728696823
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.4902804267983283,
+          "standard_error": 0.03210407817599771
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.528234927700116,
+          "standard_error": 0.04145786841905883
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.5058364066339675,
+          "standard_error": 0.030364359776213892
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.5267193307799678,
+          "standard_error": 0.04295009858384878
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.5514598911007246,
+          "standard_error": 0.03390389081510546
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.506528200847762,
+          "standard_error": 0.03942304955143278
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.39142370223999023,
+          "current_normalized_mae": 0.8499066829681396,
+          "future_raw_mae": 0.4024219810962677,
+          "future_normalized_mae": 0.873787522315979
+        },
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 34.82460403442383,
+          "current_normalized_mae": 0.8410161137580872,
+          "future_raw_mae": 34.20381164550781,
+          "future_normalized_mae": 0.8260239362716675
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 17.39735221862793,
+          "current_normalized_mae": 0.8331844806671143,
+          "future_raw_mae": 17.92192840576172,
+          "future_normalized_mae": 0.8583071827888489
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 15.85238265991211,
+          "current_normalized_mae": 0.8259763121604919,
+          "future_raw_mae": 15.8182373046875,
+          "future_normalized_mae": 0.8241971731185913
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.7757195234298706,
+          "current_normalized_mae": 0.8068567514419556,
+          "future_raw_mae": 1.6099262237548828,
+          "future_normalized_mae": 0.7315230965614319
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 79.38569641113281,
+          "current_normalized_mae": 0.7933063507080078,
+          "future_raw_mae": 78.42525482177734,
+          "future_normalized_mae": 0.7837086319923401
+        },
+        {
+          "feature": "opponent_collected_minerals",
+          "current_raw_mae": 4911.107421875,
+          "current_normalized_mae": 0.7825775742530823,
+          "future_raw_mae": 5024.4287109375,
+          "future_normalized_mae": 0.8006350994110107
+        },
+        {
+          "feature": "opponent_supply_cap",
+          "current_raw_mae": 40.669952392578125,
+          "current_normalized_mae": 0.7516768574714661,
+          "future_raw_mae": 40.99821853637695,
+          "future_normalized_mae": 0.7577440142631531
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 5.03205680847168,
+          "current_normalized_mae": 0.7477320432662964,
+          "future_raw_mae": 5.328151226043701,
+          "future_normalized_mae": 0.7917298674583435
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 535.607421875,
+          "current_normalized_mae": 0.7433640956878662,
+          "future_raw_mae": 563.7642822265625,
+          "future_normalized_mae": 0.7824426889419556
+        },
+        {
+          "feature": "opponent_count_supply",
+          "current_raw_mae": 4.687135219573975,
+          "current_normalized_mae": 0.7411882877349854,
+          "future_raw_mae": 5.0934929847717285,
+          "future_normalized_mae": 0.8054466843605042
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.2778697907924652,
+          "current_normalized_mae": 0.7171123623847961,
+          "future_raw_mae": 0.3163803219795227,
+          "future_normalized_mae": 0.8164983987808228
+        },
+        {
+          "feature": "opponent_unit_health",
+          "current_raw_mae": 6036.3671875,
+          "current_normalized_mae": 0.7069103121757507,
+          "future_raw_mae": 6237.5869140625,
+          "future_normalized_mae": 0.7304748892784119
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.29503756761550903,
+          "current_normalized_mae": 0.7032336592674255,
+          "future_raw_mae": 0.23193040490150452,
+          "future_normalized_mae": 0.5528152585029602
+        },
+        {
+          "feature": "opponent_supply_used",
+          "current_raw_mae": 39.84981918334961,
+          "current_normalized_mae": 0.7024480104446411,
+          "future_raw_mae": 40.794944763183594,
+          "future_normalized_mae": 0.7191081047058105
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 36.00730514526367,
+          "current_normalized_mae": 0.700478196144104,
+          "future_raw_mae": 36.596134185791016,
+          "future_normalized_mae": 0.7119331359863281
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.7681394815444946,
+          "current_normalized_mae": 0.6874848008155823,
+          "future_raw_mae": 0.8297618627548218,
+          "future_normalized_mae": 0.7426367998123169
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 411.453369140625,
+          "current_normalized_mae": 0.6691885590553284,
+          "future_raw_mae": 448.8092041015625,
+          "future_normalized_mae": 0.729944109916687
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 1039.3095703125,
+          "current_normalized_mae": 0.6575841307640076,
+          "future_raw_mae": 1213.9617919921875,
+          "future_normalized_mae": 0.7680887579917908
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 1.431265950202942,
+          "current_normalized_mae": 0.6320351362228394,
+          "future_raw_mae": 1.450041651725769,
+          "future_normalized_mae": 0.6403263211250305
+        }
+      ],
+      "greedy_oracle_agreement": 0.17010309278350516
+    },
+    "belief_z32": {
+      "label": "belief_z32",
+      "artifact": "outputs/models/live/belief-z32.pt",
+      "kind": "belief",
+      "latent_dim": 32,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.5657079815864563,
+      "future_privileged_normalized_mae": 0.49115514755249023,
+      "hidden_current_normalized_mae": 0.4686219096183777,
+      "greedy_behavior_agreement": 0.20618556701030927,
+      "greedy_action_counts": [
+        86,
+        35,
+        17,
+        2,
+        50,
+        4
+      ],
+      "mean_q_margin": 0.057928573340177536,
+      "mean_commitment_entropy_bits": 0.9433099031448364,
+      "mean_entropy_when_scout_selected": 0.9827926754951477,
+      "mean_entropy_when_other_selected": 0.9424787163734436,
+      "scout_selection_count": 4,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.35370879120879123,
+          "average_precision": 0.10584345789353826,
+          "brier": 0.19624216854572296
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.5905405405405406,
+          "average_precision": 0.5500787700110156,
+          "brier": 0.2278749942779541
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.44761904761904764,
+          "average_precision": 0.06619323930496179,
+          "brier": 0.14820872247219086
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.815873015873016,
+          "average_precision": 0.07767851713503887,
+          "brier": 0.16335314512252808
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.5383553044569994,
+          "average_precision": 0.3189035099735059,
+          "brier": 0.22101467847824097
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.4661458333333333,
+          "average_precision": 0.01401243424198948,
+          "brier": 0.20104752480983734
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.4585625063027105,
+          "standard_error": 0.029932860275364147
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.4984804346011235,
+          "standard_error": 0.04816956755695389
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.4810215610833395,
+          "standard_error": 0.031177533222355135
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.4965798273201912,
+          "standard_error": 0.042002469097985703
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.5285415657692485,
+          "standard_error": 0.03522511512455493
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.4811702700597899,
+          "standard_error": 0.03789589894549311
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 33.420806884765625,
+          "current_normalized_mae": 0.8071143627166748,
+          "future_raw_mae": 33.32604217529297,
+          "future_normalized_mae": 0.8048257827758789
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.30487221479415894,
+          "current_normalized_mae": 0.7867988348007202,
+          "future_raw_mae": 0.28763526678085327,
+          "future_normalized_mae": 0.7423146367073059
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.3620355725288391,
+          "current_normalized_mae": 0.7860956192016602,
+          "future_raw_mae": 0.3626999855041504,
+          "future_normalized_mae": 0.7875382900238037
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 16.390453338623047,
+          "current_normalized_mae": 0.7849626541137695,
+          "future_raw_mae": 16.98493766784668,
+          "future_normalized_mae": 0.8134333491325378
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 552.5458984375,
+          "current_normalized_mae": 0.7668728232383728,
+          "future_raw_mae": 551.5984497070312,
+          "future_normalized_mae": 0.7655578255653381
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 74.86634826660156,
+          "current_normalized_mae": 0.7481442093849182,
+          "future_raw_mae": 72.1104965209961,
+          "future_normalized_mae": 0.7206048369407654
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 14.307140350341797,
+          "current_normalized_mae": 0.7454626560211182,
+          "future_raw_mae": 16.34019660949707,
+          "future_normalized_mae": 0.851393461227417
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.8201510906219482,
+          "current_normalized_mae": 0.7340351939201355,
+          "future_raw_mae": 0.8326832056045532,
+          "future_normalized_mae": 0.7452514171600342
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.3079506456851959,
+          "current_normalized_mae": 0.7340124845504761,
+          "future_raw_mae": 0.29029372334480286,
+          "future_normalized_mae": 0.6919264793395996
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 4.90166711807251,
+          "current_normalized_mae": 0.7283569574356079,
+          "future_raw_mae": 4.569883823394775,
+          "future_normalized_mae": 0.6790560483932495
+        },
+        {
+          "feature": "opponent_unit_health",
+          "current_raw_mae": 6179.68603515625,
+          "current_normalized_mae": 0.7236941456794739,
+          "future_raw_mae": 6258.99462890625,
+          "future_normalized_mae": 0.7329818606376648
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 1140.198974609375,
+          "current_normalized_mae": 0.7214181423187256,
+          "future_raw_mae": 937.9124755859375,
+          "future_normalized_mae": 0.593428909778595
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 36.92485427856445,
+          "current_normalized_mae": 0.7183279991149902,
+          "future_raw_mae": 38.63995361328125,
+          "future_normalized_mae": 0.7516931295394897
+        },
+        {
+          "feature": "opponent_collected_minerals",
+          "current_raw_mae": 4365.2412109375,
+          "current_normalized_mae": 0.6955946087837219,
+          "future_raw_mae": 4751.4326171875,
+          "future_normalized_mae": 0.7571336030960083
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.9128488898277283,
+          "current_normalized_mae": 0.6851982474327087,
+          "future_raw_mae": 1.0349358320236206,
+          "future_normalized_mae": 0.7768385410308838
+        },
+        {
+          "feature": "opponent_supply_cap",
+          "current_raw_mae": 36.29275894165039,
+          "current_normalized_mae": 0.6707760095596313,
+          "future_raw_mae": 39.70869827270508,
+          "future_normalized_mae": 0.7339106202125549
+        },
+        {
+          "feature": "opponent_count_supply",
+          "current_raw_mae": 4.230602741241455,
+          "current_normalized_mae": 0.6689956784248352,
+          "future_raw_mae": 4.323090553283691,
+          "future_normalized_mae": 0.6836210489273071
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.4712642431259155,
+          "current_normalized_mae": 0.6685174703598022,
+          "future_raw_mae": 1.6808468103408813,
+          "future_normalized_mae": 0.7637482285499573
+        },
+        {
+          "feature": "opponent_count_roach",
+          "current_raw_mae": 7.711620330810547,
+          "current_normalized_mae": 0.6634789109230042,
+          "future_raw_mae": 6.76220178604126,
+          "future_normalized_mae": 0.5817945003509521
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 1.4923450946807861,
+          "current_normalized_mae": 0.65900719165802,
+          "future_raw_mae": 1.4615710973739624,
+          "future_normalized_mae": 0.6454176306724548
+        }
+      ],
+      "greedy_oracle_agreement": 0.28350515463917525
+    },
+    "belief_z64": {
+      "label": "belief_z64",
+      "artifact": "outputs/models/live/belief-z64.pt",
+      "kind": "belief",
+      "latent_dim": 64,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.5680684447288513,
+      "future_privileged_normalized_mae": 0.4180605411529541,
+      "hidden_current_normalized_mae": 0.4401094913482666,
+      "greedy_behavior_agreement": 0.1958762886597938,
+      "greedy_action_counts": [
+        113,
+        0,
+        26,
+        0,
+        21,
+        34
+      ],
+      "mean_q_margin": 0.12798619270324707,
+      "mean_commitment_entropy_bits": 0.8750491738319397,
+      "mean_entropy_when_scout_selected": 0.8704217672348022,
+      "mean_entropy_when_other_selected": 0.8760325312614441,
+      "scout_selection_count": 34,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.5098443223443223,
+          "average_precision": 0.1392917421841749,
+          "brier": 0.15110430121421814
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.565990990990991,
+          "average_precision": 0.545249279422643,
+          "brier": 0.22075586020946503
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.5273809523809524,
+          "average_precision": 0.09992307090271055,
+          "brier": 0.1210612952709198
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.3058201058201059,
+          "average_precision": 0.028517283277503885,
+          "brier": 0.092450350522995
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.46779661016949153,
+          "average_precision": 0.27449579006073654,
+          "brier": 0.2362699955701828
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.5390625,
+          "average_precision": 0.01660698851710088,
+          "brier": 0.10539968311786652
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.395337970987443,
+          "standard_error": 0.02585490777462874
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.40976163286429185,
+          "standard_error": 0.038039777943393256
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.40557846675316495,
+          "standard_error": 0.02599727246997967
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.43751960656335276,
+          "standard_error": 0.03734977519798079
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.44114434015419746,
+          "standard_error": 0.02928430390334825
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.4180299224598067,
+          "standard_error": 0.030780163456834073
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 32.943668365478516,
+          "current_normalized_mae": 0.795591413974762,
+          "future_raw_mae": 31.72703742980957,
+          "future_normalized_mae": 0.7662097215652466
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.35404399037361145,
+          "current_normalized_mae": 0.7687433362007141,
+          "future_raw_mae": 0.32747313380241394,
+          "future_normalized_mae": 0.7110494375228882
+        },
+        {
+          "feature": "opponent_collected_minerals",
+          "current_raw_mae": 4734.4853515625,
+          "current_normalized_mae": 0.7544330954551697,
+          "future_raw_mae": 3338.325439453125,
+          "future_normalized_mae": 0.5319570899009705
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 74.2891845703125,
+          "current_normalized_mae": 0.7423766255378723,
+          "future_raw_mae": 70.6099853515625,
+          "future_normalized_mae": 0.7056101560592651
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 37.97930908203125,
+          "current_normalized_mae": 0.7388411164283752,
+          "future_raw_mae": 36.654693603515625,
+          "future_normalized_mae": 0.7130723595619202
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 4.832106113433838,
+          "current_normalized_mae": 0.7180206775665283,
+          "future_raw_mae": 4.848308086395264,
+          "future_normalized_mae": 0.7204281687736511
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 13.650446891784668,
+          "current_normalized_mae": 0.711246132850647,
+          "future_raw_mae": 12.865628242492676,
+          "future_normalized_mae": 0.6703537702560425
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.27409636974334717,
+          "current_normalized_mae": 0.707374095916748,
+          "future_raw_mae": 0.3093068301677704,
+          "future_normalized_mae": 0.7982434630393982
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 507.2403869628906,
+          "current_normalized_mae": 0.7039937376976013,
+          "future_raw_mae": 493.8547058105469,
+          "future_normalized_mae": 0.6854159235954285
+        },
+        {
+          "feature": "opponent_count_supply",
+          "current_raw_mae": 4.428872585296631,
+          "current_normalized_mae": 0.7003486156463623,
+          "future_raw_mae": 3.118931293487549,
+          "future_normalized_mae": 0.4932043254375458
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.5015047788619995,
+          "current_normalized_mae": 0.6822582483291626,
+          "future_raw_mae": 1.46455717086792,
+          "future_normalized_mae": 0.6654698848724365
+        },
+        {
+          "feature": "opponent_unit_health",
+          "current_raw_mae": 5775.87158203125,
+          "current_normalized_mae": 0.6764040589332581,
+          "future_raw_mae": 4969.30419921875,
+          "future_normalized_mae": 0.5819481015205383
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 414.0509338378906,
+          "current_normalized_mae": 0.6734132170677185,
+          "future_raw_mae": 459.0209045410156,
+          "future_normalized_mae": 0.7465524673461914
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 1.5158042907714844,
+          "current_normalized_mae": 0.6693665385246277,
+          "future_raw_mae": 1.3740321397781372,
+          "future_normalized_mae": 0.6067611575126648
+        },
+        {
+          "feature": "opponent_upgrade_count",
+          "current_raw_mae": 0.647142767906189,
+          "current_normalized_mae": 0.6543934941291809,
+          "future_raw_mae": 0.5041160583496094,
+          "future_normalized_mae": 0.5097642540931702
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.7304211854934692,
+          "current_normalized_mae": 0.6537269353866577,
+          "future_raw_mae": 0.8334884643554688,
+          "future_normalized_mae": 0.7459720969200134
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 13.543600082397461,
+          "current_normalized_mae": 0.6486226916313171,
+          "future_raw_mae": 13.691033363342285,
+          "future_normalized_mae": 0.6556835174560547
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.8635910749435425,
+          "current_normalized_mae": 0.6482245922088623,
+          "future_raw_mae": 0.8934485912322998,
+          "future_normalized_mae": 0.6706360578536987
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 994.7562255859375,
+          "current_normalized_mae": 0.6293947100639343,
+          "future_raw_mae": 866.8120727539062,
+          "future_normalized_mae": 0.5484428405761719
+        },
+        {
+          "feature": "opponent_supply_cap",
+          "current_raw_mae": 33.17892837524414,
+          "current_normalized_mae": 0.6132250428199768,
+          "future_raw_mae": 34.479862213134766,
+          "future_normalized_mae": 0.6372693777084351
+        }
+      ],
+      "greedy_oracle_agreement": 0.31443298969072164
+    },
+    "belief_noaux": {
+      "label": "belief_noaux",
+      "artifact": "outputs/models/live/belief-z128-noaux.pt",
+      "kind": "belief",
+      "latent_dim": 128,
+      "drop_action_history": false,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.6360291838645935,
+      "future_privileged_normalized_mae": 0.5763023495674133,
+      "hidden_current_normalized_mae": 0.6219012141227722,
+      "greedy_behavior_agreement": 0.19072164948453607,
+      "greedy_action_counts": [
+        87,
+        3,
+        24,
+        25,
+        12,
+        43
+      ],
+      "mean_q_margin": 0.14350569248199463,
+      "mean_commitment_entropy_bits": 0.9827471971511841,
+      "mean_entropy_when_scout_selected": 0.9828502535820007,
+      "mean_entropy_when_other_selected": 0.982717752456665,
+      "scout_selection_count": 43,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.4342948717948718,
+          "average_precision": 0.12129586928728596,
+          "brier": 0.208949476480484
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.406981981981982,
+          "average_precision": 0.3618437415127672,
+          "brier": 0.2712228000164032
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.5833333333333334,
+          "average_precision": 0.08955877593946944,
+          "brier": 0.22696776688098907
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.5619047619047619,
+          "average_precision": 0.043459290049388186,
+          "brier": 0.2909799814224243
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.6822347771500313,
+          "average_precision": 0.43486151142669816,
+          "brier": 0.24403585493564606
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.14583333333333331,
+          "average_precision": 0.008944903782834565,
+          "brier": 0.24500414729118347
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.5442822873592377,
+          "standard_error": 0.03202371429350047
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.614632650063588,
+          "standard_error": 0.04416082978268187
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.5672452393032256,
+          "standard_error": 0.03013974045232679
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.5733771929817815,
+          "standard_error": 0.042708554825764015
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.6030796559320556,
+          "standard_error": 0.034367822176434644
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.5581630234207425,
+          "standard_error": 0.0383621259501688
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 19.553646087646484,
+          "current_normalized_mae": 1.0188277959823608,
+          "future_raw_mae": 16.002897262573242,
+          "future_normalized_mae": 0.8338187336921692
+        },
+        {
+          "feature": "opponent_supply_cap",
+          "current_raw_mae": 52.83716583251953,
+          "current_normalized_mae": 0.9765557050704956,
+          "future_raw_mae": 44.00621032714844,
+          "future_normalized_mae": 0.8133388161659241
+        },
+        {
+          "feature": "opponent_collected_gas",
+          "current_raw_mae": 1542.491943359375,
+          "current_normalized_mae": 0.9759539365768433,
+          "future_raw_mae": 1288.87890625,
+          "future_normalized_mae": 0.8154897689819336
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.44490373134613037,
+          "current_normalized_mae": 0.9660290479660034,
+          "future_raw_mae": 0.44467103481292725,
+          "future_normalized_mae": 0.9655237793922424
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.4005151689052582,
+          "current_normalized_mae": 0.9546436667442322,
+          "future_raw_mae": 0.2994128167629242,
+          "future_normalized_mae": 0.7136622071266174
+        },
+        {
+          "feature": "opponent_count_roach",
+          "current_raw_mae": 11.0064697265625,
+          "current_normalized_mae": 0.9469553828239441,
+          "future_raw_mae": 7.185717582702637,
+          "future_normalized_mae": 0.6182321906089783
+        },
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.3635338842868805,
+          "current_normalized_mae": 0.9381899237632751,
+          "future_raw_mae": 0.3513455390930176,
+          "future_normalized_mae": 0.9067348837852478
+        },
+        {
+          "feature": "opponent_supply_workers",
+          "current_raw_mae": 18.824100494384766,
+          "current_normalized_mae": 0.9015135169029236,
+          "future_raw_mae": 17.965726852416992,
+          "future_normalized_mae": 0.8604047894477844
+        },
+        {
+          "feature": "opponent_count_supply",
+          "current_raw_mae": 5.497165203094482,
+          "current_normalized_mae": 0.8692803382873535,
+          "future_raw_mae": 5.515217304229736,
+          "future_normalized_mae": 0.8721349835395813
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 86.63970184326172,
+          "current_normalized_mae": 0.8657960891723633,
+          "future_raw_mae": 77.4281234741211,
+          "future_normalized_mae": 0.7737442255020142
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.9647617936134338,
+          "current_normalized_mae": 0.8634617328643799,
+          "future_raw_mae": 0.8656429648399353,
+          "future_normalized_mae": 0.7747504115104675
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 43.7109260559082,
+          "current_normalized_mae": 0.8503427505493164,
+          "future_raw_mae": 43.67965316772461,
+          "future_normalized_mae": 0.849734365940094
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.7979313135147095,
+          "current_normalized_mae": 0.8169494271278381,
+          "future_raw_mae": 1.8718698024749756,
+          "future_normalized_mae": 0.8505458235740662
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 5.475594520568848,
+          "current_normalized_mae": 0.8136389851570129,
+          "future_raw_mae": 4.932503700256348,
+          "future_normalized_mae": 0.7329391241073608
+        },
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 33.563201904296875,
+          "current_normalized_mae": 0.8105531930923462,
+          "future_raw_mae": 35.75755310058594,
+          "future_normalized_mae": 0.8635469079017639
+        },
+        {
+          "feature": "opponent_supply_army",
+          "current_raw_mae": 31.782045364379883,
+          "current_normalized_mae": 0.8056941628456116,
+          "future_raw_mae": 30.926708221435547,
+          "future_normalized_mae": 0.7840108871459961
+        },
+        {
+          "feature": "opponent_unit_energy",
+          "current_raw_mae": 90.41923522949219,
+          "current_normalized_mae": 0.801662027835846,
+          "future_raw_mae": 71.80998992919922,
+          "future_normalized_mae": 0.6366714239120483
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 575.5851440429688,
+          "current_normalized_mae": 0.7988487482070923,
+          "future_raw_mae": 589.6258544921875,
+          "future_normalized_mae": 0.8183357119560242
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 484.3350830078125,
+          "current_normalized_mae": 0.7877234816551208,
+          "future_raw_mae": 486.6156921386719,
+          "future_normalized_mae": 0.7914326786994934
+        },
+        {
+          "feature": "opponent_unit_health",
+          "current_raw_mae": 6247.4150390625,
+          "current_normalized_mae": 0.7316257953643799,
+          "future_raw_mae": 6815.92578125,
+          "future_normalized_mae": 0.7982032895088196
+        }
+      ],
+      "greedy_oracle_agreement": 0.30412371134020616
+    },
+    "belief_noaction": {
+      "label": "belief_noaction",
+      "artifact": "outputs/models/live/belief-z128-noaction.pt",
+      "kind": "belief",
+      "latent_dim": 128,
+      "drop_action_history": true,
+      "transitions": 194,
+      "current_privileged_normalized_mae": 0.48815950751304626,
+      "future_privileged_normalized_mae": 0.2831640839576721,
+      "hidden_current_normalized_mae": 0.3259270191192627,
+      "greedy_behavior_agreement": 0.15463917525773196,
+      "greedy_action_counts": [
+        42,
+        23,
+        19,
+        28,
+        23,
+        59
+      ],
+      "mean_q_margin": 0.1364423632621765,
+      "mean_commitment_entropy_bits": 0.7174180150032043,
+      "mean_entropy_when_scout_selected": 0.756333589553833,
+      "mean_entropy_when_other_selected": 0.7004104256629944,
+      "scout_selection_count": 59,
+      "commitments": {
+        "expand": {
+          "prevalence": 0.1340206116437912,
+          "roc_auc": 0.47298534798534797,
+          "average_precision": 0.1355503507570793,
+          "brier": 0.12493549287319183
+        },
+        "roach": {
+          "prevalence": 0.3814432919025421,
+          "roc_auc": 0.804954954954955,
+          "average_precision": 0.6847536032688131,
+          "brier": 0.18483997881412506
+        },
+        "hydra": {
+          "prevalence": 0.07216494530439377,
+          "roc_auc": 0.525,
+          "average_precision": 0.08054020018618188,
+          "brier": 0.08479586988687515
+        },
+        "air": {
+          "prevalence": 0.025773195549845695,
+          "roc_auc": 0.6116402116402117,
+          "average_precision": 0.03802546521539077,
+          "brier": 0.05937395244836807
+        },
+        "melee": {
+          "prevalence": 0.3041236996650696,
+          "roc_auc": 0.7497802887633397,
+          "average_precision": 0.6434702438998947,
+          "brier": 0.18087665736675262
+        },
+        "static_defense": {
+          "prevalence": 0.010309278033673763,
+          "roc_auc": 0.5442708333333334,
+          "average_precision": 0.016635041113219482,
+          "brier": 0.036189883947372437
+        }
+      },
+      "future_error_by_behavior_action": {
+        "economy": {
+          "n": 31,
+          "mean_normalized_mae": 0.2771785336156045,
+          "standard_error": 0.021115846268059422
+        },
+        "production": {
+          "n": 26,
+          "mean_normalized_mae": 0.2594212270700015,
+          "standard_error": 0.027240642041366288
+        },
+        "tech": {
+          "n": 42,
+          "mean_normalized_mae": 0.26296097448184375,
+          "standard_error": 0.02107554128237105
+        },
+        "defense": {
+          "n": 31,
+          "mean_normalized_mae": 0.2897708663536656,
+          "standard_error": 0.02943417666915794
+        },
+        "pressure": {
+          "n": 36,
+          "mean_normalized_mae": 0.3246109587036901,
+          "standard_error": 0.024390068508956517
+        },
+        "scout": {
+          "n": 28,
+          "mean_normalized_mae": 0.28114523206438335,
+          "standard_error": 0.026323112748410676
+        }
+      },
+      "worst_hidden_features": [
+        {
+          "feature": "opponent_count_hydra_tech",
+          "current_raw_mae": 0.2948932945728302,
+          "current_normalized_mae": 0.7610457539558411,
+          "future_raw_mae": 0.3089911937713623,
+          "future_normalized_mae": 0.7974289059638977
+        },
+        {
+          "feature": "opponent_count_static_defense",
+          "current_raw_mae": 0.25444966554641724,
+          "current_normalized_mae": 0.6064907908439636,
+          "future_raw_mae": 0.258518248796463,
+          "future_normalized_mae": 0.6161884069442749
+        },
+        {
+          "feature": "opponent_count_zergling",
+          "current_raw_mae": 3.933607816696167,
+          "current_normalized_mae": 0.5845094323158264,
+          "future_raw_mae": 3.547403573989868,
+          "future_normalized_mae": 0.527121901512146
+        },
+        {
+          "feature": "opponent_vespene",
+          "current_raw_mae": 358.798095703125,
+          "current_normalized_mae": 0.5835499167442322,
+          "future_raw_mae": 394.16937255859375,
+          "future_normalized_mae": 0.6410778164863586
+        },
+        {
+          "feature": "opponent_count_base",
+          "current_raw_mae": 0.6033157110214233,
+          "current_normalized_mae": 0.5399675369262695,
+          "future_raw_mae": 0.5944352746009827,
+          "future_normalized_mae": 0.5320195555686951
+        },
+        {
+          "feature": "opponent_structure_gas",
+          "current_raw_mae": 53.743980407714844,
+          "current_normalized_mae": 0.5370670557022095,
+          "future_raw_mae": 54.927833557128906,
+          "future_normalized_mae": 0.548897385597229
+        },
+        {
+          "feature": "enemy_army_to_own_main",
+          "current_raw_mae": 27.577713012695312,
+          "current_normalized_mae": 0.5364907383918762,
+          "future_raw_mae": 29.21651268005371,
+          "future_normalized_mae": 0.568371593952179
+        },
+        {
+          "feature": "base_advantage",
+          "current_raw_mae": 0.6785558462142944,
+          "current_normalized_mae": 0.5093343257904053,
+          "future_raw_mae": 0.6593179702758789,
+          "future_normalized_mae": 0.4948940873146057
+        },
+        {
+          "feature": "opponent_count_air_tech",
+          "current_raw_mae": 0.18416443467140198,
+          "current_normalized_mae": 0.499009370803833,
+          "future_raw_mae": 0.18685567378997803,
+          "future_normalized_mae": 0.5063015222549438
+        },
+        {
+          "feature": "army_centroid_distance",
+          "current_raw_mae": 20.645368576049805,
+          "current_normalized_mae": 0.4985868036746979,
+          "future_raw_mae": 20.656370162963867,
+          "future_normalized_mae": 0.4988524913787842
+        },
+        {
+          "feature": "opponent_count_gas",
+          "current_raw_mae": 1.0559545755386353,
+          "current_normalized_mae": 0.4798077940940857,
+          "future_raw_mae": 1.0371638536453247,
+          "future_normalized_mae": 0.4712696075439453
+        },
+        {
+          "feature": "opponent_count_roach_tech",
+          "current_raw_mae": 0.21470901370048523,
+          "current_normalized_mae": 0.4662022888660431,
+          "future_raw_mae": 0.19895026087760925,
+          "future_normalized_mae": 0.4319849908351898
+        },
+        {
+          "feature": "opponent_supply_army",
+          "current_raw_mae": 18.381261825561523,
+          "current_normalized_mae": 0.46597617864608765,
+          "future_raw_mae": 12.192212104797363,
+          "future_normalized_mae": 0.30908000469207764
+        },
+        {
+          "feature": "opponent_count_other_tech",
+          "current_raw_mae": 0.31555917859077454,
+          "current_normalized_mae": 0.4424663484096527,
+          "future_raw_mae": 0.29317307472229004,
+          "future_normalized_mae": 0.4110773205757141
+        },
+        {
+          "feature": "opponent_unit_energy",
+          "current_raw_mae": 49.470340728759766,
+          "current_normalized_mae": 0.4386068284511566,
+          "future_raw_mae": 49.77008056640625,
+          "future_normalized_mae": 0.4412643313407898
+        },
+        {
+          "feature": "opponent_structure_minerals",
+          "current_raw_mae": 313.19677734375,
+          "current_normalized_mae": 0.43468260765075684,
+          "future_raw_mae": 258.7001953125,
+          "future_normalized_mae": 0.3590473532676697
+        },
+        {
+          "feature": "worker_advantage",
+          "current_raw_mae": 8.440346717834473,
+          "current_normalized_mae": 0.4307571053504944,
+          "future_raw_mae": 8.424896240234375,
+          "future_normalized_mae": 0.42996859550476074
+        },
+        {
+          "feature": "opponent_count_queen",
+          "current_raw_mae": 0.9694613218307495,
+          "current_normalized_mae": 0.42810603976249695,
+          "future_raw_mae": 0.9459691047668457,
+          "future_normalized_mae": 0.4177320897579193
+        },
+        {
+          "feature": "opponent_count_worker",
+          "current_raw_mae": 8.190164566040039,
+          "current_normalized_mae": 0.426742285490036,
+          "future_raw_mae": 7.300094127655029,
+          "future_normalized_mae": 0.38036584854125977
+        },
+        {
+          "feature": "opponent_count_roach",
+          "current_raw_mae": 4.82102108001709,
+          "current_normalized_mae": 0.4147825837135315,
+          "future_raw_mae": 3.726123094558716,
+          "future_normalized_mae": 0.3205816447734833
+        }
+      ],
+      "greedy_oracle_agreement": 0.31958762886597936
+    }
+  },
+  "randomized_scouting": {
+    "economy": {
+      "n": 31,
+      "mean_next_visibility_gain": -3.096774193548387,
+      "intervals_with_scan": 0,
+      "mean_scan_count": 0.0,
+      "standard_error": 2.095235167189417
+    },
+    "production": {
+      "n": 26,
+      "mean_next_visibility_gain": -1.1538461538461537,
+      "intervals_with_scan": 0,
+      "mean_scan_count": 0.0,
+      "standard_error": 1.4578090068975824
+    },
+    "tech": {
+      "n": 42,
+      "mean_next_visibility_gain": 0.6190476190476191,
+      "intervals_with_scan": 0,
+      "mean_scan_count": 0.0,
+      "standard_error": 1.4284939971272363
+    },
+    "defense": {
+      "n": 31,
+      "mean_next_visibility_gain": 0.5806451612903226,
+      "intervals_with_scan": 0,
+      "mean_scan_count": 0.0,
+      "standard_error": 1.5901404506496373
+    },
+    "pressure": {
+      "n": 36,
+      "mean_next_visibility_gain": -0.8333333333333334,
+      "intervals_with_scan": 0,
+      "mean_scan_count": 0.0,
+      "standard_error": 1.416176385749867
+    },
+    "scout": {
+      "n": 28,
+      "mean_next_visibility_gain": 14.428571428571429,
+      "intervals_with_scan": 21,
+      "mean_scan_count": 0.8214285714285714,
+      "standard_error": 2.7028441669990664
+    }
+  }
+}

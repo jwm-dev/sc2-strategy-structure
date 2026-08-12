@@ -1,0 +1,5 @@
+controller,games,wins,ties,losses,win_rate,score_rate
+belief,6,2,2,2,0.3333333333333333,0.5
+belief_z64,6,3,2,1,0.5,0.6666666666666666
+belief_noaux,6,3,3,0,0.5,0.75
+belief_noaction,6,3,2,1,0.5,0.6666666666666666

@@ -1,0 +1,536 @@
+{
+  "controllers": {
+    "observation": {
+      "games": 18,
+      "wins": 5,
+      "ties": 10,
+      "losses": 3,
+      "win_rate": 0.2777777777777778,
+      "score_rate": 0.5555555555555556,
+      "score_rate_bootstrap_95": [
+        0.4166666666666667,
+        0.6944444444444444
+      ],
+      "decisions": 341,
+      "macro_action_counts": {
+        "economy": 136,
+        "production": 14,
+        "tech": 29,
+        "defense": 26,
+        "pressure": 47,
+        "scout": 89
+      },
+      "executed_scans": 40,
+      "mean_commitment_entropy_bits": 0.9097231697666158,
+      "mean_entropy_when_scout_selected": 0.9250953720007049,
+      "mean_entropy_when_other_selected": 0.9042940983426715,
+      "mean_next_visible_enemy_count_after_scout": 45.21348314606742,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 6,
+          "wins": 2,
+          "ties": 2,
+          "losses": 2,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.16666666666666666,
+            0.8333333333333334
+          ],
+          "decisions": 108,
+          "macro_action_counts": {
+            "economy": 41,
+            "production": 5,
+            "tech": 14,
+            "defense": 15,
+            "pressure": 18,
+            "scout": 15
+          },
+          "executed_scans": 4,
+          "mean_commitment_entropy_bits": 0.914786815226166,
+          "mean_entropy_when_scout_selected": 0.9426960979284208,
+          "mean_entropy_when_other_selected": 0.9102853180161251,
+          "mean_next_visible_enemy_count_after_scout": 44.93333333333333
+        },
+        "mutalisk": {
+          "games": 6,
+          "wins": 2,
+          "ties": 3,
+          "losses": 1,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.5833333333333334,
+          "score_rate_bootstrap_95": [
+            0.3333333333333333,
+            0.8333333333333334
+          ],
+          "decisions": 116,
+          "macro_action_counts": {
+            "economy": 56,
+            "production": 4,
+            "tech": 8,
+            "defense": 3,
+            "pressure": 11,
+            "scout": 34
+          },
+          "executed_scans": 15,
+          "mean_commitment_entropy_bits": 0.9092883572010853,
+          "mean_entropy_when_scout_selected": 0.9210292802544081,
+          "mean_entropy_when_other_selected": 0.9044201695936098,
+          "mean_next_visible_enemy_count_after_scout": 45.794117647058826
+        },
+        "roach_hydra": {
+          "games": 6,
+          "wins": 1,
+          "ties": 5,
+          "losses": 0,
+          "win_rate": 0.16666666666666666,
+          "score_rate": 0.5833333333333334,
+          "score_rate_bootstrap_95": [
+            0.5,
+            0.75
+          ],
+          "decisions": 117,
+          "macro_action_counts": {
+            "economy": 39,
+            "production": 5,
+            "tech": 7,
+            "defense": 8,
+            "pressure": 18,
+            "scout": 40
+          },
+          "executed_scans": 21,
+          "mean_commitment_entropy_bits": 0.905480131715078,
+          "mean_entropy_when_scout_selected": 0.9219512777621638,
+          "mean_entropy_when_other_selected": 0.8969236922100984,
+          "mean_next_visible_enemy_count_after_scout": 44.825
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 9,
+          "wins": 3,
+          "ties": 4,
+          "losses": 2,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.5555555555555556,
+          "score_rate_bootstrap_95": [
+            0.3333333333333333,
+            0.7777777777777778
+          ],
+          "decisions": 172,
+          "macro_action_counts": {
+            "economy": 67,
+            "production": 1,
+            "tech": 17,
+            "defense": 14,
+            "pressure": 24,
+            "scout": 49
+          },
+          "executed_scans": 22,
+          "mean_commitment_entropy_bits": 0.9086919225102018,
+          "mean_entropy_when_scout_selected": 0.924484264436828,
+          "mean_entropy_when_other_selected": 0.9024006643443102,
+          "mean_next_visible_enemy_count_after_scout": 44.36734693877551
+        },
+        "PortAleksanderLE": {
+          "games": 9,
+          "wins": 2,
+          "ties": 6,
+          "losses": 1,
+          "win_rate": 0.2222222222222222,
+          "score_rate": 0.5555555555555556,
+          "score_rate_bootstrap_95": [
+            0.3888888888888889,
+            0.7222222222222222
+          ],
+          "decisions": 169,
+          "macro_action_counts": {
+            "economy": 69,
+            "production": 13,
+            "tech": 12,
+            "defense": 12,
+            "pressure": 23,
+            "scout": 40
+          },
+          "executed_scans": 18,
+          "mean_commitment_entropy_bits": 0.9107727231873446,
+          "mean_entropy_when_scout_selected": 0.9258439787664544,
+          "mean_entropy_when_other_selected": 0.9060994656434346,
+          "mean_next_visible_enemy_count_after_scout": 46.25
+        }
+      }
+    },
+    "belief": {
+      "games": 18,
+      "wins": 6,
+      "ties": 8,
+      "losses": 4,
+      "win_rate": 0.3333333333333333,
+      "score_rate": 0.5555555555555556,
+      "score_rate_bootstrap_95": [
+        0.3888888888888889,
+        0.7222222222222222
+      ],
+      "decisions": 345,
+      "macro_action_counts": {
+        "economy": 129,
+        "production": 37,
+        "tech": 4,
+        "defense": 121,
+        "pressure": 12,
+        "scout": 42
+      },
+      "executed_scans": 22,
+      "mean_commitment_entropy_bits": 0.7336689109317968,
+      "mean_entropy_when_scout_selected": 0.7587564552152897,
+      "mean_entropy_when_other_selected": 0.730191429545966,
+      "mean_next_visible_enemy_count_after_scout": 32.23809523809524,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 6,
+          "wins": 1,
+          "ties": 2,
+          "losses": 3,
+          "win_rate": 0.16666666666666666,
+          "score_rate": 0.3333333333333333,
+          "score_rate_bootstrap_95": [
+            0.08333333333333333,
+            0.6666666666666666
+          ],
+          "decisions": 110,
+          "macro_action_counts": {
+            "economy": 43,
+            "production": 15,
+            "tech": 0,
+            "defense": 47,
+            "pressure": 0,
+            "scout": 5
+          },
+          "executed_scans": 0,
+          "mean_commitment_entropy_bits": 0.7533175310715113,
+          "mean_entropy_when_scout_selected": 0.7312471015551736,
+          "mean_entropy_when_other_selected": 0.7543685039056229,
+          "mean_next_visible_enemy_count_after_scout": 16.4
+        },
+        "mutalisk": {
+          "games": 6,
+          "wins": 4,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.6666666666666666,
+          "score_rate": 0.8333333333333334,
+          "score_rate_bootstrap_95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "decisions": 115,
+          "macro_action_counts": {
+            "economy": 40,
+            "production": 20,
+            "tech": 2,
+            "defense": 40,
+            "pressure": 6,
+            "scout": 7
+          },
+          "executed_scans": 4,
+          "mean_commitment_entropy_bits": 0.7183935172223515,
+          "mean_entropy_when_scout_selected": 0.7168951365834821,
+          "mean_entropy_when_other_selected": 0.7184906344859818,
+          "mean_next_visible_enemy_count_after_scout": 25.571428571428573
+        },
+        "roach_hydra": {
+          "games": 6,
+          "wins": 1,
+          "ties": 4,
+          "losses": 1,
+          "win_rate": 0.16666666666666666,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.25,
+            0.75
+          ],
+          "decisions": 120,
+          "macro_action_counts": {
+            "economy": 46,
+            "production": 2,
+            "tech": 2,
+            "defense": 34,
+            "pressure": 6,
+            "scout": 30
+          },
+          "executed_scans": 18,
+          "mean_commitment_entropy_bits": 0.7302965947752766,
+          "mean_entropy_when_scout_selected": 0.7731089885060639,
+          "mean_entropy_when_other_selected": 0.7160257968650143,
+          "mean_next_visible_enemy_count_after_scout": 36.43333333333333
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 9,
+          "wins": 5,
+          "ties": 4,
+          "losses": 0,
+          "win_rate": 0.5555555555555556,
+          "score_rate": 0.7777777777777778,
+          "score_rate_bootstrap_95": [
+            0.6111111111111112,
+            0.9444444444444444
+          ],
+          "decisions": 170,
+          "macro_action_counts": {
+            "economy": 68,
+            "production": 12,
+            "tech": 1,
+            "defense": 68,
+            "pressure": 0,
+            "scout": 21
+          },
+          "executed_scans": 9,
+          "mean_commitment_entropy_bits": 0.7329586787014054,
+          "mean_entropy_when_scout_selected": 0.7689970545286933,
+          "mean_entropy_when_other_selected": 0.7278794445244051,
+          "mean_next_visible_enemy_count_after_scout": 26.19047619047619
+        },
+        "PortAleksanderLE": {
+          "games": 9,
+          "wins": 1,
+          "ties": 4,
+          "losses": 4,
+          "win_rate": 0.1111111111111111,
+          "score_rate": 0.3333333333333333,
+          "score_rate_bootstrap_95": [
+            0.1111111111111111,
+            0.5555555555555556
+          ],
+          "decisions": 175,
+          "macro_action_counts": {
+            "economy": 61,
+            "production": 25,
+            "tech": 3,
+            "defense": 53,
+            "pressure": 12,
+            "scout": 21
+          },
+          "executed_scans": 13,
+          "mean_commitment_entropy_bits": 0.7343588508127482,
+          "mean_entropy_when_scout_selected": 0.7485158559018859,
+          "mean_entropy_when_other_selected": 0.7324283501187749,
+          "mean_next_visible_enemy_count_after_scout": 38.285714285714285
+        }
+      }
+    },
+    "oracle": {
+      "games": 18,
+      "wins": 7,
+      "ties": 10,
+      "losses": 1,
+      "win_rate": 0.3888888888888889,
+      "score_rate": 0.6666666666666666,
+      "score_rate_bootstrap_95": [
+        0.5277777777777778,
+        0.8055555555555556
+      ],
+      "decisions": 339,
+      "macro_action_counts": {
+        "economy": 74,
+        "production": 59,
+        "tech": 7,
+        "defense": 54,
+        "pressure": 86,
+        "scout": 59
+      },
+      "executed_scans": 24,
+      "mean_commitment_entropy_bits": 0.8756373056962388,
+      "mean_entropy_when_scout_selected": 0.872893820822187,
+      "mean_entropy_when_other_selected": 0.8762153971518428,
+      "mean_next_visible_enemy_count_after_scout": 35.47457627118644,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 6,
+          "wins": 3,
+          "ties": 2,
+          "losses": 1,
+          "win_rate": 0.5,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.3333333333333333,
+            0.9166666666666666
+          ],
+          "decisions": 112,
+          "macro_action_counts": {
+            "economy": 17,
+            "production": 28,
+            "tech": 0,
+            "defense": 12,
+            "pressure": 37,
+            "scout": 18
+          },
+          "executed_scans": 8,
+          "mean_commitment_entropy_bits": 0.8925497085121626,
+          "mean_entropy_when_scout_selected": 0.8967428453193497,
+          "mean_entropy_when_other_selected": 0.8917467674214248,
+          "mean_next_visible_enemy_count_after_scout": 54.888888888888886
+        },
+        "mutalisk": {
+          "games": 6,
+          "wins": 4,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.6666666666666666,
+          "score_rate": 0.8333333333333334,
+          "score_rate_bootstrap_95": [
+            0.6666666666666666,
+            1.0
+          ],
+          "decisions": 107,
+          "macro_action_counts": {
+            "economy": 22,
+            "production": 14,
+            "tech": 1,
+            "defense": 36,
+            "pressure": 16,
+            "scout": 18
+          },
+          "executed_scans": 7,
+          "mean_commitment_entropy_bits": 0.8642843828003607,
+          "mean_entropy_when_scout_selected": 0.8541802013951839,
+          "mean_entropy_when_other_selected": 0.8663279251070256,
+          "mean_next_visible_enemy_count_after_scout": 31.27777777777778
+        },
+        "roach_hydra": {
+          "games": 6,
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.5,
+            0.5
+          ],
+          "decisions": 120,
+          "macro_action_counts": {
+            "economy": 35,
+            "production": 17,
+            "tech": 6,
+            "defense": 6,
+            "pressure": 33,
+            "scout": 23
+          },
+          "executed_scans": 9,
+          "mean_commitment_entropy_bits": 0.8699754193168681,
+          "mean_entropy_when_scout_selected": 0.8688748081585836,
+          "mean_entropy_when_other_selected": 0.870236388972956,
+          "mean_next_visible_enemy_count_after_scout": 23.565217391304348
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 9,
+          "wins": 5,
+          "ties": 4,
+          "losses": 0,
+          "win_rate": 0.5555555555555556,
+          "score_rate": 0.7777777777777778,
+          "score_rate_bootstrap_95": [
+            0.6111111111111112,
+            0.9444444444444444
+          ],
+          "decisions": 162,
+          "macro_action_counts": {
+            "economy": 35,
+            "production": 38,
+            "tech": 3,
+            "defense": 27,
+            "pressure": 41,
+            "scout": 18
+          },
+          "executed_scans": 7,
+          "mean_commitment_entropy_bits": 0.8756116061443273,
+          "mean_entropy_when_scout_selected": 0.8763067998876259,
+          "mean_entropy_when_other_selected": 0.875524706926415,
+          "mean_next_visible_enemy_count_after_scout": 24.166666666666668
+        },
+        "PortAleksanderLE": {
+          "games": 9,
+          "wins": 2,
+          "ties": 6,
+          "losses": 1,
+          "win_rate": 0.2222222222222222,
+          "score_rate": 0.5555555555555556,
+          "score_rate_bootstrap_95": [
+            0.3888888888888889,
+            0.7222222222222222
+          ],
+          "decisions": 177,
+          "macro_action_counts": {
+            "economy": 39,
+            "production": 21,
+            "tech": 4,
+            "defense": 27,
+            "pressure": 45,
+            "scout": 41
+          },
+          "executed_scans": 17,
+          "mean_commitment_entropy_bits": 0.8756608273200225,
+          "mean_entropy_when_scout_selected": 0.8713954397690674,
+          "mean_entropy_when_other_selected": 0.8769467162140603,
+          "mean_next_visible_enemy_count_after_scout": 40.4390243902439
+        }
+      }
+    }
+  },
+  "paired_common_games": 18,
+  "paired_differences": {
+    "observation_minus_belief": {
+      "paired_games": 18,
+      "score_rate_difference": 0.0,
+      "score_rate_difference_bootstrap_95": [
+        -0.2222222222222222,
+        0.2222222222222222
+      ],
+      "left_better": 5,
+      "equal": 8,
+      "right_better": 5
+    },
+    "observation_minus_oracle": {
+      "paired_games": 18,
+      "score_rate_difference": -0.1111111111111111,
+      "score_rate_difference_bootstrap_95": [
+        -0.3055555555555556,
+        0.1111111111111111
+      ],
+      "left_better": 3,
+      "equal": 8,
+      "right_better": 7
+    },
+    "belief_minus_oracle": {
+      "paired_games": 18,
+      "score_rate_difference": -0.1111111111111111,
+      "score_rate_difference_bootstrap_95": [
+        -0.25,
+        0.027777777777777776
+      ],
+      "left_better": 2,
+      "equal": 10,
+      "right_better": 6
+    }
+  },
+  "oracle_gap_recovery": {
+    "paired_games": 18,
+    "observation_score_rate": 0.5555555555555556,
+    "belief_score_rate": 0.5555555555555556,
+    "oracle_score_rate": 0.6666666666666666,
+    "oracle_gap": 0.11111111111111105,
+    "oracle_gap_bootstrap_95": [
+      -0.1111111111111111,
+      0.3055555555555556
+    ],
+    "oracle_gap_established": false,
+    "naive_fraction_recovered": 0.0,
+    "fraction_recovered": null,
+    "fraction_recovered_bootstrap_95": null,
+    "valid_bootstrap_fraction": 0.81825
+  }
+}

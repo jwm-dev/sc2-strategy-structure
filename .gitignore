@@ -1,4 +1,5 @@
 .venv/
+.venv-bot/
 __pycache__/
 *.py[cod]
 *.egg-info/

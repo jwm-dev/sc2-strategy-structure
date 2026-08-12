@@ -1,0 +1,56 @@
+{
+  "games": 48,
+  "transitions": 906,
+  "results": {
+    "Result.Victory": 20,
+    "Result.Tie": 22,
+    "Result.Defeat": 6
+  },
+  "opponents": {
+    "macro_roach": 16,
+    "mutalisk": 16,
+    "roach_hydra": 16
+  },
+  "maps": {
+    "KairosJunctionLE": 24,
+    "PortAleksanderLE": 24
+  },
+  "schema_versions": {
+    "1": 16,
+    "2": 18,
+    "3": 14
+  },
+  "raw_bytes": 386789517,
+  "actions": {
+    "economy": {
+      "intervals": 144,
+      "executed_scans": 0
+    },
+    "production": {
+      "intervals": 141,
+      "executed_scans": 0
+    },
+    "tech": {
+      "intervals": 160,
+      "executed_scans": 0
+    },
+    "defense": {
+      "intervals": 156,
+      "executed_scans": 0
+    },
+    "pressure": {
+      "intervals": 158,
+      "executed_scans": 0
+    },
+    "scout": {
+      "intervals": 147,
+      "executed_scans": 109
+    }
+  },
+  "absolute_privileged_lag_game_loops": {
+    "median": 2.0,
+    "p95": 21.0,
+    "max": 22,
+    "zero_fraction": 0.31677704194260486
+  }
+}

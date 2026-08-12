@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sc2-strategy-structure"
 version = "0.1.0"
 description = "Empirical study of strategic and policy structure in StarCraft II trajectories"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
   "joblib>=1.4",
   "hmmlearn>=0.3.3",
@@ -24,6 +24,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3", "ruff>=0.9"]
+bot = [
+  "burnysc2>=7.3,<8",
+  "torch>=2.8,<3",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -33,4 +37,4 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py313"
+target-version = "py311"

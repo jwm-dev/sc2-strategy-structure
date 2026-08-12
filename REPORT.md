@@ -1,504 +1,424 @@
-# From forecast embedding to decision state in StarCraft II
+# Learning a strategic belief state in live StarCraft II
 
-**A trajectory study of professional play - updated 11 August 2026**
+**A controlled TvZ study with privileged training state — updated 12 August 2026**
 
 ## Executive verdict
 
-The previous study found an eight-dimensional, target-relative continuous representation that
-nearly preserved the ability of a much larger history vector to forecast ten 120-second macro
-commitments. The deeper tests here falsify the tempting interpretation of that object as a
-strategic state for control.
+The replay-reconnaissance phase is closed. Its useful conclusion was negative: a compact forecast
+embedding of professional replay histories was not a recursively updateable decision state. This
+study therefore installs and controls the retail StarCraft II simulator and tests the object that a
+competitive bot would actually use:
 
-The old eight-dimensional code is a good specialized forecast embedding, but it is not Markov- or
-decision-sufficient. After conditioning on both players' subsequent macro commitments, it retains
-only 31%-38% of the regularized full-history transition lift at 120-240 seconds. In histories where
-the observed action has overlap, it agrees with the full-history reference on only 66.1% of the
-signs of action-conditioned outcome contrasts and incurs 0.098 outcome-standard-deviation units of
-proxy regret.
+\[
+z_{t+1}=F(z_t,a_t,o_{t+1}),
+\]
 
-A richer decision-targeted continuous signature does much better. At 64 dimensions it retains
-97.7%, 99.0%, and 102.8% of the full-history transition lift at 60, 120, and 240 seconds, preserves
-essentially all action-conditioned outcome prediction, and agrees with the full-history reference
-on 92.8% of observational action rankings. The result repeats in Terran, Protoss, and Zerg. But this
-signature still fails a crucial state test: a learned update from the current code and both players'
-next 30 seconds of macro actions reaches only R-squared .697 against the re-encoded next code,
-compared with .912 from full history, and recursive rollout falls to .215 at 120 seconds. Small codes
-are easier to update but too lossy for decisions.
+where (o_t) is a legal fog-of-war observation, (a_t) is the bot's own macro action, and
+privileged state is available only as a training signal and to an oracle comparison controller.
 
-The rate-distortion frontier also argues against a small finite strategic vocabulary. A 24-state
-causal HMM uses about 4.2 symbol bits and less than 1 bit per update, but has large transition and
-decision distortion. A 128-cell vector quantizer is no better. Continuous noisy and scalar-quantized
-codes improve smoothly with rate; discrete and tested hybrid codes do not reveal a low-rate
-decision-sufficient regime. The first tested channel to satisfy the declared transition, outcome,
-action-ranking, and proxy-regret tolerances in every race has a **256-bit Gaussian-capacity upper
-budget per 30-second state**. This is an observed operating point, not a lower bound on the unknown
-intrinsic information.
+The implemented system works end to end. It runs one Terran-versus-Zerg matchup on two official
+maps, holds Sharpy's build execution, placement, workers, micro, defense, and combat plumbing fixed,
+and exposes the same six macro actions to three controllers: current-observation MLP, recurrent GRU
+belief, and exact-state oracle. The training corpus contains **48 live games and 906 randomized
+30-second action intervals**, balanced over three scripted Zerg opponents and two maps.
 
-**Hard conclusion:** current replay evidence supports a moderately sized, mostly continuous,
-finite-horizon *decision signature*. It does not support a finite strategy lexicon, a hybrid
-switching ontology, a causal value abstraction, or a recursively updateable compact Markov state.
-The thesis should now learn a rate-constrained, recursively predictive, action-conditioned state
-and validate it with randomized bot rollouts. The bot should not discard its rolling history yet.
+The controlled action audit falsifies an assumption in the first design: the six named intents are
+not all equally strong interventions. Economy, tech, defense, and scouting cause large, correctly
+directed next-interval changes. Production is weak and pressure is only marginal. Those two actions
+must be repaired before a larger policy-learning claim is credible.
 
-## The object being tested
+On ten held-out games, the 128D recurrent belief reduces normalized hidden-state error from **0.416
+to 0.338** relative to the current-observation baseline (18.8%) and future privileged-state error
+from **0.384 to 0.287** (25.3%). The auxiliary teacher losses matter: removing them worsens those
+errors to 0.622 and 0.576. But smaller recurrent states at 16, 32, and 64 dimensions are materially
+lossier, and removing previous macro actions does not hurt. Thus the current evidence supports
+useful recurrent hidden-state estimation, but not yet a minimal belief or a demonstrated dependence
+on remembered own actions.
 
-Let \(h_t\) be the information available through time \(t\), \(z_t=f(h_t)\) a compressed code,
-\(a^1_{t:t+k}\) and \(a^2_{t:t+k}\) the two players' macro commitments, and \(y_{t+k}\) a joint
-strategic transition or consequence. Three successively stronger equivalence notions matter:
+The decisive live result is negative. Across 18 paired contexts, observation and belief both score
+**0.556**. The oracle scores **0.667**, but its paired advantage has a 95% interval from -0.111 to
++0.306, so this pilot does not establish a nonzero oracle gap and the fraction recovered is not
+estimable. The naive point ratio is zero. Better hidden-state prediction has not yet made the bot
+stronger. A six-context live ablation is more damaging to the initial formulation: removing the
+privileged auxiliary losses gives the highest point score despite much worse reconstruction. The
+present learning objective identifies a forecast representation, not a validated control state.
 
-1. **Forecast equivalence:** two histories yield the same prediction of a chosen future target
-   under the behavior policy in the replay corpus.
-2. **Action-conditional predictive equivalence:** for actions with observational support, two
-   histories yield the same conditional distribution of joint transitions, consequences, and
-   opponent responses.
-3. **Decision or value equivalence:** histories can be merged without materially changing which
-   action should be selected or the value achievable by a policy.
+## Experimental system
 
-Only the first is established by the old commitment bottleneck. The second is what the new replay
-tests can probe. The third is causal and cannot in general be identified from unrandomized
-professional replays.
+### Runtime and fixed bot architecture
 
-This distinction follows the primary literature. Predictive-state representations ground state in
-multi-step, action-conditional predictions and require an update rule rather than a one-shot
-forecast vector ([Littman and Sutton, 2001](https://papers.nips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)).
-MDP state abstraction and bisimulation instead preserve rewards/value and action-conditioned
-transition behavior ([Li, Walsh, and Littman, 2006](https://thomasjwalsh.net/pub/aima06Towards.pdf);
-[Ferns, Panangaden, and Precup, 2012](https://arxiv.org/abs/1207.4114)). Information-bottleneck and
-rate-distortion views make the distortion function - here transition and decision loss - part of
-the definition, so a count of latent channels is not an information measure
-([Tishby, Pereira, and Bialek, 2000](https://arxiv.org/abs/physics/0004057)). Control-oriented work
-likewise shows that seemingly strong mutual-information objectives need not preserve optimal
-control ([Rakelly et al., 2021](https://proceedings.neurips.cc/paper/2021/hash/dd45045f8c68db9f54e70c67048d32e8-Abstract.html))
-and that compression should be coupled to predictable dynamics and policy performance
-([Eysenbach, Salakhutdinov, and Levine, 2021](https://papers.nips.cc/paper/2021/hash/e9f85782949743dcc42079e629332b5f-Abstract.html)).
+The runtime is retail StarCraft II `5.0.16.97563`, controlled through BurnySC2 `7.3.0`. The bot
+foundation is Sharpy at pinned commit `d9577a0`; exact sources and the official Blizzard map-pack
+digest are in [`data/SC2_RUNTIME_SOURCES.json`](data/SC2_RUNTIME_SOURCES.json). The tested maps are
+Port Aleksander LE and Kairos Junction LE from Blizzard's Ladder 2019 Season 1 pack.
 
-The SC2 literature supplies large offline data and increasingly capable macro/world-model systems,
-but does not settle the minimal-state question. AlphaStar Unplugged makes large-scale offline SC2
-policy learning an explicit benchmark ([Mathieu et al., 2023](https://arxiv.org/abs/2308.03526));
-full-game SC2 agents have used expert-derived macro actions to make control tractable
-([Pang et al., 2019](https://aaai.org/papers/04691-on-reinforcement-learning-for-full-length-game-of-starcraft/));
-and the recent StarWM preprint reports action-conditioned world prediction and policy refinement
-under partial observation ([Zhang et al., 2026](https://arxiv.org/abs/2602.14857)). This project asks
-a complementary structural question: how much of history must be retained before those models can
-make the same strategically good decisions?
+The research player is Terran. Its constant lower-level architecture is Sharpy's scripted bio
+opening plus shared production execution, building placement, add-ons, supply management, worker
+distribution, repairs, defensive response, gathering, attack, retreat, and cleanup. The Zerg
+opponent portfolio is:
 
-## Data and evaluation cohort
+- `MacroRoach`: expanding macro into roach/ravager;
+- `RoachHydra`: macro into roach/hydralisk; and
+- `MutaliskBot`: an air-tech branch.
 
-The source corpus comprises 3,649 professional games from nine 2019 and 2023-24 SC2EGSet
-tournament packs plus 360 raw AlphaStar supplement replays; processing yields 4,006 valid games.
-Exact URLs and SHA-256 hashes are in [`data/SOURCES.json`](data/SOURCES.json). The earlier structural
-analysis used both eras and the AlphaStar games for policy-signature checks. The new decision-state
-experiment deliberately uses recent 2023-24 professional games to avoid treating a balance-era
-shift as a transition.
+This is intentionally a controlled research platform, not a claim to have built a ladder-ready
+general SC2 agent. It prevents micro and build-system engineering from changing between controller
+conditions.
 
-The decision cohort contains 30,900 cutoff rows from 1,825 games, 152 player nicknames, and 48 maps:
+### Fixed macro action interface
 
-| Player race | Cutoff rows | Games | Distinct nicknames |
+Every 30 seconds from game time 120 seconds, the controller selects one intent:
+
+| Action | Shared executor response |
+|---|---|
+| economy | prioritize workers, expansions, and gas |
+| production | add barracks/reactors and marines |
+| tech | add factory/starport/engineering bay, upgrades, tanks, and medivacs |
+| defense | add bunkers/turrets/factory tech and tanks |
+| pressure | lower the shared attack-power threshold |
+| scout | spend available Orbital energy on scans of stale enemy expansion zones |
+
+These are persistent resource-priority intents layered on the same base plan; they do not replace
+micro or issue arbitrary raw unit commands.
+
+### Legal observation and privileged training state
+
+At each decision the current schema-3 recorder stores:
+
+- the complete raw observation delivered to the Terran API client, and a stable 100-variable legal
+  feature vector. Fourteen of the 48 randomized training games and every evaluation game use schema
+  3 with the full raw protobuf projection; all 48 training games contain the same legal vector that
+  the controllers actually consume;
+- the previous macro action and all successful own API actions during the interval;
+- exact self-state streams independently reported by both player clients, including resources,
+  supply, upgrades, units, positions, health, energy, build progress, buffs, raw orders, effects,
+  dead tags, action errors, and raw messages;
+- opponent API actions from its own client, used only in training logs;
+- a 96-variable privileged strategic vector, next legal and privileged states, opponent
+  commitments, dense advantage change, terminal reward, and outcome.
+
+The union of the two participant clients is exact for both players' hidden units, resources,
+upgrades, and orders—the state relevant to this macro controller. It is not literally every private
+engine-internal field, so this report calls it **API-complete strategic privileged state**, not the
+entire C++ simulator memory. Map geometry and neutral resources are static or legally observed and
+are not reconstruction targets.
+
+The client streams are synchronized at the API step granularity. Across 906 training transitions,
+median absolute lag is 2 game loops, the 95th percentile is 21 loops, and the maximum is 22 loops
+(under one second, versus a 30-second decision interval). Lag is retained in every record.
+
+Most importantly, observation and belief models cannot read this fusion online. The common
+controller interface passes both arrays for engineering convenience, but model routing is explicit:
+the observation encoder reads only (o_t), the GRU reads (o_t), its latent, and previous (a_t),
+and only the oracle encoder reads privileged state.
+
+## Controllers and learning objective
+
+All controllers use the exact same two-layer `QHead` and six actions:
+
+1. **Observation**: a two-layer feed-forward encoder of the current legal 100D vector.
+2. **Belief**: a GRU with recursive state (z_{t+1}=F(z_t,a_t,o_{t+1})).
+3. **Oracle**: the same feed-forward encoder applied to the exact 96D privileged vector.
+
+The selected main latent size is 128. Each model is trained with offline fitted Q iteration plus a
+Monte-Carlo return target on live rollouts where the macro action was assigned uniformly at random.
+That randomization makes the average next-interval intention-to-treat effects identifiable within
+this bot/opponent/map distribution and supplies action overlap. It does not make arbitrary
+state-specific counterfactuals identifiable from 48 games.
+
+For belief learning, auxiliary heads predict only strategically selected privileged features,
+next privileged state conditional on the chosen action, six opponent commitments, and return. They
+regularize the recurrent state; reconstruction is not the primary score. The model checkpoint is
+selected by held-out total loss, then evaluated by actual games with no privileged input.
+
+## Does the action interface actually control anything?
+
+Before interpreting a learned policy, the randomized actions must induce distinct consequences.
+The table reports game-cluster-bootstrap intention-to-treat differences from all other assigned
+actions, in standard deviations of the named next-30-second consequence:
+
+| Assigned action | Target consequence | Effect (SD) | Game-bootstrap 95% interval |
+|---|---|---:|---:|
+| economy | worker/base investment | 0.522 | [0.341, 0.684] |
+| production | barracks/bio growth | 0.078 | [-0.123, 0.262] |
+| tech | factory/starport/upgrades | 1.140 | [0.931, 1.361] |
+| defense | static defense/tanks | 1.458 | [1.187, 1.752] |
+| pressure | movement/damage proxy | 0.105 | [-0.079, 0.278] |
+| scout | newly visible enemy units/structures | 1.187 | [0.990, 1.386] |
+
+![Randomized macro-action effects](outputs/figures/macro_intervention_effects.png)
+
+This is a useful falsification. Four controls work. `production` is mostly redundant with the
+always-on bio build, and lowering the pressure threshold does not reliably change the next
+30 seconds. Results involving fine choices between those actions have low treatment fidelity. The
+next bot iteration should make every action mutually exclusive enough to be measurable without
+discarding safe shared execution.
+
+The scout intervention is particularly clean. On the held-out games, scout assignment produces a
+mean **+14.43** visible enemy units/structures by the next decision; the five other actions range
+from -3.10 to +0.62. A scan executes in 21 of 28 assigned scout intervals and never under another
+assigned action.
+
+## Held-out belief diagnostics
+
+Ten games (194 transitions) are assigned to validation by a stable game-ID hash. They include all
+three opponent scripts and both maps. The selected offline results are:
+
+| Representation | Hidden current-state normalized MAE | Future privileged normalized MAE | Greedy agreement with oracle |
 |---|---:|---:|---:|
-| Protoss | 10,789 | 1,074 | 72 |
-| Terran | 11,291 | 1,080 | 39 |
-| Zerg | 8,820 | 923 | 42 |
+| current observation, 128D | 0.416 | 0.384 | 0.366 |
+| recurrent belief, 128D | **0.338** | **0.287** | 0.294 |
+| recurrent belief, 64D | 0.440 | 0.418 | 0.314 |
+| recurrent belief, 32D | 0.469 | 0.491 | 0.284 |
+| recurrent belief, 16D | 0.467 | 0.518 | 0.170 |
+| recurrent belief, 128D, no auxiliary losses | 0.622 | 0.576 | 0.304 |
+| recurrent belief, 128D, no previous-action input | **0.326** | **0.283** | 0.320 |
 
-Cutoffs are every 30 seconds from 180 through 480 seconds. A row is retained only when the entire
-240-second outcome window is uncensored. Evaluation uses three game-grouped folds and race-specific
-models. Opponent race, map, and exact cutoff time form the context. All preprocessing, feature
-clipping, PCA, encoders, propensity models, and decoders are fit inside the training fold.
+Normalized MAE divides each privileged feature's error by its training standard deviation and then
+averages. “Hidden” includes opponent exact state and joint distances/advantages; it excludes own
+state already present in the legal observation.
 
-The data are omniscient tracker trajectories. This is intentional for the structural question: a
-representation cannot be declared insufficient merely because a separate fog-of-war estimator is
-weak. Nothing here establishes that the same code is observable from legal bot observations.
+Three conclusions follow.
 
-## History, actions, and consequences
+First, recurrence plus privileged teaching learns useful hidden-state estimates. It improves both
+current hidden truth and action-conditioned future state over a feed-forward observation model.
+For common commitments, this is not merely stock reconstruction: roach-commitment AUROC rises from
+0.727 to 0.780 and melee-commitment AUROC from 0.651 to 0.737. It does not improve every rare target;
+air AUROC falls from 0.692 to 0.584 on only 2.6% positives.
 
-### Candidate full history
+![Held-out hidden-state estimation errors](outputs/figures/hidden_state_errors.png)
 
-The strongest practical reference is a 128-dimensional training-fold PCA of a 596-615-variable
-joint history. The underlying vector contains, for both players:
+The belief's remaining error is not generic fog. It is concentrated in hydralisk tech (0.746
+normalized MAE, slightly worse than observation), static defense (0.609), opponent gas stock
+(0.604), zergling count (0.603), base count (0.555), and enemy-army proximity to the Terran main
+(0.548). It most clearly improves roach-tech count (0.787 to 0.485), army-centroid distance (0.787
+to 0.529), enemy-army proximity (0.712 to 0.548), and opponent structure value. Hidden tech branches,
+resource intent, and attack location—not already observed own economy—are therefore the useful
+teacher targets for the next filter.
 
-- current, 30-, 60-, 90-, and 120-second snapshots of race-specific economy, production, tech,
-  upgrades, army composition/value, and combat totals;
-- direct macro commitments in the preceding 120 seconds; and
-- cumulative game-to-date macro commitment counts and combat losses/damage.
+Second, no tested sub-128 bottleneck preserves the same predictive quality. That is a finite-sample
+operating point, not an intrinsic lower bound. The experiment supports an expressive continuous
+belief, followed by compression only after control works—not an assumed small code.
 
-Time-conditioned standardization removes predictable game-clock scale. Inputs are clipped to eight
-training standard deviations. This clipping was added after a rare feature in one Terran fold
-caused catastrophic PCA extrapolation; the unbounded result was an artifact, and the bounded result
-is stable in all nine race/fold runs. Direct ridge regression on all 596-615 correlated variables is
-worse than the regularized 128-dimensional reference, so `full_history_pca128` is the comparison
-ceiling. It is still only the richest history represented by this dataset, not all strategically
-relevant SC2 history.
+Third, previous macro-action input is not currently needed: removing it slightly improves offline
+teacher prediction. The legal observation already reveals much of the action's realized
+consequence, the action effects persist for only one interval, and two controls are weak. This is a
+negative result against claiming that the current GRU has learned the intended controlled filter.
 
-### Both players' macro actions
+The auxiliary-loss ablation is the opposite: removing privileged and future teachers sharply
+damages hidden prediction. The recurrent Q loss alone does not reliably identify a belief from this
+small offline corpus.
 
-For transition tests, each player's action is the ten-channel count of direct commitments during
-the forecast interval: expansions, gas structures, ground/air production structures, technology,
-defense, upgrades, and core/advanced/air army production. The decoder receives both players' action
-vectors over the matching 60-, 120-, or 240-second horizon.
+Greedy oracle-action agreement does **not** improve for the main belief. That is why these numbers
+cannot establish decision sufficiency. A belief can estimate state better while its fitted Q head
+still has action-ranking error. Only the paired tournament tests the desired claim.
 
-For action-choice diagnostics, these are composed into five nonexclusive own-player decisions over
-the next 60 seconds:
+## Live controller tournament
 
-- expand;
-- add ground or air production;
-- commit to technology or an upgrade;
-- add static defense; and
-- produce advanced or air forces.
+The primary tournament uses 18 identical opponent-map-seed contexts per controller: three repeats
+of every combination of three opponents and two maps. Controller assignment changes only the
+strategic encoder and learned policy; build execution, tactical plumbing, game limit, map,
+opponent, and SC2 random seed are held fixed.
 
-These are probes, not an assumed exhaustive action ontology. Zerg has no separate production-start
-event because larvae are its production mechanism, so that race/action pair is explicitly marked
-unsupported rather than silently imputed.
-
-### Strategic transitions and outcomes
-
-The Markov target at 60, 120, and 240 seconds contains the next joint 17-variable macro state for
-both players - workers, income, resources, supply, bases, production, tech, defense, upgrades,
-army/economy/technology values, and army diversity - plus each player's interval army losses, army
-kills, and economic damage.
-
-The action-conditioned outcome target adds opponent commitments during seconds 60-120, changes in
-army, total-resource, worker, and base advantage at 120 and 240 seconds, army and economic trade at
-both horizons, and eventual win. The seven 240-second/win variables define the action-ranking
-diagnostic. This materially broadens the old ten commitment targets without pretending to cover
-positioning, attacks, retreats, scouting, or micro.
-
-## Representations compared
-
-All codes receive the same ridge decoder and context. The main candidates are:
-
-- the old self-only 8D commitment forecast code;
-- joint-player commitment codes at 4, 8, and 16 dimensions;
-- decision-targeted continuous codes at 4, 8, 16, 32, and 64 dimensions;
-- the current joint snapshot (116-121 variables);
-- 8D decision code plus 64 generic history PCA coordinates;
-- the 128D regularized full-history reference; and
-- uncompressed joint history as a diagnostic.
-
-The decision code is learned from a 128D general-history base. Training-fold linear heads predict
-multi-horizon joint transitions/outcomes, the observed behavior action, and outcomes separately in
-the action/no-action strata. PCA then compresses the concatenated predictive signature. The
-stratified heads preserve observationally decision-relevant distinctions; they do not estimate
-interventions.
-
-## Results
-
-### 1. The old compact forecast code is not Markov sufficient
-
-![Markov sufficiency](outputs/figures/decision_markov_sufficiency.png)
-
-The transition decoder conditions on both players' subsequent macro actions. Values below are
-means across races and folds; "retained lift" is improvement over context divided by the
-128D full-history improvement.
-
-| Representation | Dimensions | 60s R-squared / lift | 120s R-squared / lift | 240s R-squared / lift |
-|---|---:|---:|---:|---:|
-| Context + actions | 0 | .539 / 0% | .544 / 0% | .504 / 0% |
-| Old self commitment code | 8 | .586 / 34.3% | .568 / 31.1% | .515 / 37.9% |
-| Joint commitment code | 16 | .614 / 54.7% | .584 / 51.2% | .522 / 62.9% |
-| Decision code | 8 | .621 / 60.0% | .597 / 68.1% | .529 / 83.0% |
-| Decision code | 16 | .647 / 79.3% | .611 / 86.9% | .534 / 100.6% |
-| Decision code | 32 | .663 / 91.2% | .619 / 96.2% | .535 / 105.8% |
-| Decision code | 64 | .672 / 97.7% | .621 / 99.0% | .534 / 102.8% |
-| Current joint snapshot | 116-121 | .667 / 93.9% | .617 / 93.9% | .529 / 87.7% |
-| Full history PCA | 128 | .675 / 100% | .621 / 100% | .533 / 100% |
-
-The old code leaves .317, .177, and .069 Gaussian residual bits per target relative to the
-full-history decoder at 60, 120, and 240 seconds. These are not huge absolute quantities, but the
-lost signal is most of the history-dependent lift at the horizons where the state is supposed to
-matter. Calling that code a Markov state is untenable.
-
-The 64D decision code is near the regularized reference on this finite-horizon test in every race:
-60-second retained lift is 97.9% Protoss, 97.3% Terran, and 98.0% Zerg. The remaining NLL gap is
-about .024 bits per transition target. At 240 seconds some codes exceed 100% because the
-full-history lift is small and the target-aware code regularizes the decoder; this is not evidence
-of supernatural sufficiency.
-
-### 2. Outcome forecasting is easier than preserving action rankings
-
-![Decision sufficiency](outputs/figures/decision_sufficiency.png)
-
-Action-conditioned outcome R-squared rises from .116 for the old 8D code to .160, .171, .177, and
-.178 for decision codes of 8, 16, 32, and 64 dimensions. The full-history reference reaches .178.
-The current joint snapshot reaches .183, apparently beating the reference.
-
-That apparent win is a warning: aggregate outcome prediction does not imply decision sufficiency.
-The current snapshot agrees with the full-history reference on only 71.5% of action-contrast signs
-and incurs .071 SD proxy regret. The 64D decision code reaches 92.8% sign agreement, correlation
-.971, and .0047 SD proxy regret. The old forecast code reaches 66.1%, .479, and .098 respectively.
-
-| Representation | Outcome R-squared | Contrast correlation | Sign agreement | Proxy regret (outcome SD) |
-|---|---:|---:|---:|---:|
-| Old self commitment 8D | .116 | .479 | 66.1% | .098 |
-| Joint commitment 16D | .147 | .553 | 69.2% | .084 |
-| Decision 8D | .160 | .568 | 69.5% | .081 |
-| Decision 16D | .171 | .671 | 73.9% | .059 |
-| Decision 32D | .177 | .841 | 82.5% | .027 |
-| Decision 64D | .178 | .971 | 92.8% | .0047 |
-| Current joint snapshot | .183 | .502 | 71.5% | .071 |
-| Full history PCA reference | .178 | 1.000 | 100% | 0 |
-
-This is the central positive result: decision-relevant distinctions in the measured history are
-compressible, but to tens of continuous coordinates rather than the old eight-coordinate forecast
-state.
-
-### 3. The action-ranking result is observational, not causal
-
-For each binary decision, separate outcome models are fit in the action and no-action strata. Their
-predicted contrast is compared with the analogous full-history model only where a full-history
-logistic propensity is between .1 and .9. Average overlap is 59.4% of test rows.
-
-Overlap is highly action-dependent. Defense has 49%-94% overlap and production 82%-86%, while
-advanced-force commitments have only 17% Protoss, 29% Terran, and 13% Zerg overlap. Propensity AUC
-for the latter is .93-.96: professionals make those commitments in very distinguishable histories.
-Those regions cannot support broad comparisons, and Zerg production is not estimable at all.
-
-Even inside overlap, matching on measured history does not eliminate unobserved tactical state,
-player intent, simultaneous opponent choices, or selection induced by survival to a cutoff.
-Propensity restriction is a common balancing device
-([Rosenbaum and Rubin, 1983](https://academic.oup.com/biomet/article-abstract/70/1/41/240879)),
-but here it only limits extrapolation. Offline RL theory likewise warns that aggregation and data
-coverage jointly determine what can be evaluated
-([Jia et al., 2024](https://proceedings.mlr.press/v247/jia24a.html)). Therefore:
-
-- `q_contrast`, `q_sign_agreement`, and `q_proxy_regret` are fidelity to a full-history
-  **observational reference**;
-- they are not estimates of causal action value, policy regret, or win-rate improvement; and
-- the 64D code may preserve professional selection biases perfectly and still choose the wrong
-  action under intervention.
-
-### 4. Information complexity favors a continuous frontier
-
-![Rate-distortion frontier](outputs/figures/decision_rate_distortion.png)
-
-The information comparison starts from the same fold-trained 64D decision signature and evaluates:
-
-- additive Gaussian channels at nominal capacities of 1-256 bits;
-- scalar-quantized continuous coordinates, reporting the sum of marginal entropies as an upper
-  bound;
-- vector quantization with K=2 through 128, reporting empirical symbol entropy;
-- causal hard HMMs with K=4, 8, 16, and 24; and
-- vector-quantized modes plus quantized continuous residuals.
-
-This replaces latent channel count with an explicit rate axis. Rates are not all equally tight:
-the Gaussian values are capacity budgets, scalar/hybrid values are factorized entropy upper bounds,
-and VQ/HMM values are empirical symbol entropies. They are labeled as such in
-[`decision_rate_distortion.csv`](outputs/tables/decision_rate_distortion.csv).
-
-| Family/model | Mean rate bits | Update bits | Transition R-squared | Outcome R-squared | Sign agreement | Proxy regret SD |
+| Controller | Wins | Ties | Losses | Strict win rate | Score rate | Game-bootstrap 95% interval |
 |---|---:|---:|---:|---:|---:|---:|
-| Causal HMM, K=24 | 4.22 | .98 | .573 | .120 | 66.2% | .098 |
-| Vector quantizer, K=128 | 6.64 | 1.89 | .582 | .119 | 64.6% | .106 |
-| Gaussian continuous | 64 upper | - | .632 | .156 | 79.6% | .036 |
-| Quantized continuous, 32 x 2 bits | 64 upper | 49.7 | .633 | .166 | 77.8% | .044 |
-| Gaussian continuous | 128 upper | - | .661 | .172 | 87.5% | .014 |
-| Quantized continuous, 64 x 2 bits | 128 upper | 106.7 | .641 | .167 | 82.9% | .027 |
-| Quantized continuous, 64 x 3 bits | 192 upper | 163.8 | .656 | .174 | 87.2% | .016 |
-| Gaussian continuous | 256 upper | - | .671 | .178 | 92.2% | .0054 |
-| Unquantized decision code | unbounded | - | .672 | .178 | 92.8% | .0047 |
+| current observation | 5 | 10 | 3 | 0.278 | **0.556** | [0.417, 0.694] |
+| recurrent belief | 6 | 8 | 4 | 0.333 | **0.556** | [0.389, 0.722] |
+| privileged oracle | 7 | 10 | 1 | 0.389 | **0.667** | [0.528, 0.806] |
 
-The declared useful-distortion point requires 95% of full-history 60-second transition lift, 90%
-of full-history action-outcome lift, sign agreement at least 90%, and proxy regret at most .05 SD.
-The 256-bit Gaussian channel is the first tested code meeting all four in every race. No tested
-finite code at or below 192 upper-bound bits does.
+![Paired live controller tournament](outputs/figures/live_controller_tournament.png)
 
-This does **not** prove that SC2 strategy intrinsically requires 256 bits. The encoder and coding
-families are limited, the Gaussian number is a capacity calculation rather than measured mutual
-information, the full-history reference is itself lossy, and a better entropy model could lower
-rate. The warranted statement is a bracket: a useful finite approximation exists at the tested
-256-bit operating point, while the tested 4-7 bit vocabularies and sub-200-bit codes do not meet the
-chosen decision tolerance.
+The paired belief-minus-observation score difference is exactly 0.000, with a bootstrap interval
+of [-0.222, 0.222]: belief wins five contexts, observation wins five, and eight are equal. The
+oracle-minus-observation point gap is +0.111, but its paired interval is [-0.111, 0.306]. Therefore
+the experiment does **not** establish the denominator required for a meaningful recovered-gap
+fraction. Reporting 0% as if the oracle gap were known would overstate the evidence; the machine
+readable result retains a naive point ratio of zero but marks the inferential fraction `null`.
 
-### 5. The code is not recursively updateable as currently defined
+The aggregate tie hides instability. Belief scores 0.778 on Kairos Junction versus observation's
+0.556, but 0.333 on Port Aleksander versus 0.556. It also helps most against MutaliskBot (0.833
+versus 0.583) while hurting against MacroRoach (0.333 versus 0.500). Each stratum contains only six
+games, so these are failure-localization clues, not subgroup discoveries.
 
-![Recursive update](outputs/figures/decision_recursive_update.png)
+Action choice supplies a concrete explanation. The belief chooses economy or defense on 250 of
+345 decisions (72.5%) and chooses tech or pressure only 16 times (4.6%). The oracle's corresponding
+rates are 37.8% and 27.4%. Thus the belief's more accurate hidden estimates feed a poorly calibrated,
+collapsed action ranking. This is consistent with its worse greedy oracle agreement offline and
+shows why state-reconstruction lift cannot stand in for decision sufficiency.
 
-A ridge transition model predicts the conditional mean of \(z_{t+30}\) from \(z_t\),
-map/matchup/time context, and both players' observed 30-second macro actions. It is then rolled
-recursively to 60 and 120 seconds using the actual subsequent macro actions, so failure is not due
-to having to forecast those actions. This tests open-loop transition closure; a future filtering
-update that also consumes newly observed state could be easier, but would no longer show that
-\(z_t\) and actions alone are Markov sufficient.
+### Live representation ablation
 
-| Code | 30s one-step R-squared | 60s recursive | 120s recursive |
+The same four belief variants were then run on six new paired contexts, one of every opponent-map
+combination. These small results are deliberately reported as a sensitivity test, not a tournament
+ranking:
+
+| Belief variant | Wins-ties-losses | Score rate | Bootstrap 95% interval |
 |---|---:|---:|---:|
-| Decision 4D | .888 | .765 | .647 |
-| Decision 8D | .844 | .692 | .567 |
-| Decision 16D | .808 | .622 | .446 |
-| Decision 32D | .742 | .515 | .310 |
-| Decision 64D | .697 | .453 | .215 |
-| Full history -> next code | .912 | not rolled | not rolled |
+| 128D, main | 2-2-2 | 0.500 | [0.167, 0.833] |
+| 64D | 3-2-1 | 0.667 | [0.333, 0.917] |
+| 128D, no privileged/future auxiliary losses | 3-3-0 | **0.750** | [0.583, 0.917] |
+| 128D, no previous-action input | 3-2-1 | 0.667 | [0.333, 0.917] |
 
-The inverse dimension pattern is revealing. Coarse codes are predictable because they erase the
-hard distinctions; the 64D code preserves decision distinctions but cannot reconstruct its next
-value from itself and macro actions nearly as well as full history. Recursive error compounds
-rapidly. A nonlinear updater could improve on this linear test, so the correct claim is not that no
-recursive representation can exist. It is that **this learned code has not demonstrated recursive
-sufficiency and cannot safely replace memory in a controller**.
+No interval supports a confident ordering with six games. Nevertheless, the direction falsifies a
+tempting inference: the auxiliary losses that reduce hidden current-state MAE from 0.622 to 0.338
+do not show a control benefit here; their main model trails the no-auxiliary model by 0.250 score
+points, with paired interval [-0.083, 0.500] for no-auxiliary minus main. Likewise, remembering the
+previous macro action has no demonstrated benefit. The current teachers encourage predictively
+useful detail, but the small fitted-Q learner does not convert it into robust action values.
 
-## How this changes the earlier structural result
+## Active scouting and uncertainty
 
-The earlier analyses remain useful negative controls:
+Under the learned belief's offline greedy policy, scout is selected on 39 of 194 held-out
+transitions. Mean six-commitment entropy is 0.767 bits when scout is selected versus 0.740 otherwise.
+That small association is directionally sensible but not causal and not enough to claim learned
+value of information. The live scouting-disabled A/B result below is the relevant control.
 
-- static mixtures and causal HMM sweeps through 24 states did not reveal a small finite vocabulary;
-- persistent HMM regimes existed, but discrete performance improved with K and looked like
-  quantization of a continuum;
-- generic PELT change points were weakly or negatively aligned with direct commitments and were
-  sensitive to scaling;
-- unsupervised history required 64-128 PCA coordinates for 90%-95% forecast lift;
-- the old 8D commitment-relative code transferred across races, matchups, and the 2019/recent era
-  split for its original target; and
-- a small Zerg switching-plus-continuous gain did not beat a matched continuous model at equal
-  information rate and is not supported as an ontology by the new analysis.
+The A/B assigns 12 fresh opponent-map-seed contexts to the same frozen 128D belief policy with scan
+execution available or disabled. In both arms the policy may choose the `scout` intent; only the
+executor's ability to issue a scan changes. Once a scan changes the next legal observation, later
+beliefs and actions are properly allowed to diverge.
 
-The correction is conceptual. Eight coordinates are enough to answer one forecast question, not
-enough to be the state on which a macro policy should act. Robustness of the old forecast task does
-not imply robustness of decision sufficiency. The new decision conclusions replicate across all
-three races and held-out games, but have not yet been repeated across eras because action overlap
-would become even harder to interpret under changed balance and metagame.
+| Scout executor | Wins | Ties | Losses | Score rate | Bootstrap 95% interval |
+|---|---:|---:|---:|---:|---:|
+| scan available | 3 | 7 | 2 | **0.542** | [0.375, 0.708] |
+| scan disabled | 2 | 7 | 3 | **0.458** | [0.292, 0.625] |
 
-## What formulations are not supported
+The paired scan-on minus scan-off effect is +0.083 with interval **[-0.125, 0.333]**. Scan-on is
+better in three contexts, equal in seven, and worse in two. The manipulation has high fidelity:
+15 scans execute in the enabled arm and zero in the disabled arm. Following a selected scout
+intent, the mean legally visible enemy-unit/structure count is 28.66 with scans versus 14.44 without.
 
-1. **The ten original commitments define strategy.** They were useful probes, not a sufficient
-   control target. Broad joint state, opponent response, combat, economic, and win outcomes expose
-   distinctions they discard.
-2. **A good forecast embedding is a state.** The old z8 fails action-conditioned transition and
-   action-ranking tests.
-3. **The current snapshot is enough.** It predicts aggregate outcomes well but preserves action
-   rankings poorly.
-4. **A small finite strategic vocabulary.** K=24 HMMs and K=128 vector quantizers remain far from
-   the decision frontier.
-5. **A discrete-plus-small-residual hybrid is required.** Tested hybrids track their continuous
-   residual capacity and do not dominate continuous codes at comparable rate.
-6. **Persistence proves statehood.** Low HMM update entropy coexists with high decision distortion.
-7. **The 256-bit point is a fundamental minimum.** It is only the first tested operating point
-   meeting declared tolerances, under heterogeneous upper-bound rate estimates.
-8. **Replay matching identifies counterfactual action value.** It does not remove unmeasured
-   confounding or simultaneous strategic response.
-9. **The current z64 can be advanced online without history.** The recursive test rejects that use.
-10. **A particular neural architecture follows from the evidence.** The structural objective is
-    clearer now; the architecture remains open.
+The policy also selects scout at higher predicted commitment entropy: 0.753 versus 0.729 bits for
+other enabled-arm decisions. Thus the experiment establishes all links except the last one: the
+belief exposes uncertainty, the policy sometimes requests information, scans reveal hidden units,
+and the changed observations alter outcomes. It does **not** establish positive expected playing
+value at this sample size. Active scouting is promising, not yet useful in the statistically
+defensible sense.
 
-## Supported equivalence relation
+## Relation to the replay reconnaissance
 
-Within the 2023-24 professional corpus, define two histories as approximately equivalent only if
-they share race/map/time context and their decision signatures yield nearly the same conditional
-distribution of:
+The previous report used omniscient professional replays to ask whether histories could be merged
+without losing action-conditioned predictions. Its eight-dimensional target-relative forecast code
+failed as a state. A richer 64D decision signature retained most regularized full-history predictive
+lift but was not recursively closed: its learned update had much lower fidelity than re-encoding
+full history, and small discrete/hybrid codes had high distortion.
 
-- next joint macro state and combat consequences at 60, 120, and 240 seconds, given both players'
-  supported macro commitment sequences;
-- opponent macro response during seconds 60-120; and
-- the full-history model's supported action-conditioned outcome contrasts.
+That work remains background evidence for two choices here: do not impose a finite strategy
+vocabulary, and require recursive control performance rather than attractive geometry. It is not
+evidence that a legal-observation bot possesses a belief. The current live system directly supplies
+the missing controlled dynamics and legal observation stream.
 
-At the chosen tolerances, the 64D continuous signature is an empirical approximation to this
-relation. This relation is **finite-horizon, target-relative, corpus-relative, and observational**.
-It is not proven policy-independent, causal, value-preserving, or recursively closed. Histories
-outside propensity overlap, other patches, illegal-to-observe information, spatial/tactical
-differences, and actions absent from the corpus are not covered.
+## Position against prior work
 
-## Minimal controlled experiment
+SC2LE established StarCraft II as a large, partially observed, long-horizon multi-agent control
+problem and exposed the game API ([Vinyals et al., 2017](https://arxiv.org/abs/1708.04782)).
+AlphaStar demonstrated full-game strength with recurrent policies and human replays, but did not
+publish the observation-versus-privileged gap experiment implemented here
+([Vinyals et al., 2019](https://www.nature.com/articles/s41586-019-1724-z)). Full-game modular bots
+such as TStarBots show why a fixed macro interface and scripted mechanics are practical
+([Sun et al., 2018](https://arxiv.org/abs/1809.07193)).
 
-StarCraft II and a controllable full-game bot are not installed in this workspace. Installing the
-client alone would not supply cloneable replay states, a macro controller, or an opponent portfolio,
-so a meaningful intervention was not tractable during this analysis. A tiny scripted minigame would
-not resolve the full-game macro question.
+Methodologically, this project is closest to belief-representation learning that uses state only
+during training and keeps reward-relevant state features
+([Wang et al., 2023](https://proceedings.mlr.press/v202/wang23p.html)), and to asymmetric Q-learning
+with privileged offline state
+([Baisero, Daley, and Amato, 2022](https://proceedings.mlr.press/v180/baisero22a.html)). Predictive
+state representations motivate action-conditioned recursive updates rather than a static forecast
+([Littman and Sutton, 2001](https://papers.nips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)).
+DeepMDP formalizes a stronger abstraction test: preserve reward and action-conditioned next-latent
+distributions so value error is bounded, rather than reconstructing every state coordinate
+([Gelada et al., 2019](https://proceedings.mlr.press/v97/gelada19a.html)). The value-equivalence
+principle goes further: limited model capacity should preserve Bellman updates for the policy and
+function class actually used for control
+([Grimm et al., 2020](https://proceedings.neurips.cc/paper_files/paper/2020/hash/3bb585ea00014b0e3ebe4c6dd165a358-Abstract.html)).
+Those are now better descriptions of the desired SC2 history equivalence than privileged-feature
+reconstruction. The no-auxiliary ablation is direct empirical motivation for that change.
+The 2026 StarWM preprint predicts structured future SC2 observations and reports built-in-AI gains,
+but its primary world model predicts observations rather than measuring recovery of a privileged
+controller gap ([Zhang et al., 2026](https://arxiv.org/abs/2602.14857)).
 
-The minimum useful controlled dataset should be generated by one instrumented bot in one fixed
-matchup:
+The scientifically useful question here is narrower and falsifiable: under identical mechanics and
+actions, does a recursively learned legal-observation belief recover the performance that exact
+hidden state makes possible?
 
-1. Freeze scouting, micro, build execution, and tactical policy.
-2. Define explicit eligibility rules at 30-second decision ticks from 3-8 minutes.
-3. Randomize among legal versions of expand, production, tech/upgrade, defense, advanced force, and
-   a no-change baseline; log the random propensity.
-4. Run across a fixed set of maps and opponent bots, including opponents with distinct macro
-   responses. Record joint 30/60/120/240-second transitions, combat/economic consequences, and win.
-5. Learn the compressed recursive state on one set of opponents/seeds and test transition,
-   action-value, and policy fidelity on held-out opponents/seeds.
+## Limitations
 
-The intervention should be sequential rather than a single opening label. Randomization must occur
-only among eligible actions to avoid comparing impossible choices, and the state learner must not
-receive post-treatment observations. This would identify local action effects for the randomized
-bot/opponent distribution, not universal human strategy.
+- This is one matchup, two older official maps, and three scripted opponents. It is a controlled
+  first experiment, not ladder generalization.
+- The privileged fusion is API-complete for strategically relevant player state, not every private
+  simulator variable.
+- Forty-eight randomized training games provide excellent action overlap but limited conditional
+  coverage. Fitted Q values can extrapolate even when marginal treatments are randomized.
+- Two of six actions are weak interventions. Their labels overstate how much control they exert.
+- A 720-second limit converts unresolved games to ties. Tournament results therefore report both
+  strict win rate and score rate with ties worth 0.5.
+- Auxiliary prediction quality and oracle-action agreement are diagnostics, not the objective.
+- The replay results remain observational. The live action effects and controller assignments are
+  controlled within this simulator distribution, but do not identify effects against arbitrary
+  opponents or policies.
 
-The direct strength test is then a paired A/B tournament with identical micro and execution:
+## What to implement next
 
-- **A:** the current baseline macro selector;
-- **B:** a selector using the rate-constrained recursive decision state and its action-conditioned
-  model.
+The thesis should now study **decision-aware privileged belief learning**: learn a recursive legal-
+observation memory whose distortion is disagreement in supported action advantages, rewards, and
+next-belief distributions—not average error over a hand-selected privileged vector. The bot should
+use the same object as an opponent belief and active-sensing state. This is scientifically useful
+because it tests when a state teacher available only in simulation can improve control under partial
+observability without asking the latent to reproduce irrelevant truth.
 
-Pair maps, opponents, and random seeds where the environment permits. Primary endpoints are win
-rate and Elo; secondary endpoints are lost value from macro commitment mistakes and calibration of
-120/240-second consequences. Roughly 1,568 independent games per arm detects a five-percentage-point
-change around 50% win rate at 80% power and two-sided 5% significance; paired analysis or sequential
-testing can reduce the requirement. This A/B result, not replay R-squared, is the most direct
-demonstration of increased playing strength.
+The next bot iteration should:
 
-## Thesis and implementation recommendation
+1. repair the macro interface so `production` and `pressure` cause clean, mutually distinguishable
+   resource and movement commitments, and add explicit anti-roach versus anti-air commitments so
+   hidden opponent state can change the best action;
+2. first demonstrate a reproducible oracle advantage on at least 100 paired contexts. Without a
+   positive privileged-control gap there is nothing for a belief to recover. The observed paired
+   score-difference standard deviation is 0.49, so a normal-approximation half-width of 0.10 alone
+   requires about 91 contexts;
+3. collect randomized conditional action rollouts around states where the oracle's action margins
+   differ, including explicit scan/no-scan randomization at matched belief uncertainty;
+4. train the recurrent belief against oracle action-advantage/Bellman targets and reward plus
+   action-conditioned next-latent distributions, using conservative offline policy improvement;
+5. repeat the paired observation/belief/oracle tournament, preregister the score tolerance, and only
+   then compress or quantize the belief under actual tournament regret.
 
-### Thesis problem
+The most direct strength experiment is therefore a **100-context paired observation/belief/oracle
+tournament on the repaired counter-build action interface**, with an embedded random scan gate only
+where oracle information changes the optimal macro action. The primary endpoint is belief minus
+observation score; the secondary endpoint is the fraction of a statistically established oracle
+gap recovered. That can directly demonstrate increased playing strength and value of information,
+rather than rewarding hidden-state reconstruction.
 
-> Learn the minimum-rate recursively updateable representation of SC2 history that preserves
-> action-conditioned transition and value distinctions under supported interventions, and measure
-> the rate required to keep policy regret below a declared tolerance.
+## Reproducibility
 
-The scientific contribution is the separation of forecast sufficiency, predictive-state closure,
-and value-preserving abstraction in a long-horizon multi-agent domain. The key empirical question
-is whether the tension seen here - low-dimensional codes are updateable but decision-lossy, while
-decision-faithful codes are hard to update - is fundamental or is resolved by learning the state
-and transition jointly.
+Setup is documented in [`docs/LIVE_SC2_SETUP.md`](docs/LIVE_SC2_SETUP.md). The main implementation is
+in [`src/sc2_strategy/belief/`](src/sc2_strategy/belief/); rollout, training, tournament, diagnostic,
+and plotting entry points are in `scripts/`. Downloaded games, maps, model checkpoints, raw JSON,
+logs, and replays remain ignored because they are large or redistributable assets. Selected result
+tables and figures are committed under `outputs/tables/live_belief/` and `outputs/figures/`.
 
-Architecture should follow that test. Reasonable competing implementations include continuous
-recurrent state-space models, vector-quantized recurrent states, and switching-continuous models,
-all trained at matched estimated rate. Each must predict both players' actions/responses and joint
-consequences, expose a recursive update, and be evaluated by action-ranking/policy distortion. A
-hybrid earns its mode variable only if it improves the rate-distortion frontier and controlled
-policy performance.
+## Hard conclusion
 
-### What to implement next
+The implemented equivalence relation that the evidence supports is narrow: two legal SC2 histories
+may be merged for **forecasting the selected opponent summaries under the randomized behavior
+policy** when the recurrent encoder gives the same commitment, hidden-feature, and next-state
+predictions. The evidence does **not** support merging them for decision-making. A decision-valid
+relation must additionally preserve immediate reward and the distribution of next belief/value for
+every adequately supported macro action—or, more minimally, the same action advantages/Bellman
+updates. The current 128D belief fails that test in play.
 
-1. Add an online state API that currently retains the 120-second rolling buffer plus cumulative
-   commitments/combat summaries and recomputes the 64D reference signature every 30 seconds.
-2. Implement a jointly trained recursive encoder/update model and entropy model. Sweep actual
-   estimated conditional rate \(H(Z_t\mid Z_{t-1},A_{t-1})\), not channel count.
-3. Add nonlinear continuous, quantized, discrete, and hybrid models at the same rate budgets and
-   evaluate one-step, recursive 120-second, transition, and action-ranking distortion together.
-4. Build the one-matchup randomized macro-action harness and collect the minimal intervention data.
-5. Train a conservative action selector only on supported actions, then run the paired A/B bot
-   tournament.
-6. Study fog-of-war state estimation only after the full-information recursive/control test passes.
+The resulting object is an expressive **continuous, finitely approximable predictive memory**, not
+a demonstrated discrete, hybrid, or sufficient strategic state. It is mechanically recursively
+updateable from `(z, previous action, next legal observation)`, but its control sufficiency is
+falsified by the zero belief-versus-observation score lift and by the no-auxiliary model outperforming
+the better reconstructor in the small live ablation. Previous-action input has no demonstrated value
+under this coarse 30-second interface; that is the only historical information the present evidence
+provisionally permits the bot to forget. It cannot yet safely forget any hidden tech, economy, or
+army-location variable for competitive play, and it need not reconstruct unit tags or other details
+unless they change supported action values.
 
-## Reproducibility and limitations
-
-The new analysis is implemented in
-[`scripts/run_decision_state_analysis.py`](scripts/run_decision_state_analysis.py) and
-[`src/sc2_strategy/decision.py`](src/sc2_strategy/decision.py), with regression tests in
-[`tests/test_decision.py`](tests/test_decision.py). Long stages use atomic race/fold checkpoints and
-cap numerical libraries at eight threads by default. Final data are in the seven
-[`decision_*.csv`](outputs/tables/) tables and four figures listed by
-[`outputs/analysis_manifest.json`](outputs/analysis_manifest.json).
-
-Principal limitations are omniscient nonspatial tracker data; observational behavior-policy
-selection; concurrent/compositional actions; protocol-dependent event timing; a regularized linear
-full-history reference; no nonlinear recursive-update control; recent-era-only decision analysis;
-heterogeneous rate estimators; and omission of scouting, positioning, tactics, and micro. These make
-the conclusions deliberately narrower than a claim about the true minimal state of all SC2.
-
-## Hard answer
-
-- **What equivalence relation is supported?** Approximate finite-horizon, behavior-policy-relative
-  equality of action-conditioned joint macro transition, opponent-response, and consequence
-  distributions within measured overlap. Not causal bisimulation or value equivalence.
-- **Discrete, continuous, hybrid, or finitely approximable?** The measured frontier is mostly
-  continuous. No finite vocabulary or hybrid advantage is supported. It is finitely approximable
-  at useful observational regret; 256 nominal Gaussian-capacity bits is the first tested point
-  meeting all declared tolerances, not a proven minimum.
-- **Is it recursively updateable?** No useful compact code tested is both decision-faithful and
-  recursively sufficient. The 64D code is not safely updateable from itself with the tested model;
-  it must currently be re-encoded from retained history.
-- **What can a competitive bot safely forget?** For one-shot full-information macro prediction in
-  supported recent-game contexts, most detail in the 596-615-variable candidate history can be
-  compressed to the 64D signature with small measured distortion. The bot cannot yet forget the
-  rolling history/cumulative summaries needed to recompute it, nor spatial, tactical, fog-of-war,
-  opponent-policy, off-support, or older-history information that was never tested.
-- **What next experiment most directly demonstrates strength?** Randomize eligible macro actions
-  in one controlled matchup to learn identifiable action-conditioned dynamics, then run a paired
-  win-rate/Elo A/B tournament between the unchanged baseline and the same bot using the learned
-  recursive state selector.
+**Hard recommendation:** make the thesis and bot model a decision-aware recurrent belief distilled
+from privileged **action advantages and controlled latent transitions**, after repairing the action
+interface and establishing an oracle gap. Do not optimize privileged reconstruction, invent a
+strategy vocabulary, or compress the latent yet. The current system has proved that a belief can
+predict hidden state better; it has also proved that this alone does not make the bot stronger.
