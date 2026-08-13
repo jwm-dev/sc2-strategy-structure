@@ -21,7 +21,86 @@ The only non-repository write is installation of the official map pack into Star
 directory. All external revisions and the map SHA-256 are pinned in
 [`data/SC2_RUNTIME_SOURCES.json`](../data/SC2_RUNTIME_SOURCES.json).
 
-## Run a game
+## Run the information-sensitive benchmark
+
+The current benchmark uses a 1,500-second cap so games normally resolve. Its hidden opponent shares
+all tech structures and randomly commits only its unit production. `--branch auto` is the default;
+the tournament runner accepts a balanced concealed branch cycle for paired evaluation.
+
+Run one game:
+
+```powershell
+.venv-bot\Scripts\python scripts\run_hidden_commitment_game.py `
+  --controller oracle --branch auto --map PortAleksanderLE `
+  --seed 42000 --phase hidden_example --max-game-seconds 1500 --save-replay
+```
+
+Run the reproducible six-context privileged and current-observation gate (the runner refuses more
+than two concurrent games):
+
+```powershell
+.venv-bot\Scripts\python scripts\run_hidden_commitment_tournament.py `
+  --controllers oracle --games-per-controller 6 --workers 2 --seed-start 42000 `
+  --maps PortAleksanderLE `
+  --branches roach_ravager mutalisk ling_flood `
+  --phase-prefix hidden_v2_gate --max-game-seconds 1500
+.venv-bot\Scripts\python scripts\run_hidden_commitment_tournament.py `
+  --controllers observation --games-per-controller 6 --workers 2 --seed-start 42000 `
+  --maps PortAleksanderLE `
+  --branches roach_ravager mutalisk ling_flood `
+  --phase-prefix hidden_v2_gate --max-game-seconds 1500
+```
+
+Collect 18 short two-decision training games, train one recurrent controller, and run it with and
+without its legal scanner-sweep action:
+
+```powershell
+.venv-bot\Scripts\python scripts\run_hidden_commitment_tournament.py `
+  --controllers observation --games-per-controller 18 --workers 2 --seed-start 43000 `
+  --maps PortAleksanderLE `
+  --branches roach_ravager mutalisk ling_flood `
+  --phase-prefix hidden_v2_train --max-game-seconds 540
+.venv-bot\Scripts\python scripts\train_hidden_commitment_belief.py `
+  --input data\raw\hidden_commitment\hidden_v2_train_observation `
+  --output outputs\models\hidden_commitment_belief_v2.pt `
+  --hidden-size 64 --epochs 160 --seed 29 --device cuda
+.venv-bot\Scripts\python scripts\run_hidden_commitment_tournament.py `
+  --controllers belief --artifact outputs\models\hidden_commitment_belief_v2.pt `
+  --games-per-controller 6 --workers 2 --seed-start 42000 `
+  --maps PortAleksanderLE `
+  --branches roach_ravager mutalisk ling_flood `
+  --phase-prefix hidden_v2_heldout --max-game-seconds 1500 --device cuda
+.venv-bot\Scripts\python scripts\run_hidden_commitment_tournament.py `
+  --controllers belief --artifact outputs\models\hidden_commitment_belief_v2.pt `
+  --belief-max-scouts 0 --games-per-controller 6 --workers 2 --seed-start 42000 `
+  --maps PortAleksanderLE `
+  --branches roach_ravager mutalisk ling_flood `
+  --phase-prefix hidden_v2_no_scout --max-game-seconds 1500 --device cuda
+```
+
+Summarize the four paired entries with the analysis environment:
+
+```powershell
+.venv\Scripts\python scripts\summarize_hidden_commitment.py `
+  --controllers `
+    observation=data\raw\hidden_commitment\hidden_v2_gate_observation `
+    belief=data\raw\hidden_commitment\hidden_v2_heldout_belief `
+    oracle=data\raw\hidden_commitment\hidden_v2_gate_oracle `
+    belief_no_scout=data\raw\hidden_commitment\hidden_v2_no_scout_belief `
+  --output-dir outputs\tables\hidden_commitment `
+  --figure outputs\figures\hidden_commitment_benchmark.png `
+  --bootstrap 20000 --seed 43
+```
+
+The six-game result in the report is intentionally treated as a mechanism gate; the documented
+next experiment is a larger multi-map replication.
+
+## Legacy generic benchmark
+
+The generic macro-intent system remains available for comparison, but its actions did not establish
+an exploitable privileged-information gap and it is no longer the primary benchmark.
+
+### Run a legacy game
 
 ```powershell
 .venv-bot\Scripts\python scripts\run_sc2_experiment.py `

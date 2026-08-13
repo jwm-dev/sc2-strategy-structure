@@ -1,0 +1,41 @@
+{
+  "seed": 29,
+  "epochs": 160,
+  "hidden_size": 64,
+  "training_games": 15,
+  "validation_games": 3,
+  "training_seeds": [
+    43000,
+    43003,
+    43006,
+    43009,
+    43012,
+    43001,
+    43004,
+    43007,
+    43010,
+    43013,
+    43002,
+    43005,
+    43008,
+    43011,
+    43014
+  ],
+  "validation_seeds": [
+    43015,
+    43016,
+    43017
+  ],
+  "train": {
+    "branch_accuracy": 1.0,
+    "counter_action_accuracy": 1.0,
+    "advantage_mse": 0.18196812272071838
+  },
+  "validation": {
+    "branch_accuracy": 1.0,
+    "counter_action_accuracy": 1.0,
+    "advantage_mse": 0.19753281772136688
+  },
+  "objective": "privileged counter-action advantage distillation",
+  "branch_prediction_role": "diagnostic auxiliary"
+}
