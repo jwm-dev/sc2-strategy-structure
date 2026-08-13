@@ -1,0 +1,13 @@
+race,criterion,satisfied,minimum_observed_rate_bits,model,family,transition_r2_threshold,action_outcome_r2_threshold,q_regret_threshold_sd,q_sign_agreement_threshold
+Terran,95pct_transition_lift,True,256.000000,gaussian_rate256,gaussian_continuous,0.656499,0.177403,0.050000,0.900000
+Terran,90pct_action_outcome_lift,True,128.000000,gaussian_rate128,gaussian_continuous,0.656499,0.177403,0.050000,0.900000
+Terran,q_proxy_regret_le_0.05sd,True,256.000000,gaussian_rate256,gaussian_continuous,0.656499,0.177403,0.050000,0.900000
+Terran,all_decision_tolerances,True,256.000000,gaussian_rate256,gaussian_continuous,0.656499,0.177403,0.050000,0.900000
+Protoss,95pct_transition_lift,True,256.000000,gaussian_rate256,gaussian_continuous,0.664942,0.172166,0.050000,0.900000
+Protoss,90pct_action_outcome_lift,True,128.000000,gaussian_rate128,gaussian_continuous,0.664942,0.172166,0.050000,0.900000
+Protoss,q_proxy_regret_le_0.05sd,True,256.000000,gaussian_rate256,gaussian_continuous,0.664942,0.172166,0.050000,0.900000
+Protoss,all_decision_tolerances,True,256.000000,gaussian_rate256,gaussian_continuous,0.664942,0.172166,0.050000,0.900000
+Zerg,95pct_transition_lift,True,256.000000,gaussian_rate256,gaussian_continuous,0.683726,0.161772,0.050000,0.900000
+Zerg,90pct_action_outcome_lift,True,128.000000,gaussian_rate128,gaussian_continuous,0.683726,0.161772,0.050000,0.900000
+Zerg,q_proxy_regret_le_0.05sd,True,256.000000,gaussian_rate256,gaussian_continuous,0.683726,0.161772,0.050000,0.900000
+Zerg,all_decision_tolerances,True,256.000000,gaussian_rate256,gaussian_continuous,0.683726,0.161772,0.050000,0.900000

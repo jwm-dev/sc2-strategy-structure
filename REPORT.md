@@ -1,318 +1,301 @@
-# Strategic behavior in real StarCraft II
+# An information-sensitive strategic belief benchmark in live StarCraft II
 
-**Empirical investigation and research recommendation — 11 August 2026**
+**Updated 2026-08-12.** This report supersedes the earlier weak macro-policy benchmark. The replay
+work remains useful background, but the primary evidence here comes from controlled, full games in
+the retail StarCraft II simulator.
 
-## Executive answer
+## Executive conclusion
 
-The data do not support treating an SC2 game as one member of a small, stable catalogue of
-strategies. At a fixed time, professional play mostly occupies a moderately high-dimensional
-continuum of economy scale, production capacity, technology, and army composition. Hard clusters
-are weak at race level and often reduce to an unbalanced “early pressure versus developed macro”
-split within a matchup.
+The replacement benchmark finally makes hidden information exploitable through the action
+interface.
 
-There is nevertheless exploitable structure. A player's current continuous macro state predicts
-how their army/economy/technology allocation will change over the next 120 seconds, generalizes
-across the 2019 and 2023–24 eras, and strongly outperforms a hard-regime representation. Future
-resource allocation also has three reusable *local motifs*—army-heavy, economy-heavy, and a rare
-technology pulse—but these are better viewed as soft short-horizon modes than as identities for a
-whole game. Sparse opening milestones nearly saturate an omniscient state forecast at 3–4 minutes;
-by 6 minutes, a longer-lived belief about the current state is needed.
+Across the same six balanced, held-out TvZ contexts:
 
-**Recommendation:** pursue an **opponent-conditioned predictive strategic belief under fog of
-war**. The bot should maintain a calibrated distribution over the opponent's hidden continuous
-macro state and next-120-second allocation, optionally using the three allocation motifs as soft
-mixture components. It should optimize the value of counter-actions under that uncertainty. Do
-not make build-order classification, player identification, or end-to-end imitation the thesis.
+| controller | wins-ties-losses | win rate | score rate | paired difference from observation |
+|---|---:|---:|---:|---:|
+| current legal observation | 3-0-3 | 50.0% | 50.0% | - |
+| recurrent legal-history belief | 6-0-0 | 100.0% | 100.0% | +50.0 pp, 95% paired bootstrap [16.7, 83.3] |
+| privileged-state expert | 6-0-0 | 100.0% | 100.0% | +50.0 pp, 95% paired bootstrap [16.7, 83.3] |
+| recurrent belief, scouting disabled | 3-1-2 | 50.0% | 58.3% | +8.3 pp, 95% paired bootstrap [-41.7, 58.3] |
 
-This is a defensible applied AI master's thesis and a plausible competitive-bot contribution:
-the scientific object is representation and prediction under endogenous partial observation;
-the practical output is an online signal for scouting, defensive commitment, greed, and technology
-counters.
+On these contexts the belief recovered **100% of the observed oracle score gap**. Disabling its one
+information-gathering action reduced score by 41.7 points; the paired interval is [8.3, 75.0]. The
+cleanest mechanism is the hidden mutalisk branch: the current-observation expert selected the
+anti-armor doctrine and lost both games, while the oracle and recurrent belief selected anti-air
+and won both.
 
-## What was measured
+This is a mechanism demonstration, not yet a population estimate. There are only six held-out
+contexts, all on one map, and outcome separation is concentrated in the mutalisk branch. One
+roach-context outcome differs even though both deterministic experts chose anti-armor, exposing
+residual mechanics variance. The correct conclusion is therefore narrow but hard: **legal history
+plus active scouting can change a strategic commitment and win games in this interface; more belief
+architecture tuning is now meaningful, but only after the payoff matrix is made uniformly
+information-sensitive and the effect is replicated at larger scale.**
 
-### Corpus
+![Paired benchmark result](outputs/figures/hidden_commitment_benchmark.png)
 
-The analysis acquired nine complete tournament packs for the selected eras rather than selecting
-visually interesting games. The exact URLs and SHA-256 hashes are in
-[`data/SOURCES.json`](data/SOURCES.json).
+## The controlled benchmark
 
-| Corpus | Valid 1v1 games | Analytic games | Role in the study |
-|---|---:|---:|---|
-| 2019 professional tournaments | 1,581 | 1,579 | older-era replication and transfer |
-| 2023 professional tournaments | 1,228 | 1,228 | primary recent-human sample |
-| 2024 professional tournaments | 837 | 835 | primary recent-human sample |
-| AlphaStar Battle.net supplement | 360 | 350 | paired learned-bot/human signatures |
+### Fixed simulator and bot shell
 
-The archives contain 3,649 professional trajectory files; three non-1v1/invalid records are excluded
-before the game table. The human data come from
-[SC2EGSet](https://doi.org/10.1038/s41597-023-02510-7) and its
-[public dataset repository](https://huggingface.co/datasets/Kaszanas/SC2EGSet). The learned-agent
-games are the raw replay supplement to the
-[AlphaStar Nature paper](https://www.nature.com/articles/s41586-019-1724-z). Raw replays were
-decoded with Blizzard's [s2protocol](https://github.com/Blizzard/s2protocol). There are 4,006
-game rows in the compact corpus, 8,012 player rows, 179,908 fixed-interval snapshots, and
-2,680,374 milestone events. Short or malformed games remain auditable in the game table but are
-excluded from trajectory analyses. See the generated
-[`corpus_summary.csv`](outputs/tables/corpus_summary.csv).
+The system runs StarCraft II 5.0.16 through BurnySC2 and Sharpy. It fixes matchup, map, economy,
+build execution, placement, worker management, combat movement, defense, and tactical plumbing.
+Only the strategic controller changes. Games may run for 1,500 game seconds instead of the old
+720-second truncation; every final evaluation resolved except one no-scout ablation tie.
 
-### Representation and tests
+The initial benchmark is Terran versus Zerg on Port Aleksander LE. At every strategic decision the
+recorder saves:
 
-Snapshots were reconstructed every 30 seconds through 20 minutes from tracker and score events.
-The strategic state includes 26 macro variables—workers, collection, current resources, supply,
-army/economy/technology investment and investment in progress, bases, gas, production, technology,
-defense, upgrades, and army-type entropy—plus race-specific completed combat-unit counts. Camera,
-command, selection, control-group, and camera-distance features were kept separate as mechanics.
-Temporary effects, dummy units, and mode duplicates were canonicalized or removed.
+- the complete legal raw observation delivered to the Terran client and a stable feature vector;
+- the bot's previous macro action and all API actions executed between decisions;
+- both clients' exact own-state streams, fused into a privileged training vector;
+- opponent actions visible to the instrumentation, next observations and states, rewards, and the
+  terminal outcome; and
+- every intervening legal observation, not just decision snapshots, so a recurrent controller can
+  preserve transient scouting evidence.
 
-No single structural assumption was used as the test. The analysis compared:
+The privileged fusion is training/evaluation instrumentation. The observation expert's action path
+never computes a privileged branch. The recurrent controller's online `select` method deliberately
+ignores the privileged argument and updates only as
 
-- PCA dimension and covariance-matched unimodal Gaussian nulls;
-- K-means over 2–8 clusters, plus bootstrap adjusted Rand stability;
-- fixed six-regime, 90%-variance PCA, full continuous, 60-second history, and player-identity
-  representations on the same forecast task;
-- within-era game-grouped five-fold validation and direct 2019 ↔ 2023–24 transfer;
-- whole state versus budgets of 5, 10, 20, or 50 milestone cues;
-- strategy, opening, and mechanics signatures under random and held-out-tournament validation.
+`z[t+1] = F(z[t], own_action[t], legal_observation[t+1])`.
 
-The prediction target is the signed-log change, 120 seconds later, in army, economy, and technology
-investment, worker count, and base count. Reported multivariate R² is variance weighted. Every
-within-era forecast baseline includes race/match context, tournament, and normalized game time;
-all folds keep a game wholly in train or test. The full implementation is in
-[`scripts/run_analysis.py`](scripts/run_analysis.py).
+### Shared opening, hidden commitment
 
-## Results
+The opponent draws one of three seeded commitments. `--branch auto` samples it from the seed; the
+evaluation runner uses a concealed, balanced cycle so every controller sees the same two contexts
+per branch.
 
-![Strategic state dimension and cluster diagnostics](outputs/figures/structure_diagnostics.png)
+All branches share four bases, six gases, drone count, pool/lair timing, queens, an eight-ling
+screen, and—critically—roach warren, spire, and baneling nest. Thus a legal sighting or persistent
+snapshot of a tech structure does not disclose the commitment. At 200 seconds only unit production
+diverges:
 
-### 1. Strategic state is continuous and only moderately compressible
+| hidden branch | committed force | privileged counter |
+|---|---|---|
+| roach/ravager | 34 roaches, up to 8 ravagers | anti-armor |
+| mutalisk | 24 mutalisks | anti-air |
+| ling flood | 120 speedlings with melee/armor upgrades | anti-swarm |
 
-At 360 seconds in 2023–24, 80% of standardized variance required 18 Terran, 19 Protoss, and 16
-Zerg components out of 40, 41, and 37 nonconstant features. Ninety percent required 24, 24, and
-21. The first component explained only 17.6%, 19.0%, and 17.6%; its largest loadings mostly express
-overall economic scale. Later components separate army, technology, and composition. Results at
-240 and 480 seconds are similar, and 2019 is not qualitatively different
-([dimension table](outputs/tables/dimensionality.csv),
-[loadings](outputs/tables/pca_loadings.csv)).
+Branch production ends at 600 seconds. The army is held until a timed all-in at 660 seconds. Generic
+cleanup tactics are gated until that attack, preventing branch units from leaking across the map
+early.
 
-Race-level clustering is correspondingly weak. At six minutes, the best observed silhouettes were
-0.120 Terran, 0.120 Protoss, and 0.182 Zerg. Covariance-matched single-Gaussian nulls achieved
-0.099, 0.106, and 0.102, leaving excess separation of only 0.020, 0.014, and 0.081. Stability alone
-does not rescue this: a stable K-means cut can partition one elongated cloud. The 2019 conclusions
-replicate, with Zerg again showing the most non-Gaussian structure
-([cluster diagnostics](outputs/tables/clusterability.csv)).
+### Strong, irreversible actions
 
-Conditioning on matchup exposes stronger *local* branching, not universal strategies. Recent
-Zerg-versus-Terran has silhouette 0.355 versus a null mean of 0.117; Zerg-versus-Protoss is 0.308
-versus 0.114. In ZvT, however, the split is 11.3% versus 88.7%. The minority has 36.9 workers and
-2.47 bases at six minutes, versus 59.9 workers and 3.04 bases in the majority, invests more in
-gas-heavy army, and occurs in much shorter games. This is consistent with early roach/ravager-style
-pressure versus developed macro, not two persistent strategy identities. Cluster win rates are
-almost identical, further arguing against reading the labels as intrinsic quality
-([matchup diagnostics](outputs/tables/clusterability_matchup.csv),
-[profiles](outputs/tables/cluster_profiles_matchup.csv)).
+Every controller uses the same four-action interface. A doctrine locks once selected:
 
-### 2. Short-horizon allocation has reusable motifs
+- **anti-armor:** marauders, concussive shells, and bunkers;
+- **anti-air:** thors, vikings, and missile turrets;
+- **anti-swarm:** hellbats, hellions, widow mines, and bunkers; and
+- **scout:** two legal orbital scanner sweeps over the opponent main and natural, spending energy
+  while leaving the doctrine unlocked.
 
-The positive investment added over the next two minutes was normalized to army/economy/technology
-shares. Three coarse motifs recur in both eras with high bootstrap stability (adjusted Rand
-0.93–0.98): army-heavy, economy-heavy, and technology-heavy. In 2023–24, army and economy modes
-each cover roughly 43–53% of windows; technology pulses cover only 4–6%. Zerg shows the clearest
-departure from a matched Gaussian null (silhouette excess 0.136); Terran and Protoss are modest
-(0.038 and 0.046). The simplex geometry and quantized score statistics also help create corners.
+The first decision is at 420 seconds and subsequent decisions are 60 seconds apart. The delay is
+intentional: a scan is transient, so the next snapshot alone need not contain what the scan exposed.
+A legal-history controller can remember it.
 
-The justified claim is therefore not “SC2 has three strategies.” It is that macro policy repeatedly
-moves through a few recognizable allocation directions embedded in a continuous state. These are
-useful prediction heads or mixture components, not hard game labels
-([motif tests](outputs/tables/allocation_motifs.csv),
-[centers and frequencies](outputs/tables/allocation_motif_centers.csv)).
+### Three matched controllers
 
-### 3. Continuous state predicts policy better than discrete regimes
+1. **Observation expert.** A deterministic current-observation detector chooses a counter only from
+   currently visible or legally remembered enemy units. If still uncertain, it scans once and then
+   falls back to anti-armor.
+2. **Belief controller.** A single 64-unit GRU recursively consumes every legal observation and its
+   previous actions. It scans once, then selects the doctrine with the largest predicted privileged
+   action advantage.
+3. **Oracle expert.** The same deterministic mapping reads exact opponent units in privileged state
+   and chooses the corresponding doctrine.
 
-![Policy prediction and its change through game time](outputs/figures/predictive_state.png)
+The oracle is not a learned upper bound and has no hidden-state reconstruction objective. It is a
+deterministic test of whether the action interface can convert hidden truth into better outcomes.
 
-Mean grouped-CV R² for the next-120-second allocation target is:
+## Validity gates and negative results
 
-| Representation | Terran | Protoss | Zerg |
-|---|---:|---:|---:|
-| Time/match/tournament context | .067 | .068 | .136 |
-| Context + six hard regimes | .091 | .088 | .161 |
-| Context + PCA retaining 90% variance | .186 | .191 | .272 |
-| Context + full continuous state | **.248** | **.238** | **.315** |
-| Full state + 60-second change | .250 | .242 | .324 |
-| History + player identity | .248 | .238 | .321 |
+Several earlier versions failed for informative reasons and were rejected before the final run:
 
-The full state beats six labels by .150–.157 R² and the 90%-variance bottleneck by .043–.062.
-A simple ridge model already extracts this signal. One additional state difference gives at most
-.009, and identity gives no conditional gain. This does not imply that memory is useless under fog
-of war—there it is required to reconstruct hidden state—but it does reject architecture-first claims
-that long action history or a player embedding is the key when current state is available. Fold-level
-values are in [`future_prediction.csv`](outputs/tables/future_prediction.csv).
+- **Weak actions:** the original six generic macro intents often led to the same build and outcomes,
+  so an oracle gap could not be expected.
+- **Tech-structure leakage:** branch-specific structures persisted as legal fog-of-war snapshots.
+  A static policy could therefore appear to have memory. The final opponent constructs all three.
+- **A nominal scout that did not scan:** Sharpy's generic scanner did not reliably issue the desired
+  API action. The benchmark now records two actual scanner-sweep commands for each scout action.
+- **Scan leakage at short intervals:** frequent decisions still contained the transient reveal. The
+  interval was extended to 60 seconds and scouting limited to one action.
+- **Premature attack leakage:** a generic finish-enemy tactic sent units before the timed all-in. It
+  is now gated at 660 seconds.
+- **Outcome truncation:** 720 and then 1,000 seconds produced ties after successful defenses. Final
+  games allow 1,500 seconds.
+- **Baneling execution instability:** helper tactics cancelled baneling morphs. The third branch is
+  honestly named ling flood rather than claiming a baneling composition that was not produced.
 
-The representation is not merely memorizing one patch era. Training on 2019 and testing directly on
-2023–24 gives full-state R² .231 Terran, .183 Protoss, and .281 Zerg; reversing eras gives .240,
-.221, and .263. Full continuous state wins every race/direction over hard regimes and PCA
-([cross-era table](outputs/tables/cross_period_prediction.csv)). Predictability is strongest around
-the opening: at 180 seconds full-state R² is .313/.281/.235 for T/P/Z. It falls to
-.127/.094/.132 at 480 seconds as interaction, losses, positioning, and tactics—omitted here—matter
-more ([time table](outputs/tables/early_predictability.csv)).
+These failures are why reconstruction and offline classification were not accepted as evidence.
+The gate was a paired oracle win-rate advantage in completed games.
 
-### 4. Early observations are useful, but a static opening label expires
+## Training
 
-![Opening cues, human signatures, and AlphaStar signatures](outputs/figures/early_cues_and_signatures.png)
+The belief was trained once, without an architecture sweep, from 18 short observation-expert
+trajectories (six per branch, seeds 43000-43017). Fifteen games form the training set and one game
+per branch forms a deterministic validation set. These games end at 540 seconds because they are
+only for the two-decision scan/history signal; held-out control evaluation uses separate seeds and
+full games.
 
-At three minutes, the 20 most variable milestone counts obtain R² .301 Terran, .312 Protoss, and
-.254 Zerg, essentially matching or slightly exceeding the contemporaneous full-state values
-.313/.281/.235. At four minutes they retain .141/.270/.234 versus .168/.288/.267. At six minutes,
-even 50 cues fall to .150/.129/.107 versus .180/.158/.194 for current state. Openings are therefore
-highly informative early; continuing inference must track what happened afterward
-([cue-budget table](outputs/tables/milestone_cue_predictability.csv)).
+The primary target is the privileged expert's counter-action advantage vector. Cross-entropy on the
+correct counter and advantage regression dominate the loss. A branch-classification head has weight
+0.10 and is diagnostic only. The model does not reconstruct the board. It obtained 100% counter
+accuracy on the 15 training and three validation trajectories, but those tiny offline numbers are
+not the result of interest.
 
-This is an **omniscient upper bound**, not a deployable scouting result: replay milestones include
-events whether or not the opponent saw them. It motivates the next experiment, but does not show
-that 20 actual sightings are sufficient.
+No full-game held-out outcome was used to select the architecture. The checkpoint, scaler, metadata,
+training script, fixed seed, and held-out result tables are committed.
 
-### 5. Policy signatures exist, but mechanics dominate identity
+## Full-game results
 
-For the 12 most-sampled players of each race (chance .083), held-out-tournament identity accuracy
-from six-minute strategic state is .172 Terran, .131 Protoss, and .181 Zerg; opening milestones give
-.219/.140/.192. Mechanics give .734/.614/.567. Adding strategic state to mechanics does not help.
-Players have reusable strategic preferences, but identity is chiefly a mechanical fingerprint and
-does not improve next-policy forecasts once state is known
-([player table](outputs/tables/player_signatures.csv)).
+### Privileged gap first
 
-In paired AlphaStar Battle.net games, strategic state distinguishes bot from its human opponent at
-AUC .761 by three minutes and .875 by eight minutes. Mechanics separate them perfectly at every
-cutoff. This establishes that a learned agent can have an exploitable policy signature, but the
-mechanical result is a confound rather than a strategic discovery, and 2019 AlphaStar is not a proxy
-for today's competition bots ([bot table](outputs/tables/bot_signature.csv)).
+The oracle and observation experts were evaluated before the belief controller on seeds
+42000-42005, balanced as roach, mutalisk, ling, roach, mutalisk, ling. The oracle won 6/6. The
+observation expert won 3/6. Pairing by seed/branch gives an oracle-minus-observation score difference
+of +0.500 with a 20,000-resample percentile interval [0.167, 0.833].
 
-Finally, omniscient state predicts eventual winner only weakly at three minutes (AUC .570), reaching
-.716 at six and .789 at eight. Early “who wins?” is thus a poorer learning target than “what will the
-opponent invest in next?” ([win table](outputs/tables/win_predictability.csv)).
+This establishes the required empirical performance gap for these contexts. The branch audit is
+more informative than the aggregate:
 
-## Tempting formulations not supported
+| branch | observation | belief | oracle | observation doctrine | belief doctrine |
+|---|---:|---:|---:|---|---|
+| roach/ravager | 1/2 | 2/2 | 2/2 | anti-armor, anti-armor | anti-armor, anti-air |
+| mutalisk | 0/2 | 2/2 | 2/2 | anti-armor, anti-armor | anti-air, anti-air |
+| ling flood | 2/2 | 2/2 | 2/2 | anti-swarm, anti-swarm | anti-swarm, anti-swarm |
 
-1. **A finite global strategy taxonomy.** Weak race-level separation, stronger but unbalanced
-   matchup-specific branches, and much better continuous forecasts contradict it.
-2. **An extremely low-dimensional strategic manifold.** Sixteen to nineteen components are needed
-   for 80% variance at six minutes; aggressive PCA also loses forecast signal.
-3. **Build order as a game-long state.** Milestones are excellent opening cues but decay markedly by
-   six minutes. A bot needs a state estimate that updates after the opening.
-4. **Player identity as the main conditioning variable.** Strategic identity is modest and adds no
-   forecast value after current state; mechanical identity is strong but not the target.
-5. **A single hard policy mode.** Army/economy/technology motifs are real output directions, yet two
-   common modes overlap and rare technology pulses occupy only a few percent of windows. Use soft
-   probabilities and continuous magnitudes.
-6. **Early win prediction as the research objective.** It is weak even with forbidden omniscient
-   information and gives a bot less actionable detail than allocation and hidden-tech forecasts.
-7. **A large sequence architecture as the contribution.** With full state, a linear model captures
-   substantial transferable signal and recent history adds little. Model complexity should be
-   earned by the partial-observation benchmark.
+The mutalisk cell is the clean causal-by-design contrast: matched hidden branch, controller
+assignment, fixed shell, different information-dependent doctrine, and different outcome in both
+contexts. The ling branch is already legally visible enough for the current policy. The roach cell
+contains one outcome difference with identical expert doctrine and therefore cannot be attributed
+to hidden information.
 
-These are negative results about the measured macro-strategic state, not proofs about every meaning
-of “strategy.” Spatial tactics, army positioning, multi-pronged intent, and control are intentionally
-outside this representation.
+### Gap recovery
 
-## Recommended research problem
+The frozen recurrent checkpoint then played the same six held-out contexts and won all six. Its
+paired score lift over observation is +0.500 [0.167, 0.833], and its difference from oracle is zero
+in all six contexts. Point-estimate oracle-gap recovery is therefore
 
-### Thesis question
+`(belief score - observation score) / (oracle score - observation score) = 1.0`.
 
-> Can a calibrated belief over an opponent's hidden continuous macro state and short-horizon
-> allocation predict policy under real fog of war across unseen opponents and patches, and does
-> acting on that belief improve competitive win rate over build-order and last-seen-state baselines?
+This does **not** mean the belief reconstructed the hidden state perfectly. It chose the correct
+oracle doctrine in five of six games; one roach game was misclassified as anti-air and still won.
+That is useful evidence for an action-relevant belief: perfect truth recovery is neither observed
+nor required for the measured decision outcome.
 
-The estimator receives only legal bot observations: timestamped sightings, observed upgrades and
-structures, deaths, map/scout coverage, negative evidence (“this location was seen and empty”), and
-the bot's own actions. It outputs:
+### Active scouting
 
-- a distribution over hidden workers, bases, production, technology, and coarse army composition;
-- calibrated hazards for important unseen milestones;
-- a distribution over next-120-second army/economy/technology allocation;
-- uncertainty and, optionally, soft probabilities of the three allocation motifs.
+The same checkpoint was evaluated with `max_scouts=0`. It chose anti-swarm in all six contexts and
+scored 3-1-2 (58.3%). Re-enabling the one scout action improved paired score by +0.417 [0.083,
+0.750], with three improved and three unchanged contexts. The raw action logs verify zero scanner
+sweeps in the ablation and two actual sweeps per scouting decision otherwise.
 
-The architecture is deliberately not fixed. Start with last-seen plus tech-tree constraints, linear
-state-space, gradient-boosted, and small recurrent/attention baselines. A neural filter, transformer,
-or world model is justified only if it improves held-out calibration and decision value. This
-positions the work against classic SC2
-[Bayesian build-order recognition](https://arxiv.org/abs/1111.3735), hidden-state work such as
-[StarCraft Defogger](https://arxiv.org/abs/1812.00054), replay macro prediction
-[models](https://arxiv.org/abs/2110.05343), offline-agent resources such as
-[AlphaStar Unplugged](https://arxiv.org/abs/2308.03526), and the 2026
-[StarWM world model](https://arxiv.org/abs/2602.14857). The contribution is not “the first SC2 world
-model”; it is a calibrated, opponent-conditioned strategic belief tied to competitive decisions.
+This is evidence that the recurrent controller uses legally acquired information, rather than only
+a branch prior. It is not yet a general result about optimal scouting: the scout timing is fixed,
+the scan cost is not independently randomized, and the six paired contexts are small.
 
-### Why this is scientifically interesting
+## What the result does and does not show
 
-SC2 makes observation endogenous: the agent chooses what to scout, and missing information may mean
-either “not present” or “not observed.” The opponent is adaptive, the dynamics change with patches,
-and strategically equivalent states can have different unit-level histories. This creates a compact
-test bed for three general questions:
+Supported:
 
-- whether predictive equivalence, rather than human labels, yields a useful policy representation;
-- how discrete motifs and continuous state should coexist in a partially observed multi-agent model;
-- whether better calibrated prediction causes better decisions, rather than only better replay fit.
+- privileged hidden composition has control value under the revised irreversible doctrines;
+- a recursive legal-history representation can preserve a transient scouting reveal that a
+  current-observation expert fails to exploit;
+- privileged action-advantage distillation can recover the observed oracle gap without reconstructing
+  irrelevant board details; and
+- explicit information gathering contributes materially in these contexts.
 
-The empirical results supply nontrivial hypotheses: a continuous belief should beat hard classes;
-opening event compression should work early but not late; opponent identity should help mainly when
-the observed state is uncertain; and the largest initial opportunity is matchup-specific pressure
-detection, especially ZvT/ZvP.
+Not supported:
 
-### How it can improve a competitive bot
+- that a 64-unit GRU is the best or smallest belief representation;
+- that branch classification is a sufficient objective;
+- that the three scripted branches span SC2 strategy;
+- that the 100% gap-recovery estimate will persist across maps, opponent variants, or a larger
+  sample; or
+- that all three payoff-matrix rows are information-sensitive. Only the mutalisk row is currently
+  clean; ling is visible to the static expert and one roach result contains mechanics noise.
 
-The prediction is actionable at the time scale where macro choices are still reversible. A bot can:
+The benchmark makes a controller comparison causal by controlled assignment, but it does not turn
+observational replay labels into causal counterfactuals. The older replay analyses should remain
+background priors and sanity checks.
 
-- distinguish pressure from macro and choose workers, defenses, production, or greed accordingly;
-- schedule a scout when the expected value of resolving army-versus-tech uncertainty exceeds its
-  cost;
-- pre-position or select composition against predicted investment rather than a brittle build label;
-- retain a safe response when uncertainty is high, with hysteresis to prevent policy thrashing;
-- adapt faster to a recurring bot signature while retaining a population prior for unseen opponents.
+## Relation to prior work
 
-The offline ceiling is meaningful but not a promised win-rate gain. That claim must come from paired
-games. Current public SC2 research interfaces establish the observation/action setting
-([SC2LE](https://arxiv.org/abs/1708.04782)); current community-bot replays should be acquired through
-the authenticated [AI Arena data API](https://aiarena.net/wiki/data-api/) or generated locally.
+SC2LE defined the environment and API ([Vinyals et al.,
+2017](https://arxiv.org/abs/1708.04782)); AlphaStar demonstrated full-game play with privileged
+training machinery but did not publish this paired legal-observation/oracle gap experiment
+([Vinyals et al., 2019](https://www.nature.com/articles/s41586-019-1724-z)). The use of privileged
+state only during learning is closest to asymmetric actor-critic methods ([Pinto et al.,
+2017](https://arxiv.org/abs/1710.06542)) and asymmetric Q-learning ([Baisero, Daley, and Amato,
+2022](https://proceedings.mlr.press/v180/baisero22a.html)).
+
+The recurrent object is a practical predictive/belief state, not a replay cluster; compare
+predictive state representations ([Littman and Sutton,
+2001](https://papers.nips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)),
+bisimulation metrics ([Ferns, Panangaden, and Precup,
+2004](https://dl.acm.org/doi/10.5555/1036843.1036883)), deep bisimulation for control ([Gelada et
+al., 2019](https://proceedings.mlr.press/v97/gelada19a.html)), and value-equivalent models ([Grimm et
+al., 2020](https://proceedings.neurips.cc/paper_files/paper/2020/hash/3bb585ea00014b0e3ebe4c6dd165a358-Abstract.html)).
+The experimental lesson is consistent with that literature: preserve distinctions that change
+supported action values, not every latent pixel, unit, or hand-named strategy.
+
+## Reproducibility
+
+The retail client and official map assets cannot be redistributed. Setup instructions and pinned
+tool revisions are in `docs/LIVE_SC2_SETUP.md` and `data/SC2_RUNTIME_SOURCES.json`.
+
+Key artifacts:
+
+- `src/sc2_strategy/hidden_commitment/`: opponent, actions, controllers, recurrent model, and schema;
+- `scripts/run_hidden_commitment_game.py`: one full game;
+- `scripts/run_hidden_commitment_tournament.py`: balanced, restartable, paired runs with a hard
+  two-worker cap;
+- `scripts/train_hidden_commitment_belief.py`: fixed one-model training run;
+- `scripts/summarize_hidden_commitment.py`: outcomes, paired bootstrap, gap recovery, and figure;
+- `outputs/models/hidden_commitment_belief_v2.pt`: frozen checkpoint and scaler;
+- `outputs/tables/hidden_commitment/`: training diagnostic and full-game result tables; and
+- `outputs/figures/hidden_commitment_benchmark.png`: primary result.
+
+Large raw JSON trajectories are ignored by Git because each stores complete legal API observations.
+All evaluation contexts, phases, seeds, and commands are specified in the setup guide and the
+committed result CSV.
 
 ## What to implement next
 
-1. **Choose one competitive matchup, preferably Terran bot versus Zerg.** The observed ZvT branch is
-   the clearest pressure/macro case and keeps a master's scope credible.
-2. **Create the legal-observation benchmark.** Install the official SC2 client/replay dependencies,
-   replay recent professional and AI Arena games through the API, and record only each player's
-   visible observations plus scout-coverage masks. Do not train from tracker omniscience at input.
-3. **Define leakage-safe targets and splits.** Retain the 120-second allocation target; add hidden
-   tech/production milestone hazards. Hold out opponents/bots, tournaments, maps, and patch periods.
-4. **Benchmark representations before architectures.** Compare build-order labels, K-means/HMM
-   regimes, last-seen tech-tree constraints, continuous filters, and soft motif mixtures. Report
-   R²/MAE plus NLL or CRPS, Brier score, calibration error, and prediction by game minute.
-5. **Build a small response portfolio.** Implement macro, anti-pressure, anti-tech, and emergency
-   defense policies behind a risk-aware selector. Freeze micro so the strategic ablation is clean.
-6. **Run causal online evaluation.** Use paired seeds/maps/opponents and bootstrap confidence
-   intervals. Compare no belief, hard build label, continuous belief, motif head, identity prior, and
-   uncertainty-aware scouting. Primary outcomes are win rate/Elo and resource loss from wrong
-   commitments; offline accuracy is secondary.
+Do **not** run a belief architecture sweep next. First strengthen the experimental object:
 
-The go/no-go criterion should be set before model expansion: on held-out opponents and a later patch,
-the belief must beat the best hard-label baseline in calibration and next-policy prediction, then
-produce a statistically credible paired-game improvement. If it predicts well but does not improve
-decisions, the thesis result is still scientifically useful—but the competitive bot should not carry
-the added complexity.
+1. make all three doctrine-by-branch rows exhibit replicated correct-counter advantages using fixed
+   controllers, without using branch labels online;
+2. run at least 60 balanced paired contexts across two maps and several harmless opening/staging
+   variants, with observation/oracle gates completed before belief evaluation;
+3. randomize scout availability or timing within matched belief pairs, while accounting explicitly
+   for energy and delayed production cost;
+4. report action agreement with the oracle, score, win rate, and gap recovery by branch—not only
+   aggregate reconstruction or classification; and
+5. only after the control effect replicates, compare recurrent capacity, history truncation, and
+   privileged auxiliary losses to find the smallest decision-sufficient belief.
 
-## Limitations and claim boundary
+The most direct playing-strength experiment is a preregistered 60-context
+observation/belief/oracle/scout-ablation tournament on a uniformly validated payoff matrix. The
+primary endpoint should be paired belief-minus-observation score; secondary endpoints should be
+oracle-gap recovery and belief-minus-no-scout score.
 
-- SC2EGSet tracker data and this AlphaStar parsing are omniscient. The study establishes a target and
-  information ceiling, not real fog-of-war performance.
-- The human corpus is professional tournament play, not the ladder population; 2023–24 is “recent”
-  relative to this dataset, not necessarily the current 2026 balance patch.
-- AlphaStar supplies only one 2019 learned-agent family. No conclusion about current AI Arena bot
-  diversity follows from it.
-- Macro state omits positions, tactical engagements, active scouting coverage, cooldowns, and many
-  action-intent details. Forecast decay later in the game likely reflects these omissions.
-- K-means and a covariance-matched Gaussian null diagnose obvious compact clusters; they cannot prove
-  unimodality or exclude nonlinear local geometry.
-- The results are observational. Cross-era transfer reduces, but does not eliminate, patch, map,
-  selection, and opponent confounding.
+## Hard conclusion
 
-Within those boundaries, the conclusion is strong enough to act on: **model strategy as a
-continually updated predictive belief with soft local motifs, not as a one-time discrete label.**
+The useful equivalence relation is not “same build cluster” or “same reconstructed hidden board.”
+For this benchmark it is: **two legal histories are equivalent when, after the same available
+scouting and doctrine actions, they induce the same ordering of continuation values to the required
+tolerance.** A recursively updated continuous belief is one workable finite approximation; the
+experiment does not establish that it is minimal or ontologically continuous.
+
+The bot can safely forget hidden details that do not change the anti-armor/anti-air/anti-swarm/scout
+value ordering. It cannot safely forget transient evidence of the opponent's committed army: doing
+so loses the mutalisk response and, in this sample, 41.7 score points relative to the same recurrent
+controller with scouting.
+
+**The thesis should model an action-value-sufficient recursive belief from legal observations and
+own scouting history. The bot should next be tested in the larger uniformly action-sensitive paired
+tournament above. That experiment—not better hidden-state reconstruction—would most directly show
+that the learned belief increases playing strength.**

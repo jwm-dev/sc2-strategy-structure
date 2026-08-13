@@ -1,0 +1,141 @@
+{
+  "data": {
+    "games": 48,
+    "transitions": 906,
+    "results": {
+      "Result.Victory": 20,
+      "Result.Tie": 22,
+      "Result.Defeat": 6
+    },
+    "opponents": {
+      "macro_roach": 16,
+      "mutalisk": 16,
+      "roach_hydra": 16
+    },
+    "maps": {
+      "KairosJunctionLE": 24,
+      "PortAleksanderLE": 24
+    }
+  },
+  "interpretation": "standardized intention-to-treat difference versus all other randomized macro actions",
+  "actions": {
+    "economy": {
+      "assigned_intervals": 144,
+      "target_outcome": "economy_investment",
+      "target_effect_sd": 0.5218213796615601,
+      "target_effect_95": [
+        0.3405609101057053,
+        0.6840338841080664
+      ],
+      "bootstrap_probability_positive": 1.0
+    },
+    "production": {
+      "assigned_intervals": 141,
+      "target_outcome": "production_growth",
+      "target_effect_sd": 0.07849544286727905,
+      "target_effect_95": [
+        -0.12288714721798896,
+        0.26151084676384856
+      ],
+      "bootstrap_probability_positive": 0.79415
+    },
+    "tech": {
+      "assigned_intervals": 160,
+      "target_outcome": "tech_growth",
+      "target_effect_sd": 1.14003324508667,
+      "target_effect_95": [
+        0.9307980015873909,
+        1.361273783445358
+      ],
+      "bootstrap_probability_positive": 1.0
+    },
+    "defense": {
+      "assigned_intervals": 156,
+      "target_outcome": "defense_growth",
+      "target_effect_sd": 1.4580061435699463,
+      "target_effect_95": [
+        1.1874609887599945,
+        1.752008947730064
+      ],
+      "bootstrap_probability_positive": 1.0
+    },
+    "pressure": {
+      "assigned_intervals": 158,
+      "target_outcome": "pressure_damage",
+      "target_effect_sd": 0.10488289594650269,
+      "target_effect_95": [
+        -0.07906052321195603,
+        0.27848248034715645
+      ],
+      "bootstrap_probability_positive": 0.87865
+    },
+    "scout": {
+      "assigned_intervals": 147,
+      "target_outcome": "visibility_gain",
+      "target_effect_sd": 1.1870371103286743,
+      "target_effect_95": [
+        0.9902416154742241,
+        1.3862335532903671
+      ],
+      "bootstrap_probability_positive": 1.0
+    }
+  },
+  "effect_matrix_sd": [
+    [
+      0.5218213796615601,
+      -0.10647252202033997,
+      -0.1708303689956665,
+      -0.23413880169391632,
+      0.10970562696456909,
+      -0.3128789961338043
+    ],
+    [
+      -0.10179968178272247,
+      0.07849544286727905,
+      -0.3226536214351654,
+      -0.3228319585323334,
+      -0.14939793944358826,
+      -0.2302260398864746
+    ],
+    [
+      -0.09799671173095703,
+      -0.09854978322982788,
+      1.14003324508667,
+      -0.29101136326789856,
+      0.1336013674736023,
+      -0.2260192632675171
+    ],
+    [
+      -0.11420509219169617,
+      -0.1443331241607666,
+      -0.09132301807403564,
+      1.4580061435699463,
+      -0.11895126104354858,
+      -0.22057755291461945
+    ],
+    [
+      -0.20303747057914734,
+      0.08148699998855591,
+      -0.3078885078430176,
+      -0.3833928406238556,
+      0.10488289594650269,
+      -0.17338386178016663
+    ],
+    [
+      0.02488762140274048,
+      0.19929304718971252,
+      -0.31776538491249084,
+      -0.26912322640419006,
+      -0.09274572134017944,
+      1.1870371103286743
+    ]
+  ],
+  "outcome_names": [
+    "economy_investment",
+    "production_growth",
+    "tech_growth",
+    "defense_growth",
+    "pressure_damage",
+    "visibility_gain"
+  ]
+}

@@ -1,4 +1,5 @@
 .venv/
+.venv-bot/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -15,7 +16,10 @@ data/processed/*
 
 # Generated analysis products (selected final figures/tables are force-added).
 outputs/logs/
-outputs/models/
+outputs/models/*
+!outputs/models/hidden_commitment_belief_v2.pt
+!outputs/models/hidden_commitment_belief_v2.json
+outputs/checkpoints/
 
 # An unused third-party parser smoke test; the supported pipeline uses s2protocol.
 tools/

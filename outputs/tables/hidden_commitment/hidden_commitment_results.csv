@@ -1,0 +1,5 @@
+controller,games,wins,ties,losses,score_rate
+observation,6,3,0,3,0.5
+belief,6,6,0,0,1.0
+oracle,6,6,0,0,1.0
+belief_no_scout,6,3,1,2,0.5833333333333334

@@ -1,0 +1,3 @@
+controller,games,wins,ties,losses,win_rate,score_rate
+scout_on,12,3,7,2,0.25,0.5416666666666666
+scout_off,12,2,7,3,0.16666666666666666,0.4583333333333333

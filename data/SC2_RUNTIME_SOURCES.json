@@ -1,0 +1,24 @@
+{
+  "starcraft_ii": {
+    "installer": "Battle.net desktop application installed with the official Blizzard package via winget",
+    "tested_version": "5.0.16.97563",
+    "default_windows_path": "C:\\Program Files (x86)\\StarCraft II"
+  },
+  "maps": {
+    "url": "https://blzdistsc2-a.akamaihd.net/MapPacks/Ladder2019Season1.zip",
+    "sha256": "1BF1598780B2296328328578E27365DDEB5974278449276B84A6A06BFB3C4069",
+    "license_page": "https://github.com/Blizzard/s2client-proto#downloads",
+    "archive_password": "iagreetotheeula"
+  },
+  "sharpy": {
+    "url": "https://github.com/DrInfy/sharpy-sc2.git",
+    "commit": "d9577a00ee47634b56ff7ee0740c6ed3043659a2"
+  },
+  "sharpy_starter_bot": {
+    "url": "https://github.com/DrInfy/sharpy-starter-bot.git",
+    "commit": "57235e02ee1b48c65299648dc4f74d0e58d0b268"
+  },
+  "python": "3.11.9",
+  "burnysc2": "7.3.0",
+  "pytorch": "2.12.0+cu130"
+}

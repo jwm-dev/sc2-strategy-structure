@@ -1,0 +1,270 @@
+{
+  "benchmark": "hidden_commitment_v2",
+  "controllers": {
+    "observation": {
+      "games": 6,
+      "wins": 3,
+      "ties": 0,
+      "losses": 3,
+      "score_rate": 0.5,
+      "score_rate_bootstrap_95": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "executed_scans": 12,
+      "by_branch": {
+        "ling_flood": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        },
+        "mutalisk": {
+          "games": 2,
+          "score_rate": 0.0,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "doctrines": [
+            "anti_armor",
+            "anti_armor"
+          ]
+        },
+        "roach_ravager": {
+          "games": 2,
+          "score_rate": 0.5,
+          "wins": 1,
+          "ties": 0,
+          "losses": 1,
+          "doctrines": [
+            "anti_armor",
+            "anti_armor"
+          ]
+        }
+      }
+    },
+    "belief": {
+      "games": 6,
+      "wins": 6,
+      "ties": 0,
+      "losses": 0,
+      "score_rate": 1.0,
+      "score_rate_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "executed_scans": 12,
+      "by_branch": {
+        "ling_flood": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        },
+        "mutalisk": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_air",
+            "anti_air"
+          ]
+        },
+        "roach_ravager": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_armor",
+            "anti_air"
+          ]
+        }
+      }
+    },
+    "oracle": {
+      "games": 6,
+      "wins": 6,
+      "ties": 0,
+      "losses": 0,
+      "score_rate": 1.0,
+      "score_rate_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "executed_scans": 6,
+      "by_branch": {
+        "ling_flood": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        },
+        "mutalisk": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_air",
+            "anti_air"
+          ]
+        },
+        "roach_ravager": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_armor",
+            "anti_armor"
+          ]
+        }
+      }
+    },
+    "belief_no_scout": {
+      "games": 6,
+      "wins": 3,
+      "ties": 1,
+      "losses": 2,
+      "score_rate": 0.5833333333333334,
+      "score_rate_bootstrap_95": [
+        0.25,
+        0.9166666666666666
+      ],
+      "executed_scans": 0,
+      "by_branch": {
+        "ling_flood": {
+          "games": 2,
+          "score_rate": 1.0,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        },
+        "mutalisk": {
+          "games": 2,
+          "score_rate": 0.75,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        },
+        "roach_ravager": {
+          "games": 2,
+          "score_rate": 0.0,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "doctrines": [
+            "anti_swarm",
+            "anti_swarm"
+          ]
+        }
+      }
+    }
+  },
+  "paired_common_contexts": 6,
+  "paired": {
+    "observation_minus_oracle": {
+      "mean": -0.5,
+      "bootstrap_95": [
+        -0.8333333333333334,
+        -0.16666666666666666
+      ],
+      "left_better": 0,
+      "equal": 3,
+      "right_better": 3
+    },
+    "belief_minus_observation": {
+      "mean": 0.5,
+      "bootstrap_95": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "left_better": 3,
+      "equal": 3,
+      "right_better": 0
+    },
+    "belief_minus_oracle": {
+      "mean": 0.0,
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "left_better": 0,
+      "equal": 6,
+      "right_better": 0
+    },
+    "belief_minus_belief_no_scout": {
+      "mean": 0.4166666666666667,
+      "bootstrap_95": [
+        0.08333333333333333,
+        0.75
+      ],
+      "left_better": 3,
+      "equal": 3,
+      "right_better": 0
+    },
+    "belief_no_scout_minus_observation": {
+      "mean": 0.08333333333333333,
+      "bootstrap_95": [
+        -0.4166666666666667,
+        0.5833333333333334
+      ],
+      "left_better": 2,
+      "equal": 3,
+      "right_better": 1
+    },
+    "belief_no_scout_minus_oracle": {
+      "mean": -0.4166666666666667,
+      "bootstrap_95": [
+        -0.75,
+        -0.08333333333333333
+      ],
+      "left_better": 0,
+      "equal": 3,
+      "right_better": 3
+    }
+  },
+  "gap_recovery": {
+    "contexts": 6,
+    "observation_score_rate": 0.5,
+    "belief_score_rate": 1.0,
+    "oracle_score_rate": 1.0,
+    "oracle_gap": 0.5,
+    "belief_lift": 0.5,
+    "fraction_oracle_gap_recovered": 1.0
+  },
+  "limitations": [
+    "six paired contexts give a mechanism demonstration, not a precise population rate",
+    "clean information-dependent outcome separation is concentrated in mutalisk contexts",
+    "one roach paired difference remains despite matched doctrines and reflects mechanics variance"
+  ]
+}

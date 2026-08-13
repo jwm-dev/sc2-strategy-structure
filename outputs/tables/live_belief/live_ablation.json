@@ -1,0 +1,618 @@
+{
+  "controllers": {
+    "belief": {
+      "games": 6,
+      "wins": 2,
+      "ties": 2,
+      "losses": 2,
+      "win_rate": 0.3333333333333333,
+      "score_rate": 0.5,
+      "score_rate_bootstrap_95": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "decisions": 118,
+      "macro_action_counts": {
+        "economy": 40,
+        "production": 13,
+        "tech": 1,
+        "defense": 42,
+        "pressure": 4,
+        "scout": 18
+      },
+      "executed_scans": 8,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 2,
+          "wins": 0,
+          "ties": 0,
+          "losses": 2,
+          "win_rate": 0.0,
+          "score_rate": 0.0,
+          "score_rate_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "decisions": 38,
+          "macro_action_counts": {
+            "economy": 11,
+            "production": 8,
+            "tech": 1,
+            "defense": 16,
+            "pressure": 1,
+            "scout": 1
+          },
+          "executed_scans": 0
+        },
+        "mutalisk": {
+          "games": 2,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.5,
+          "score_rate": 0.75,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 16,
+            "production": 5,
+            "tech": 0,
+            "defense": 14,
+            "pressure": 0,
+            "scout": 5
+          },
+          "executed_scans": 2
+        },
+        "roach_hydra": {
+          "games": 2,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.5,
+          "score_rate": 0.75,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 13,
+            "production": 0,
+            "tech": 0,
+            "defense": 12,
+            "pressure": 3,
+            "scout": 12
+          },
+          "executed_scans": 6
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 3,
+          "wins": 1,
+          "ties": 1,
+          "losses": 1,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "decisions": 59,
+          "macro_action_counts": {
+            "economy": 17,
+            "production": 9,
+            "tech": 1,
+            "defense": 21,
+            "pressure": 1,
+            "scout": 10
+          },
+          "executed_scans": 6
+        },
+        "PortAleksanderLE": {
+          "games": 3,
+          "wins": 1,
+          "ties": 1,
+          "losses": 1,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "decisions": 59,
+          "macro_action_counts": {
+            "economy": 23,
+            "production": 4,
+            "tech": 0,
+            "defense": 21,
+            "pressure": 3,
+            "scout": 8
+          },
+          "executed_scans": 2
+        }
+      }
+    },
+    "belief_z64": {
+      "games": 6,
+      "wins": 3,
+      "ties": 2,
+      "losses": 1,
+      "win_rate": 0.5,
+      "score_rate": 0.6666666666666666,
+      "score_rate_bootstrap_95": [
+        0.3333333333333333,
+        0.9166666666666666
+      ],
+      "decisions": 117,
+      "macro_action_counts": {
+        "economy": 74,
+        "production": 0,
+        "tech": 10,
+        "defense": 1,
+        "pressure": 5,
+        "scout": 27
+      },
+      "executed_scans": 18,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 2,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1,
+          "win_rate": 0.0,
+          "score_rate": 0.25,
+          "score_rate_bootstrap_95": [
+            0.0,
+            0.5
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 27,
+            "production": 0,
+            "tech": 5,
+            "defense": 1,
+            "pressure": 5,
+            "scout": 2
+          },
+          "executed_scans": 2
+        },
+        "mutalisk": {
+          "games": 2,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "win_rate": 1.0,
+          "score_rate": 1.0,
+          "score_rate_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "decisions": 37,
+          "macro_action_counts": {
+            "economy": 23,
+            "production": 0,
+            "tech": 3,
+            "defense": 0,
+            "pressure": 0,
+            "scout": 11
+          },
+          "executed_scans": 5
+        },
+        "roach_hydra": {
+          "games": 2,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.5,
+          "score_rate": 0.75,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 24,
+            "production": 0,
+            "tech": 2,
+            "defense": 0,
+            "pressure": 0,
+            "scout": 14
+          },
+          "executed_scans": 11
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 3,
+          "wins": 1,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 58,
+          "macro_action_counts": {
+            "economy": 36,
+            "production": 0,
+            "tech": 5,
+            "defense": 0,
+            "pressure": 2,
+            "scout": 15
+          },
+          "executed_scans": 10
+        },
+        "PortAleksanderLE": {
+          "games": 3,
+          "wins": 2,
+          "ties": 0,
+          "losses": 1,
+          "win_rate": 0.6666666666666666,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "decisions": 59,
+          "macro_action_counts": {
+            "economy": 38,
+            "production": 0,
+            "tech": 5,
+            "defense": 1,
+            "pressure": 3,
+            "scout": 12
+          },
+          "executed_scans": 8
+        }
+      }
+    },
+    "belief_noaux": {
+      "games": 6,
+      "wins": 3,
+      "ties": 3,
+      "losses": 0,
+      "win_rate": 0.5,
+      "score_rate": 0.75,
+      "score_rate_bootstrap_95": [
+        0.5833333333333334,
+        0.9166666666666666
+      ],
+      "decisions": 118,
+      "macro_action_counts": {
+        "economy": 64,
+        "production": 2,
+        "tech": 1,
+        "defense": 34,
+        "pressure": 0,
+        "scout": 17
+      },
+      "executed_scans": 12,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 2,
+          "wins": 0,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.0,
+          "score_rate": 0.5,
+          "score_rate_bootstrap_95": [
+            0.5,
+            0.5
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 20,
+            "production": 2,
+            "tech": 1,
+            "defense": 17,
+            "pressure": 0,
+            "scout": 0
+          },
+          "executed_scans": 0
+        },
+        "mutalisk": {
+          "games": 2,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "win_rate": 1.0,
+          "score_rate": 1.0,
+          "score_rate_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "decisions": 38,
+          "macro_action_counts": {
+            "economy": 23,
+            "production": 0,
+            "tech": 0,
+            "defense": 10,
+            "pressure": 0,
+            "scout": 5
+          },
+          "executed_scans": 2
+        },
+        "roach_hydra": {
+          "games": 2,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.5,
+          "score_rate": 0.75,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 21,
+            "production": 0,
+            "tech": 0,
+            "defense": 7,
+            "pressure": 0,
+            "scout": 12
+          },
+          "executed_scans": 10
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 3,
+          "wins": 1,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 59,
+          "macro_action_counts": {
+            "economy": 34,
+            "production": 1,
+            "tech": 0,
+            "defense": 15,
+            "pressure": 0,
+            "scout": 9
+          },
+          "executed_scans": 6
+        },
+        "PortAleksanderLE": {
+          "games": 3,
+          "wins": 2,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.6666666666666666,
+          "score_rate": 0.8333333333333334,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 59,
+          "macro_action_counts": {
+            "economy": 30,
+            "production": 1,
+            "tech": 1,
+            "defense": 19,
+            "pressure": 0,
+            "scout": 8
+          },
+          "executed_scans": 6
+        }
+      }
+    },
+    "belief_noaction": {
+      "games": 6,
+      "wins": 3,
+      "ties": 2,
+      "losses": 1,
+      "win_rate": 0.5,
+      "score_rate": 0.6666666666666666,
+      "score_rate_bootstrap_95": [
+        0.3333333333333333,
+        0.9166666666666666
+      ],
+      "decisions": 110,
+      "macro_action_counts": {
+        "economy": 16,
+        "production": 31,
+        "tech": 6,
+        "defense": 14,
+        "pressure": 5,
+        "scout": 38
+      },
+      "executed_scans": 16,
+      "by_opponent": {
+        "macro_roach": {
+          "games": 2,
+          "wins": 0,
+          "ties": 1,
+          "losses": 1,
+          "win_rate": 0.0,
+          "score_rate": 0.25,
+          "score_rate_bootstrap_95": [
+            0.0,
+            0.5
+          ],
+          "decisions": 40,
+          "macro_action_counts": {
+            "economy": 5,
+            "production": 11,
+            "tech": 2,
+            "defense": 6,
+            "pressure": 4,
+            "scout": 12
+          },
+          "executed_scans": 5
+        },
+        "mutalisk": {
+          "games": 2,
+          "wins": 2,
+          "ties": 0,
+          "losses": 0,
+          "win_rate": 1.0,
+          "score_rate": 1.0,
+          "score_rate_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "decisions": 33,
+          "macro_action_counts": {
+            "economy": 6,
+            "production": 10,
+            "tech": 2,
+            "defense": 3,
+            "pressure": 0,
+            "scout": 12
+          },
+          "executed_scans": 6
+        },
+        "roach_hydra": {
+          "games": 2,
+          "wins": 1,
+          "ties": 1,
+          "losses": 0,
+          "win_rate": 0.5,
+          "score_rate": 0.75,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 37,
+          "macro_action_counts": {
+            "economy": 5,
+            "production": 10,
+            "tech": 2,
+            "defense": 5,
+            "pressure": 1,
+            "scout": 14
+          },
+          "executed_scans": 5
+        }
+      },
+      "by_map": {
+        "KairosJunctionLE": {
+          "games": 3,
+          "wins": 1,
+          "ties": 2,
+          "losses": 0,
+          "win_rate": 0.3333333333333333,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "decisions": 53,
+          "macro_action_counts": {
+            "economy": 6,
+            "production": 22,
+            "tech": 3,
+            "defense": 7,
+            "pressure": 5,
+            "scout": 10
+          },
+          "executed_scans": 3
+        },
+        "PortAleksanderLE": {
+          "games": 3,
+          "wins": 2,
+          "ties": 0,
+          "losses": 1,
+          "win_rate": 0.6666666666666666,
+          "score_rate": 0.6666666666666666,
+          "score_rate_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "decisions": 57,
+          "macro_action_counts": {
+            "economy": 10,
+            "production": 9,
+            "tech": 3,
+            "defense": 7,
+            "pressure": 0,
+            "scout": 28
+          },
+          "executed_scans": 13
+        }
+      }
+    }
+  },
+  "paired_common_games": 6,
+  "paired_differences": {
+    "belief_minus_belief_z64": {
+      "paired_games": 6,
+      "score_rate_difference": -0.16666666666666666,
+      "score_rate_difference_bootstrap_95": [
+        -0.4166666666666667,
+        0.16666666666666666
+      ],
+      "left_better": 1,
+      "equal": 2,
+      "right_better": 3
+    },
+    "belief_minus_belief_noaux": {
+      "paired_games": 6,
+      "score_rate_difference": -0.25,
+      "score_rate_difference_bootstrap_95": [
+        -0.5,
+        0.08333333333333333
+      ],
+      "left_better": 1,
+      "equal": 1,
+      "right_better": 4
+    },
+    "belief_minus_belief_noaction": {
+      "paired_games": 6,
+      "score_rate_difference": -0.16666666666666666,
+      "score_rate_difference_bootstrap_95": [
+        -0.4166666666666667,
+        0.16666666666666666
+      ],
+      "left_better": 1,
+      "equal": 2,
+      "right_better": 3
+    },
+    "belief_z64_minus_belief_noaux": {
+      "paired_games": 6,
+      "score_rate_difference": -0.08333333333333333,
+      "score_rate_difference_bootstrap_95": [
+        -0.25,
+        0.0
+      ],
+      "left_better": 0,
+      "equal": 5,
+      "right_better": 1
+    },
+    "belief_z64_minus_belief_noaction": {
+      "paired_games": 6,
+      "score_rate_difference": 0.0,
+      "score_rate_difference_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "left_better": 0,
+      "equal": 6,
+      "right_better": 0
+    },
+    "belief_noaux_minus_belief_noaction": {
+      "paired_games": 6,
+      "score_rate_difference": 0.08333333333333333,
+      "score_rate_difference_bootstrap_95": [
+        0.0,
+        0.25
+      ],
+      "left_better": 1,
+      "equal": 5,
+      "right_better": 0
+    }
+  },
+  "oracle_gap_recovery": null
+}
